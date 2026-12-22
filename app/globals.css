@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   The WU Studios — design tokens
+   Source of truth: design/style-tile.html + docs/02-wu-studios-foundation.md
+   Palette A (locked). Tailwind v4 reads these through @theme inline.
+   ========================================================================== */
+
+:root {
+  /* Palette A */
+  --ink: #0f1013;
+  --ink-2: #17181d;
+  --bone: #f3f1e9;
+  --chalk: #faf9f4;
+  --indigo: #3b3bf5;
+  --indigo-deep: #2323c9;
+  --lime: #c8f24e;
+  --smoke: #6f6f69;
+  --ash: #a5a59d;
+  --sand: #e6e1d3;
+  --line: rgba(15, 16, 19, 0.12);
+  --line-l: rgba(250, 249, 244, 0.16);
+  --alert: #e5543b;
+
+  /* Type — families wired to next/font/local CSS variables (app/layout.tsx) */
+  --display: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  --display-italic: var(--font-barlow), "Arial Narrow", sans-serif;
+  --body: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+
+  /* Space */
+  --pad: clamp(16px, 2.4vw, 40px);
+  --section: clamp(88px, 11vw, 168px);
+  --nav-h: 76px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  /* Colours → bg-ink, text-lime, border-line-l, … */
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-bone: var(--bone);
+  --color-chalk: var(--chalk);
+  --color-indigo: var(--indigo);
+  --color-indigo-deep: var(--indigo-deep);
+  --color-lime: var(--lime);
+  --color-smoke: var(--smoke);
+  --color-ash: var(--ash);
+  --color-sand: var(--sand);
+  --color-line: var(--line);
+  --color-line-l: var(--line-l);
+  --color-alert: var(--alert);
+
+  /* Families → font-display, font-cond, font-body, font-mono */
+  --font-display: var(--display);
+  --font-cond: var(--display-italic);
+  --font-body: var(--body);
+  --font-mono: var(--mono);
+
+  /* Easing → ease-brand, ease-brand-out */
+  --ease-brand: var(--ease);
+  --ease-brand-out: var(--ease-out);
+
+  /* Breakpoints → lock:text-hero (desktop lockup kicks in) */
+  --breakpoint-lock: 900px;
+
+  /* Spacing → px-pad, py-section, h-nav, p-nav … */
+  --spacing-pad: var(--pad);
+  --spacing-section: var(--section);
+  --spacing-nav: var(--nav-h);
+
+  /* Radii + shadows */
+  --radius-frame: 12px;
+  --radius-chip: 8px;
+  --shadow-frame: 0 40px 80px -40px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(250, 249, 244, 0.06);
+  --shadow-frame-light: 0 40px 80px -40px rgba(15, 16, 19, 0.35), 0 0 0 1px rgba(15, 16, 19, 0.04);
+
+  /* Fluid type scale (foundation §5.2) */
+  --text-hero: clamp(44px, 7.6vw, 140px);
+  --text-hero--line-height: 0.86;
+  --text-hero--letter-spacing: -0.005em;
+  --text-promise: clamp(26px, 4.2vw, 76px);
+  --text-promise--line-height: 0.95;
+  --text-manifesto: clamp(36px, 6.8vw, 120px);
+  --text-manifesto--line-height: 0.92;
+  --text-manifesto--letter-spacing: -0.005em;
+  --text-section: clamp(48px, 8.4vw, 156px);
+  --text-section--line-height: 0.88;
+  --text-section--letter-spacing: -0.005em;
+  --text-reel: clamp(36px, 5.6vw, 104px);
+  --text-reel--line-height: 0.88;
+  --text-numeral: clamp(64px, 9.6vw, 168px);
+  --text-numeral--line-height: 0.82;
+  --text-client: clamp(22px, 2.4vw, 40px);
+  --text-client--line-height: 0.92;
+  --text-service: clamp(26px, 3vw, 52px);
+  --text-service--line-height: 0.9;
+  --text-marquee: clamp(44px, 7.6vw, 132px);
+  --text-marquee--line-height: 0.86;
+  --text-wall: clamp(52px, 9vw, 176px);
+  --text-wall--line-height: 0.82;
+  --text-cta: clamp(56px, 9.6vw, 176px);
+  --text-cta--line-height: 0.82;
+  --text-footer: clamp(56px, 17vw, 264px);
+  --text-footer--line-height: 0.74;
+  --text-quote: clamp(22px, 2.4vw, 36px);
+  --text-quote--line-height: 1.15;
+  --text-lead: clamp(16px, 1.25vw, 19px);
+  --text-lead--line-height: 1.55;
+  --text-eyebrow: 12px;
+  --text-eyebrow--line-height: 1.3;
+  --text-meta: 11px;
+  --text-meta--line-height: 1.4;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+    background: var(--ink);
+  }
+
+  body {
+    margin: 0;
+    background: var(--bone);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--lime);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-dark :focus-visible,
+  .bg-ink :focus-visible,
+  .bg-ink-2 :focus-visible,
+  .bg-indigo :focus-visible {
+    outline-color: var(--lime);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
+    margin: 0;
+  }
+}
+
+/* ==========================================================================
+   Custom utilities (Tailwind v4 @utility — usable with variants)
+   ========================================================================== */
+
+/* Mono metadata label — eyebrows, table headers, chips */
+@utility eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Smaller mono label — micro-lines, frame URLs, captions */
+@utility meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Blueprint grid — used sparingly on ink */
+@utility gridlines {
+  background-image:
+    linear-gradient(to right, rgba(250, 249, 244, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 249, 244, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Footer link */
+@utility footer-link {
+  width: fit-content;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--chalk);
+  text-decoration: none;
+  transition: color 0.25s var(--ease-out);
+
+  &:hover {
+    color: var(--lime);
+  }
+}
+
+/* Hides scrollbars on drag/marquee rails without disabling scroll */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Components / effects that are too verbose for utilities
+   ========================================================================== */
+
+@layer components {
+  /* Film grain — 6-step jitter, sits over everything, never intercepts clicks */
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    animation: grain 1s steps(6) infinite;
+  }
+
+  /* Ticker marquee — duplicate the track content; translate by half */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+    will-change: transform;
+  }
+
+  .ticker-mask {
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  }
+
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  /* Selected builds reel — native swipe rail until GSAP pins it on desktop */
+  .reel-track {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  [data-pinned] .reel-track {
+    overflow-x: hidden;
+    scroll-snap-type: none;
+  }
+
+  /* Route map stations idle drift (staggered via inline animation-delay) */
+  .route-float {
+    animation: route-float 6.5s ease-in-out infinite;
+  }
+}
+
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  16% {
+    transform: translate(-3%, 2%);
+  }
+  33% {
+    transform: translate(2%, -3%);
+  }
+  50% {
+    transform: translate(-2%, -2%);
+  }
+  66% {
+    transform: translate(3%, 1%);
+  }
+  83% {
+    transform: translate(-1%, 3%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes route-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3.5px);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 242, 78, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(200, 242, 78, 0);
+  }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .grain-overlay {
+    animation: none;
+  }
+
+  .marquee-track,
+  .route-float {
+    animation: none;
+    transform: none;
+  }
+}

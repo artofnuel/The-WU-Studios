@@ -1,0 +1,1378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The WU Studios — Style Tile v1.3</title>
+<meta name="description" content="One-page style tile for The WU Studios: palette A, typography, hero lockup, components, section rhythm and motion tokens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,100..900&family=Barlow+Condensed:ital,wght@1,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   The WU Studios — Style Tile v1.3
+   Single-page visual reference. Tokens mirror docs/02-wu-studios-foundation.md
+   and the starter CSS in Appendix A. Production self-hosts these fonts via
+   next/font/local; this tile loads them from Google Fonts for convenience.
+   ========================================================================== */
+
+:root {
+  /* colour — Palette A (locked) */
+  --ink: #0F1013;
+  --ink-2: #17181D;
+  --bone: #F3F1E9;
+  --chalk: #FAF9F4;
+  --indigo: #3B3BF5;
+  --indigo-deep: #2323C9;
+  --lime: #C8F24E;
+  --smoke: #6F6F69;
+  --ash: #A5A59D;
+  --sand: #E6E1D3;
+  --line: rgba(15, 16, 19, .12);
+  --line-l: rgba(250, 249, 244, .16);
+  --alert: #E5543B;
+
+  /* type */
+  --display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --display-italic: "Barlow Condensed", "Anton", sans-serif;
+  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+  /* space */
+  --pad: clamp(16px, 2.4vw, 40px);
+  --section: clamp(56px, 6vw, 96px);
+
+  /* motion */
+  --ease: cubic-bezier(.7, 0, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bone);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+::selection { background: var(--lime); color: var(--ink); }
+
+/* grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: .05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  animation: grain 1s steps(6) infinite;
+}
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  16%  { transform: translate(-3%, 2%); }
+  33%  { transform: translate(2%, -3%); }
+  50%  { transform: translate(-2%, -2%); }
+  66%  { transform: translate(3%, 1%); }
+  83%  { transform: translate(-1%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* --------------------------------------------------------------------------
+   Type primitives
+   -------------------------------------------------------------------------- */
+.d {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: .88;
+  letter-spacing: -.005em;
+  word-spacing: .04em;
+  margin: 0;
+}
+.di {
+  font-family: var(--display-italic);
+  font-style: italic;
+  font-weight: 800;
+  line-height: .9;
+  letter-spacing: 0;
+  text-transform: lowercase;
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.mono {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.muted { color: var(--smoke); }
+.on-dark .muted { color: var(--ash); }
+.lead {
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.55;
+  max-width: 520px;
+  text-wrap: pretty;
+}
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+
+/* --------------------------------------------------------------------------
+   Tile shell
+   -------------------------------------------------------------------------- */
+.tile {
+  max-width: 1440px;
+  margin: 0 auto;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+.band { padding: var(--section) var(--pad); position: relative; }
+.band--ink { background: var(--ink); color: var(--chalk); }
+.band--ink-2 { background: var(--ink-2); color: var(--chalk); }
+.band--bone { background: var(--bone); color: var(--ink); }
+.band--indigo { background: var(--indigo); color: var(--chalk); }
+.hairline-t { border-top: 1px solid var(--line); }
+.band--ink.hairline-t, .band--ink-2.hairline-t, .on-dark.hairline-t { border-top-color: var(--line-l); }
+
+.band__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 20px;
+  margin-bottom: clamp(24px, 3.4vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+.on-dark .band__head { border-bottom-color: var(--line-l); }
+.band__head .eyebrow { display: flex; gap: 14px; align-items: baseline; }
+.band__head .eyebrow b { font-weight: 500; color: var(--indigo); }
+.on-dark .band__head .eyebrow b { color: var(--lime); }
+.band__title {
+  font-family: var(--display);
+  font-size: clamp(28px, 3.4vw, 52px);
+  line-height: .9;
+  text-transform: uppercase;
+  letter-spacing: -.005em;
+  margin: 0;
+}
+
+/* blueprint grid (used sparingly on dark) */
+.gridlines {
+  background-image:
+    linear-gradient(to right, rgba(250, 249, 244, .045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 249, 244, .045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* --------------------------------------------------------------------------
+   Masthead
+   -------------------------------------------------------------------------- */
+.masthead {
+  background: var(--ink);
+  color: var(--chalk);
+  padding: 22px var(--pad);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  border-bottom: 1px solid var(--line-l);
+}
+.brandmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.brandmark__wu {
+  font-family: var(--display);
+  font-size: 30px;
+  line-height: .8;
+  letter-spacing: -.01em;
+  background: var(--lime);
+  color: var(--ink);
+  padding: 7px 9px 5px;
+  border-radius: 6px;
+}
+.brandmark__name {
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.brandmark__name small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .16em;
+  color: var(--ash);
+  margin-top: 5px;
+  font-weight: 500;
+}
+.masthead__meta {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  color: var(--ash);
+}
+.pill-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pill-dot::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 4px rgba(200, 242, 78, .16);
+}
+
+/* --------------------------------------------------------------------------
+   Hero mock
+   -------------------------------------------------------------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.12fr .88fr;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+.hero__lockup {
+  font-family: var(--display);
+  text-transform: uppercase;
+  line-height: .86;
+  letter-spacing: -.005em;
+  margin: 0 0 26px;
+  font-weight: 400;
+}
+.hero__lockup span { display: block; font-size: clamp(46px, 7.4vw, 122px); }
+.hero__lockup .line3 {
+  font-family: var(--display-italic);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: lowercase;
+  color: var(--lime);
+  font-size: clamp(28px, 4.15vw, 68px);
+  line-height: .95;
+  letter-spacing: 0;
+  margin-top: 6px;
+  white-space: nowrap;
+}
+.hero__sub { color: var(--chalk); opacity: .92; margin-bottom: 26px; }
+.hero__sub strong { color: var(--chalk); font-weight: 600; }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 18px; }
+.hero__micro { color: var(--ash); }
+.hero__credit {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-l);
+  flex-wrap: wrap;
+}
+.live-dot { color: var(--lime); font-family: var(--mono); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; font-size: 11px; display: inline-flex; gap: 8px; align-items: center; }
+.live-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
+.hero__progress { height: 2px; background: var(--line-l); flex: 1; min-width: 120px; position: relative; }
+.hero__progress::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 38%; background: var(--lime); }
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 26px;
+  border: 1.5px solid currentColor;
+  border-radius: 56px;
+  background: transparent;
+  color: var(--chalk);
+  font: 800 13px/1 var(--body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .35s var(--ease-out), border-color .35s var(--ease-out);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--indigo);
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform .45s var(--ease-out);
+}
+.btn:hover, .btn:focus-visible, .btn.is-hovered { color: var(--chalk); border-color: var(--indigo); }
+.btn:hover::before, .btn:focus-visible::before, .btn.is-hovered::before { transform: translateY(0); }
+.btn--solid {
+  background: var(--chalk);
+  color: var(--ink);
+  border-color: var(--chalk);
+}
+.btn--solid::before { background: var(--lime); }
+.btn--solid:hover, .btn--solid:focus-visible, .btn--solid.is-hovered { color: var(--ink); border-color: var(--lime); }
+.btn--ink {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.btn--ink::before { background: var(--indigo); }
+.btn--ink:hover, .btn--ink:focus-visible, .btn--ink.is-hovered { color: var(--chalk); border-color: var(--indigo); }
+.btn--sm { height: 44px; padding: 0 20px; font-size: 11px; }
+.link-arrow {
+  font: 800 12px/1 var(--body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 4px;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+/* --------------------------------------------------------------------------
+   01 Palette
+   -------------------------------------------------------------------------- */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.swatch {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  min-height: 190px;
+  background: var(--chalk);
+}
+.swatch__chip {
+  flex: 1;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 112px;
+}
+.swatch__chip .glyph {
+  font-family: var(--display);
+  font-size: 34px;
+  line-height: .85;
+  text-transform: uppercase;
+}
+.swatch__meta {
+  padding: 12px 14px 14px;
+  background: var(--chalk);
+  color: var(--ink);
+}
+.swatch__name { font: 800 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; display: flex; justify-content: space-between; gap: 8px; }
+.swatch__name span { font-family: var(--mono); font-weight: 500; color: var(--smoke); letter-spacing: .04em; }
+.swatch__hex { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--ink); margin-top: 7px; }
+.swatch__role { font-size: 12px; line-height: 1.35; color: var(--smoke); margin-top: 6px; }
+
+.rhythm-share {
+  margin-top: 18px;
+  display: flex;
+  height: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.rhythm-share i { display: block; height: 100%; }
+.share-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; }
+.share-legend .eyebrow { color: var(--smoke); }
+.share-legend .eyebrow b { color: var(--ink); font-weight: 500; }
+
+.palette-notes {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.note-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: var(--chalk);
+}
+.note-card h4 { margin: 0 0 8px; font: 800 12px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+.note-card p { font-size: 13px; line-height: 1.5; color: var(--smoke); margin: 0; }
+.note-card--warn { border-color: rgba(229, 84, 59, .4); background: rgba(229, 84, 59, .05); }
+.note-card--warn h4 { color: #B23A26; }
+.note-card code { font-family: var(--mono); font-size: 11px; }
+
+.contrast-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.contrast-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  padding: 9px 14px;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--chalk);
+}
+.contrast-pill::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--line); }
+.contrast-pill--ink::before { background: var(--ink); }
+.contrast-pill--indigo::before { background: var(--indigo); }
+.contrast-pill--lime::before { background: var(--lime); }
+.contrast-pill--smoke::before { background: var(--smoke); }
+.contrast-pill--alert::before { background: var(--alert); }
+
+/* --------------------------------------------------------------------------
+   02 Typography
+   -------------------------------------------------------------------------- */
+.type-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: clamp(20px, 3vw, 44px);
+  align-items: start;
+}
+.specimen {
+  border: 1px solid var(--line-l);
+  border-radius: 12px;
+  padding: clamp(18px, 2.2vw, 28px);
+  background: rgba(250, 249, 244, .025);
+  margin-bottom: 12px;
+}
+.on-dark .specimen { border-color: var(--line-l); }
+.specimen__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 16px;
+  color: var(--ash);
+}
+.specimen__meta b { color: var(--lime); font-weight: 500; }
+.specimen__big {
+  font-family: var(--display);
+  font-size: clamp(64px, 8.4vw, 134px);
+  line-height: .82;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+  letter-spacing: -.005em;
+}
+.specimen__alpha { font-size: 15px; letter-spacing: .18em; color: var(--ash); line-height: 1.6; word-break: break-word; }
+.specimen--italic .specimen__big {
+  font-family: var(--display-italic);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: lowercase;
+  color: var(--lime);
+  font-size: clamp(48px, 5.6vw, 92px);
+}
+.specimen--body .specimen__big {
+  font-family: var(--body);
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 400;
+  line-height: 1.45;
+  text-transform: none;
+  letter-spacing: 0;
+  max-width: 430px;
+}
+.specimen--mono .specimen__big {
+  font-family: var(--mono);
+  font-size: clamp(18px, 1.7vw, 24px);
+  line-height: 1.5;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.type-scale {
+  border: 1px solid var(--line-l);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.type-scale__row {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr .55fr;
+  gap: 12px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line-l);
+  align-items: baseline;
+  font-size: 12px;
+}
+.type-scale__row:first-child { border-top: 0; }
+.type-scale__row.head { color: var(--ash); background: rgba(250, 249, 244, .03); }
+.type-scale__row span:nth-child(2) { font-family: var(--mono); font-size: 10.5px; letter-spacing: .03em; color: var(--lime); }
+.type-scale__row span:nth-child(3) { font-family: var(--mono); font-size: 10.5px; color: var(--ash); text-align: right; }
+.type-rules { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.type-rules li { font-size: 13px; line-height: 1.5; color: var(--ash); padding-left: 18px; position: relative; }
+.type-rules li::before { content: "—"; position: absolute; left: 0; color: var(--lime); }
+.type-rules b { color: var(--chalk); font-weight: 600; }
+
+/* --------------------------------------------------------------------------
+   03 Components
+   -------------------------------------------------------------------------- */
+.comp-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+.comp-block { margin-bottom: 28px; }
+.comp-block:last-child { margin-bottom: 0; }
+.comp-label { color: var(--smoke); margin-bottom: 12px; display: flex; gap: 10px; align-items: center; }
+.comp-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 15px;
+  border-radius: 40px;
+  border: 1px solid var(--line);
+  background: var(--chalk);
+  font: 800 11px/1 var(--body); letter-spacing: .09em; text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background .25s var(--ease-out), color .25s var(--ease-out), border-color .25s var(--ease-out);
+}
+.chip:hover { border-color: var(--ink); }
+.chip.is-active { background: var(--ink); color: var(--chalk); border-color: var(--ink); }
+.chip--lime { background: var(--ink); color: var(--lime); border-color: var(--ink); }
+.chip--live { background: var(--lime); color: var(--ink); border-color: var(--lime); font-family: var(--mono); font-weight: 500; letter-spacing: .08em; }
+.chip--live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+.chip--indigo { background: var(--indigo); border-color: var(--indigo); color: var(--chalk); }
+
+.eyebrow-demo { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; }
+.eyebrow-demo .idx { color: var(--indigo); }
+
+.field-demo { display: grid; gap: 12px; max-width: 420px; }
+.field label { display: block; margin-bottom: 7px; color: var(--ash); }
+.field input, .field textarea {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-l);
+  color: var(--chalk);
+  font: 400 15px/1.4 var(--body);
+  padding: 10px 0 12px;
+  outline: none;
+  transition: border-color .3s var(--ease-out);
+}
+.field input::placeholder { color: rgba(250, 249, 244, .38); }
+.field input:focus { border-bottom-color: var(--lime); }
+.field--light input { background: var(--chalk); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); padding: 12px 14px; }
+.field--light input::placeholder { color: var(--smoke); }
+.field--light input:focus { border-color: var(--indigo); }
+.field--light label { color: var(--smoke); }
+
+/* browser frame */
+.frame {
+  border: 1px solid var(--line-l);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ink-2);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8), 0 0 0 1px rgba(250, 249, 244, .06);
+}
+.frame__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line-l);
+  background: var(--ink-2);
+}
+.frame__wu {
+  font-family: var(--display);
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--lime);
+  border-radius: 4px;
+  padding: 3px 5px 2px;
+  line-height: 1;
+  letter-spacing: .01em;
+}
+.frame__url {
+  flex: 1;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: .04em;
+  color: var(--ash);
+  border: 1px solid var(--line-l);
+  border-radius: 20px;
+  padding: 6px 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.frame__body { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #F6EBE3; color: #2A1B1F; }
+.frame__note {
+  position: absolute; right: 10px; bottom: 10px;
+  background: rgba(15, 16, 19, .82); color: var(--chalk);
+  font: 500 9px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  padding: 7px 9px; border-radius: 6px;
+}
+/* CSS placeholder illustration standing in for the real Lovenvows capture */
+.mock { position: absolute; inset: 0; padding: 22px 26px; display: flex; flex-direction: column; gap: 14px; }
+.mock__nav { display: flex; align-items: center; justify-content: space-between; font: 500 8px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.mock__nav span:first-child { font-family: var(--display); font-size: 13px; letter-spacing: .02em; }
+.mock__dots { display: flex; gap: 10px; opacity: .7; }
+.mock__hero { display: grid; grid-template-columns: 1.3fr .7fr; gap: 18px; align-items: center; flex: 1; min-height: 0; }
+.mock__h { font-family: var(--display); font-size: clamp(22px, 3vw, 42px); line-height: .9; letter-spacing: -.005em; text-transform: uppercase; }
+.mock__h em { font-style: normal; color: #9A3B57; }
+.mock__p { font-size: 10px; line-height: 1.45; opacity: .72; margin: 10px 0 12px; max-width: 30ch; }
+.mock__cta { display: inline-block; background: #2A1B1F; color: #F6EBE3; font: 700 8px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: 8px 12px; border-radius: 20px; }
+.mock__art { aspect-ratio: 4/5; border-radius: 10px; background:
+  radial-gradient(circle at 30% 25%, #E9B7A8 0 28%, transparent 29%),
+  radial-gradient(circle at 70% 60%, #D98E9C 0 32%, transparent 33%),
+  linear-gradient(160deg, #B64B67, #6E2B4A);
+  box-shadow: inset 0 0 0 1px rgba(42, 27, 31, .12);
+}
+.mock__tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.mock__tile { height: 34px; border-radius: 6px; background: rgba(42, 27, 31, .08); border: 1px solid rgba(42, 27, 31, .1); }
+
+/* staircase motif */
+.staircase { display: flex; align-items: flex-end; gap: 4px; height: 46px; }
+.staircase i { display: block; width: 26px; background: currentColor; border-radius: 2px 2px 0 0; }
+.staircase i:nth-child(1) { height: 28%; }
+.staircase i:nth-child(2) { height: 42%; }
+.staircase i:nth-child(3) { height: 56%; }
+.staircase i:nth-child(4) { height: 70%; }
+.staircase i:nth-child(5) { height: 84%; }
+.staircase i:nth-child(6) { height: 100%; }
+.staircase--lime { color: var(--lime); }
+.staircase--ink { color: var(--ink); }
+
+.divider-demo {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.divider-demo .mono { color: var(--smoke); }
+
+.cursor-demo { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.cursor-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 84px; height: 84px; border-radius: 50%;
+  background: var(--indigo); color: var(--chalk);
+  font: 800 11px/1 var(--body); letter-spacing: .1em; text-transform: uppercase;
+  box-shadow: 0 0 0 1px rgba(250, 249, 244, .25), 0 18px 40px -18px rgba(0, 0, 0, .7);
+}
+.cursor-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 1px var(--ink); }
+
+/* --------------------------------------------------------------------------
+   04 Section rhythm
+   -------------------------------------------------------------------------- */
+.rhythm-list { display: grid; gap: 8px; }
+.rhythm-row {
+  display: grid;
+  grid-template-columns: 56px 1.1fr .9fr 1.4fr;
+  gap: 18px;
+  align-items: center;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--chalk);
+}
+.rhythm-row .num { font-family: var(--mono); font-size: 11px; color: var(--smoke); letter-spacing: .08em; }
+.rhythm-row .swatchbox { height: 38px; border-radius: 8px; border: 1px solid var(--line); position: relative; overflow: hidden; }
+.rhythm-row .swatchbox.grid { background-color: var(--ink); background-image: linear-gradient(to right, rgba(250,249,244,.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(250,249,244,.07) 1px, transparent 1px); background-size: 18px 18px; }
+.sw-ink { background: var(--ink); }
+.sw-ink2 { background: var(--ink-2); }
+.sw-bone { background: var(--bone); }
+.sw-indigo { background: var(--indigo); }
+.rhythm-row .name { font-family: var(--display); font-size: 22px; line-height: 1; text-transform: uppercase; letter-spacing: .01em; }
+.rhythm-row .desc { font-size: 13px; color: var(--smoke); line-height: 1.45; }
+.rhythm-row .tok { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--smoke); text-transform: uppercase; }
+@media (max-width: 860px) {
+  .rhythm-row { grid-template-columns: 40px 1fr; }
+  .rhythm-row .desc, .rhythm-row .tok { grid-column: 2; }
+  .rhythm-row .swatchbox { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   05 Motion tokens
+   -------------------------------------------------------------------------- */
+.motion-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.motion-card {
+  border: 1px solid var(--line-l);
+  border-radius: 12px;
+  padding: 18px;
+  background: rgba(250, 249, 244, .025);
+  display: flex; flex-direction: column; gap: 14px;
+  min-height: 190px;
+}
+.motion-card h4 { margin: 0; font: 800 12px/1.2 var(--body); letter-spacing: .09em; text-transform: uppercase; }
+.motion-card .curve { flex: 1; display: flex; align-items: center; }
+.motion-card .curve svg { width: 100%; height: 68px; overflow: visible; }
+.motion-card code { font-family: var(--mono); font-size: 10.5px; letter-spacing: .03em; color: var(--lime); word-break: break-word; }
+.motion-card p { font-size: 12.5px; line-height: 1.5; color: var(--ash); margin: 0; }
+.motion-track { height: 2px; background: var(--line-l); position: relative; margin-top: 6px; }
+.motion-track i { position: absolute; top: 50%; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--lime); transform: translateY(-50%); animation: slide 2.6s var(--ease) infinite alternate; }
+.motion-card:nth-child(2) .motion-track i { animation-timing-function: var(--ease-out); }
+.motion-card:nth-child(3) .motion-track i { animation-timing-function: cubic-bezier(.16, 1.4, .3, 1); }
+@keyframes slide { from { left: 0; } to { left: calc(100% - 12px); } }
+
+.token-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.token-strip span {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .05em;
+  border: 1px solid var(--line); border-radius: 30px; padding: 9px 13px;
+  background: var(--chalk); color: var(--ink);
+}
+.token-strip b { font-weight: 500; color: var(--indigo); }
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.tile-footer { background: var(--ink); color: var(--chalk); overflow: hidden; }
+.tile-footer__inner { padding: clamp(44px, 6vw, 88px) var(--pad) 0; }
+.tile-footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: flex-start; margin-bottom: clamp(32px, 5vw, 66px); }
+.tile-footer__line { font-family: var(--display-italic); font-style: italic; font-weight: 800; font-size: clamp(28px, 3.6vw, 54px); line-height: 1; color: var(--lime); text-transform: lowercase; margin: 0; }
+.tile-footer__word {
+  font-family: var(--display);
+  font-size: clamp(56px, 17vw, 264px);
+  line-height: .74;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  margin: 0;
+  padding-bottom: .04em;
+  white-space: nowrap;
+  color: var(--chalk);
+}
+.tile-footer__base {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px;
+  padding: 16px var(--pad) 20px;
+  border-top: 1px solid var(--line-l);
+  color: var(--ash);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .swatches { grid-template-columns: repeat(3, 1fr); }
+  .motion-grid { grid-template-columns: repeat(2, 1fr); }
+  .type-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .comp-grid { grid-template-columns: 1fr; }
+  .palette-notes { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .swatches { grid-template-columns: repeat(2, 1fr); }
+  .motion-grid { grid-template-columns: 1fr; }
+  .hero__lockup .line3 { white-space: normal; }
+  .specimen--italic .specimen__big { font-size: clamp(34px, 10.2vw, 48px); }
+  .frame__body { aspect-ratio: 1 / 0.86; }
+  .mock__tiles { display: none; }
+  .masthead__meta { margin-left: 0; }
+  .type-scale__row { grid-template-columns: 1fr; gap: 2px; }
+  .type-scale__row span:nth-child(3) { text-align: left; }
+}
+
+/* accessibility */
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 4px; }
+.band--bone :focus-visible, .band--indigo :focus-visible { outline-color: var(--indigo); }
+.band--indigo :focus-visible { outline-color: var(--lime); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  body::before { animation: none; }
+  .motion-track i { left: calc(100% - 12px); }
+}
+</style>
+</head>
+<body>
+<main class="tile">
+
+  <!-- ============================== MASTHEAD ============================== -->
+  <header class="masthead">
+    <a class="brandmark" href="#top" aria-label="The WU Studios">
+      <span class="brandmark__wu">WU</span>
+      <span class="brandmark__name">The WU Studios<small>Style tile · v1.3</small></span>
+    </a>
+    <div class="masthead__meta">
+      <span class="eyebrow pill-dot">Palette A — locked</span>
+      <span class="eyebrow">Anton · Barlow Condensed · Archivo · JetBrains Mono</span>
+      <span class="eyebrow">2026-12-21</span>
+    </div>
+  </header>
+
+  <!-- ============================== HERO ============================== -->
+  <section class="band band--ink gridlines" id="top">
+    <div class="band__head">
+      <div class="eyebrow"><b>00</b> Hero lockup</div>
+      <div class="eyebrow muted">With Us is With You — every step of the way.</div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <h1 class="hero__lockup">
+          <span>With Us</span>
+          <span>Is With You.</span>
+          <span class="line3">every step of the way.</span>
+        </h1>
+        <p class="lead hero__sub">Websites, stores and digital foundations for startups, ecommerce sellers and small brands — <strong>from first idea to long after launch.</strong></p>
+        <div class="hero__ctas">
+          <a class="btn" href="#components">Request a quote</a>
+          <a class="btn" href="#components">See the work</a>
+          <a class="link-arrow" href="#components">Get a free teardown →</a>
+        </div>
+        <div class="eyebrow hero__micro">Ideate · Build &amp; manage · Market — three ways we work with you.</div>
+
+        <div class="hero__credit">
+          <span class="live-dot">Now live</span>
+          <span class="eyebrow" style="color: var(--chalk);">Lovenvows · Wedding platform</span>
+          <span class="hero__progress" aria-hidden="true"></span>
+          <span class="eyebrow muted">Visit live site →</span>
+        </div>
+      </div>
+
+      <div class="frame" aria-label="Browser frame component example">
+        <div class="frame__bar">
+          <span class="frame__wu">WU</span>
+          <span class="frame__url">https://lovenvows.com</span>
+        </div>
+        <div class="frame__body">
+          <div class="mock" aria-hidden="true">
+            <div class="mock__nav">
+              <span>Lovenvows</span>
+              <span class="mock__dots"><span>Home</span><span>Vendors</span><span>About</span><span>Blog</span></span>
+            </div>
+            <div class="mock__hero">
+              <div>
+                <div class="mock__h">The Digital Home for <em>Modern African Weddings.</em></div>
+                <p class="mock__p">One platform. Every wedding detail — invites, asoebi, guests, gifts and memories.</p>
+                <span class="mock__cta">Get started — free</span>
+              </div>
+              <div class="mock__art"></div>
+            </div>
+            <div class="mock__tiles">
+              <span class="mock__tile"></span><span class="mock__tile"></span><span class="mock__tile"></span>
+            </div>
+          </div>
+          <span class="frame__note">Screenshot placeholder · real capture replaces</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__credit" style="margin-top: 34px;">
+      <span class="live-dot">Building</span>
+      <span class="eyebrow muted">Ideation &amp; consultation&nbsp;&nbsp;·&nbsp;&nbsp;Web building &amp; management&nbsp;&nbsp;·&nbsp;&nbsp;Digital marketing &amp; growth&nbsp;&nbsp;·&nbsp;&nbsp;SEO&nbsp;&nbsp;·&nbsp;&nbsp;Analytics</span>
+      <span class="eyebrow muted" style="margin-left: auto;">Studio 14:22</span>
+    </div>
+  </section>
+
+  <!-- ============================== 01 PALETTE ============================== -->
+  <section class="band band--bone hairline-t" id="palette">
+    <div class="band__head">
+      <div class="eyebrow"><b>01</b> Palette A — Bone · Ink · Indigo · Lime</div>
+      <div class="eyebrow muted">One loud colour. One signal. No new hues.</div>
+    </div>
+
+    <div class="swatches">
+      <article class="swatch">
+        <div class="swatch__chip" style="background: var(--ink); color: var(--chalk);">
+          <span class="mono" style="color: var(--lime);">~35%</span>
+          <span class="glyph">Aa</span>
+        </div>
+        <div class="swatch__meta">
+          <div class="swatch__name">Ink <span>--ink</span></div>
+          <div class="swatch__hex">#0F1013</div>
+          <div class="swatch__role">Hero, reel, route, wall, footer. Cool near-black so screenshots and indigo sit clean.</div>
+        </div>
+      </article>
+      <article class="swatch">
+        <div class="swatch__chip" style="background: var(--ink-2); color: var(--chalk);">
+          <span class="mono" style="color: var(--ash);">--ink-2</span>
+          <span class="glyph">Raised</span>
+        </div>
+        <div class="swatch__meta">
+          <div class="swatch__name">Ink 2 <span>--ink-2</span></div>
+          <div class="swatch__hex">#17181D</div>
+          <div class="swatch__role">Cards on dark, process band, browser-frame bars.</div>
+        </div>
+      </article>
+      <article class="swatch">
+        <div class="swatch__chip" style="background: var(--bone); color: var(--ink); border-bottom: 1px solid var(--line);">
+          <span class="mono" style="color: var(--smoke);">~45%</span>
+          <span class="glyph">Paper</span>
+        </div>
+        <div class="swatch__meta">
+          <div class="swatch__name">Bone <span>--bone</span></div>
+          <div class="swatch__hex">#F3F1E9</div>
+          <div class="swatch__role">Page paper; belief, index, company, trust strip. Reading sections.</div>
+        </div>
+      </article>
+      <article class="swatch">
+        <div class="swatch__chip" style="background: var(--indigo); color: var(--chalk);">
+          <span class="mono" style="color: var(--chalk); opacity: .8;">~8%</span>
+          <span class="glyph">Loud</span>
+        </div>
+        <div class="swatch__meta">
+          <div class="swatch__name">Indigo <span>--indigo</span></div>
+          <div class="swatch__hex">#3B3BF5</div>
+          <div class="swatch__role">The one loud section (The fix), hover fills, links, focus. Pressed: #2323C9.</div>
+        </div>
+      </article>
+      <article class="swatch">
+        <div class="swatch__chip" style="background: var(--ink); color: var(--lime);">
+          <span class="mono" style="color: var(--ash);">~2%</span>
+          <span class="glyph" style="color: var(--lime);">Signal</span>
+        </div>
+        <div class="swatch__meta">
+          <div class="swatch__name">Lime <span>--lime</span></div>
+          <div class="swatch__hex">#C8F24E</div>
+          <div class="swatch__role">Live / active / growth: dots, italic promise line, metric chips, selection.</div>
+        </div>
+      </article>
+      <article class="swatch">
+        <div class="swatch__chip" style="background: var(--sand); color: var(--ink);">
+          <span class="mono" style="color: var(--smoke);">neutrals</span>
+          <span class="glyph">Rest</span>
+        </div>
+        <div class="swatch__meta">
+          <div class="swatch__name">Sand · Smoke · Ash <span>meta</span></div>
+          <div class="swatch__hex">#E6E1D3 · #6F6F69 · #A5A59D</div>
+          <div class="swatch__role">Subtle fills, disabled and screenshot backing; meta text on light (smoke) and dark (ash).</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="rhythm-share" aria-label="Approximate page colour share">
+      <i style="width: 35%; background: var(--ink);"></i>
+      <i style="width: 45%; background: var(--bone);"></i>
+      <i style="width: 8%; background: var(--indigo);"></i>
+      <i style="width: 2%; background: var(--lime);"></i>
+      <i style="width: 10%; background: var(--sand);"></i>
+    </div>
+    <div class="share-legend">
+      <span class="eyebrow"><b>~35%</b> ink</span>
+      <span class="eyebrow"><b>~45%</b> bone</span>
+      <span class="eyebrow"><b>~8%</b> indigo</span>
+      <span class="eyebrow"><b>~2%</b> lime</span>
+      <span class="eyebrow"><b>—</b> chalk #FAF9F4 is lightest fill / text on dark</span>
+    </div>
+
+    <div class="palette-notes">
+      <div class="note-card">
+        <h4>Rules of use</h4>
+        <p>Ink and bone alternate by section. Indigo appears once, full-bleed (The fix). Lime never fills a section — it is a signal. Hairlines are 1px: <code>rgba(15,16,19,.12)</code> on light, <code>rgba(250,249,244,.16)</code> on dark.</p>
+      </div>
+      <div class="note-card note-card--warn">
+        <h4>Never: lime on bone</h4>
+        <p>Lime (#C8F24E) on bone (#F3F1E9) is roughly 1.1:1. On light sections the accent is ink or indigo; lime lives on ink and indigo only. Errors use alert <code>#E5543B</code> on bone.</p>
+      </div>
+      <div class="note-card">
+        <h4>Contrast checks</h4>
+        <div class="contrast-row" style="margin-top:0;">
+          <span class="contrast-pill contrast-pill--ink">ink on bone 18:1</span>
+          <span class="contrast-pill contrast-pill--indigo">chalk on indigo 6.3:1</span>
+          <span class="contrast-pill contrast-pill--lime">lime on ink 14.9:1</span>
+          <span class="contrast-pill contrast-pill--smoke">smoke on bone 4.6:1</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 02 TYPOGRAPHY ============================== -->
+  <section class="band band--ink hairline-t on-dark" id="type">
+    <div class="band__head">
+      <div class="eyebrow"><b>02</b> Typography — four voices, locked</div>
+      <div class="eyebrow muted">Display shouts. Italic promises. Body explains. Mono specifies.</div>
+    </div>
+
+    <div class="type-grid">
+      <div>
+        <div class="specimen">
+          <div class="specimen__meta eyebrow"><span><b>Anton</b> · 400 · display</span><span>Headlines, numerals, section titles</span></div>
+          <div class="specimen__big">With Us</div>
+          <div class="specimen__alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>0123456789 — .,:;!? → &amp; ·</div>
+        </div>
+
+        <div class="specimen specimen--italic">
+          <div class="specimen__meta eyebrow"><span><b>Barlow Condensed 800 Italic</b> · promise line</span><span>Lowercase, accent colour only</span></div>
+          <div class="specimen__big">every step of the way.</div>
+          <div class="specimen__alpha" style="font-family: var(--display-italic); font-style: italic; font-weight: 800; letter-spacing: .04em; text-transform: lowercase; font-size: 20px;">abcdefghijklmnopqrstuvwxyz 0123456789</div>
+        </div>
+
+        <div class="specimen specimen--body">
+          <div class="specimen__meta eyebrow"><span><b>Archivo</b> · variable 100–900 · body / UI</span><span>16px/1.55 · max 560px measure</span></div>
+          <div class="specimen__big">Most small brands don't have a marketing problem. They have a foundation problem.</div>
+          <div class="specimen__alpha" style="margin-top: 14px; color: var(--ash);">
+            <span style="font-weight: 400;">Regular 400</span> &nbsp;·&nbsp;
+            <span style="font-weight: 500;">Medium 500</span> &nbsp;·&nbsp;
+            <span style="font-weight: 700;">Bold 700</span> &nbsp;·&nbsp;
+            <span style="font-weight: 800;">ExtraBold 800</span>
+          </div>
+        </div>
+
+        <div class="specimen specimen--mono">
+          <div class="specimen__meta eyebrow"><span><b>JetBrains Mono</b> · 400 / 500 · metadata only</span><span>Never for reading copy</span></div>
+          <div class="specimen__big">(02) Selected builds · 01 / 03 · BUILD 014 / NEXT.JS / 2026 · ● LIVE · LCP 1.2s</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="type-scale" aria-label="Fluid type scale">
+          <div class="type-scale__row head mono"><span>Element</span><span>Clamp</span><span>@1440</span></div>
+          <div class="type-scale__row"><span>Hero H1 (lines 1–2)</span><span>clamp(44px, 7.6vw, 140px)</span><span>109</span></div>
+          <div class="type-scale__row"><span>Hero promise line</span><span>clamp(26px, 4.2vw, 76px)</span><span>60</span></div>
+          <div class="type-scale__row"><span>Manifesto</span><span>clamp(36px, 6.8vw, 120px)</span><span>98</span></div>
+          <div class="type-scale__row"><span>Section H2</span><span>clamp(48px, 8.4vw, 156px)</span><span>121</span></div>
+          <div class="type-scale__row"><span>Reel title</span><span>clamp(36px, 5.6vw, 104px)</span><span>81</span></div>
+          <div class="type-scale__row"><span>Reel numeral</span><span>clamp(64px, 9.6vw, 168px)</span><span>138</span></div>
+          <div class="type-scale__row"><span>Index client cell</span><span>clamp(22px, 2.4vw, 40px)</span><span>35</span></div>
+          <div class="type-scale__row"><span>Service name</span><span>clamp(26px, 3vw, 52px)</span><span>43</span></div>
+          <div class="type-scale__row"><span>Marquee word</span><span>clamp(44px, 7.6vw, 132px)</span><span>109</span></div>
+          <div class="type-scale__row"><span>Wall title</span><span>clamp(52px, 9vw, 176px)</span><span>130</span></div>
+          <div class="type-scale__row"><span>Footer CTA</span><span>clamp(56px, 9.6vw, 176px)</span><span>138</span></div>
+          <div class="type-scale__row"><span>Testimonial quote</span><span>clamp(22px, 2.4vw, 36px)</span><span>35</span></div>
+          <div class="type-scale__row"><span>Lead paragraph</span><span>clamp(16px, 1.25vw, 19px)</span><span>18</span></div>
+          <div class="type-scale__row"><span>Body / eyebrow / labels</span><span>16 / 12 / 11</span><span>—</span></div>
+        </div>
+
+        <ul class="type-rules">
+          <li><b>Display always uppercase</b>, line-height .88–.92, letter-spacing −.005em, word-spacing .04em. Breaks are written, never left to the browser.</li>
+          <li><b>Italic is the promise line</b> — lowercase, accent colour (lime on ink/indigo, indigo on bone). One per headline.</li>
+          <li><b>Mono is metadata</b> — eyebrows, table headers, chips, build numbers. It should read like a spec sheet, not a terminal.</li>
+          <li><b>Max two weights</b> of a family per view. <code>text-wrap: balance</code> on headings, <code>pretty</code> on paragraphs.</li>
+          <li><b>Self-hosted</b> in production via <code>next/font/local</code>: Anton · Barlow Condensed 800 italic · Archivo variable · JetBrains Mono. Four families, no fifth.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 03 COMPONENTS ============================== -->
+  <section class="band band--ink-2 hairline-t on-dark" id="components">
+    <div class="band__head">
+      <div class="eyebrow"><b>03</b> Components — buttons, chips, frame, cursor, seed</div>
+      <div class="eyebrow muted">Hover them. Pill buttons fill from below.</div>
+    </div>
+
+    <div class="comp-grid">
+      <div>
+        <div class="comp-block">
+          <div class="comp-label mono">Buttons · default → hover</div>
+          <div class="btn-row" style="margin-bottom: 14px;">
+            <a class="btn" href="#components">Request a quote</a>
+            <a class="btn is-hovered" href="#components">Hover state</a>
+            <a class="btn btn--solid" href="#components">Send the brief →</a>
+            <a class="btn btn--sm" href="#components">Visit live site →</a>
+          </div>
+          <div class="btn-row">
+            <span class="pill-dot eyebrow" style="color: var(--lime);">Open for builds</span>
+            <a class="link-arrow" href="#components">See builds →</a>
+            <a class="link-arrow" href="#components">Read the build log</a>
+          </div>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-label mono">Chips · filters, chips, metric signal</div>
+          <div class="chips" style="margin-bottom: 12px;">
+            <span class="chip is-active">All</span>
+            <span class="chip">Platforms</span>
+            <span class="chip">Personal brands</span>
+            <span class="chip">Nonprofits</span>
+          </div>
+          <div class="chips">
+            <span class="chip chip--live">Live</span>
+            <span class="chip chip--lime">● NOW LIVE</span>
+            <span class="chip chip--indigo">+38% checkout · sample</span>
+            <span class="chip">Ideation &amp; Consultation</span>
+            <span class="chip">Web Building &amp; Management</span>
+            <span class="chip">Digital Marketing &amp; Growth</span>
+          </div>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-label mono">Eyebrows · section labels</div>
+          <div class="eyebrow-demo">
+            <span class="eyebrow"><span class="idx">(01)</span>&nbsp; The belief</span>
+            <span class="eyebrow"><span class="idx">(02)</span>&nbsp; Selected builds</span>
+            <span class="eyebrow"><span class="idx">(03)</span>&nbsp; The fix</span>
+            <span class="eyebrow"><span class="idx">(04)</span>&nbsp; The route</span>
+            <span class="eyebrow"><span class="idx">(05)</span>&nbsp; In good company</span>
+            <span class="eyebrow"><span class="idx">(06)</span>&nbsp; The wall</span>
+          </div>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-label mono">Staircase divider · the studio's motif (progress)</div>
+          <div class="divider-demo">
+            <div class="staircase staircase--lime" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="eyebrow">Staircase · left → right · rising</span>
+            <span class="eyebrow">Used in: footer divider · page wipe · loader exit · marquee glyph</span>
+          </div>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-label mono">Cursor · dot → contextual label</div>
+          <div class="cursor-demo">
+            <span class="cursor-dot" aria-hidden="true"></span>
+            <span class="cursor-pill">Visit</span>
+            <span class="cursor-pill" style="background: var(--ink); border: 1px solid var(--line-l); color: var(--lime);">Open</span>
+            <span class="cursor-pill" style="background: var(--bone); color: var(--ink);">Drag</span>
+            <span class="cursor-pill" style="background: var(--indigo);">↗</span>
+            <span class="mono muted" style="margin-left: 6px;">verbs: Visit · Open · Drag · Fix</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="comp-block">
+          <div class="comp-label mono">Browser frame · signature object (hover = screenshot pans)</div>
+          <div class="frame" style="margin-bottom: 14px;">
+            <div class="frame__bar">
+              <span class="frame__wu">WU</span>
+              <span class="frame__url">https://lamidejohnson.com</span>
+            </div>
+            <div class="frame__body" style="background: var(--bone); color: var(--ink);">
+              <div class="mock" aria-hidden="true">
+                <div class="mock__nav" style="color: var(--ink);">
+                  <span style="font-family: var(--display); font-size: 15px; letter-spacing: .01em;">Lamide Johnson</span>
+                  <span class="mock__dots"><span>About</span><span>Work</span><span>Writing</span><span>Books</span><span>Contact</span></span>
+                </div>
+                <div class="mock__hero" style="grid-template-columns: 1.2fr .8fr;">
+                  <div>
+                    <div class="mock__h" style="color: var(--ink);">Helping founders build, ventures scale, and ecosystems grow.</div>
+                    <p class="mock__p" style="color: rgba(15,16,19,.68);">Co-Founder · Startup Ecosystem Builder · Venture Partner · Mentor</p>
+                    <span class="mock__cta" style="background: var(--indigo); color: var(--chalk);">See my work</span>
+                  </div>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                    <div style="border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: var(--chalk);">
+                      <div style="font-family: var(--display); font-size: 22px; line-height: .9;">13</div>
+                      <div class="mono" style="font-size: 7px; color: var(--smoke); margin-top: 4px;">Years</div>
+                    </div>
+                    <div style="border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: var(--chalk);">
+                      <div style="font-family: var(--display); font-size: 22px; line-height: .9;">1,200+</div>
+                      <div class="mono" style="font-size: 7px; color: var(--smoke); margin-top: 4px;">Founders</div>
+                    </div>
+                    <div style="border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: var(--chalk);">
+                      <div style="font-family: var(--display); font-size: 22px; line-height: .9;">140+</div>
+                      <div class="mono" style="font-size: 7px; color: var(--smoke); margin-top: 4px;">Ventures</div>
+                    </div>
+                    <div style="border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: var(--chalk);">
+                      <div style="font-family: var(--display); font-size: 22px; line-height: .9;">86+</div>
+                      <div class="mono" style="font-size: 7px; color: var(--smoke); margin-top: 4px;">Programmes</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="frame__note">Screenshot placeholder · real capture replaces</span>
+            </div>
+          </div>
+          <div class="mono muted">12px radius · 38px bar · WU badge + URL pill mono 10px · shadow 0 40px 80px −40px</div>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-label mono">Form field · dark (footer / brief)</div>
+          <div class="field-demo field" style="margin-bottom: 18px;">
+            <div class="field">
+              <label class="mono" for="tile-email">Email</label>
+              <input id="tile-email" type="email" placeholder="you@yourbrand.com">
+            </div>
+            <div class="field">
+              <label class="mono" for="tile-msg">What are you ideating, building or marketing?</label>
+              <input id="tile-msg" type="text" placeholder="e.g. Our store gets traffic but checkout is leaking…">
+            </div>
+            <div class="chips" style="margin-top: 4px;">
+              <span class="chip chip--lime">New website</span>
+              <span class="chip chip--lime">Online store</span>
+              <span class="chip chip--lime">SEO</span>
+              <span class="chip chip--lime">Not sure yet</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-label mono">Form field · light (services / teardown)</div>
+          <div class="field field--light" style="max-width: 420px;">
+            <label class="mono" for="tile-url">Current website (if you have one)</label>
+            <input id="tile-url" type="url" placeholder="https://yourbrand.com">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 04 SECTION RHYTHM ============================== -->
+  <section class="band band--bone hairline-t" id="rhythm">
+    <div class="band__head">
+      <div class="eyebrow"><b>04</b> Section rhythm — the page is a build site</div>
+      <div class="eyebrow muted">Dark carries drama and work · bone carries reading and filtering · indigo is the argument</div>
+    </div>
+
+    <div class="rhythm-list">
+      <div class="rhythm-row">
+        <span class="num">00</span><div class="swatchbox sw-ink"></div>
+        <div><div class="name">Hero — Now live</div><div class="tok">--ink · 100svh</div></div>
+        <div class="desc">Lockup, subline, two CTAs, auto-panning Lovenvows frame, ticker.</div>
+      </div>
+      <div class="rhythm-row">
+        <span class="num">—</span><div class="swatchbox sw-bone"></div>
+        <div><div class="name">Trust strip</div><div class="tok">--bone</div></div>
+        <div class="desc">Lovenvows · Lamide Johnson · NF Aware Nigeria, greyscale → colour on hover.</div>
+      </div>
+      <div class="rhythm-row">
+        <span class="num">01</span><div class="swatchbox sw-bone"></div>
+        <div><div class="name">The belief</div><div class="tok">--bone</div></div>
+        <div class="desc">Scrubbed manifesto + Emmanuel note + Start / Fix / Grow trio + screenshot.</div>
+      </div>
+      <div class="rhythm-row">
+        <span class="num">02</span><div class="swatchbox sw-ink"></div>
+        <div><div class="name">Selected builds</div><div class="tok">--ink · pinned</div></div>
+        <div class="desc">Pinned horizontal reel: 3 works, browser frames, numerals, LIVE chips.</div>
+      </div>
+      <div class="rhythm-row">
+        <span class="num">—</span><div class="swatchbox sw-bone"></div>
+        <div><div class="name">The index</div><div class="tok">--bone</div></div>
+        <div class="desc">Filterable table with cursor-following frame preview; 3 rows at launch.</div>
+      </div>
+      <div class="rhythm-row">
+        <span class="num">03</span><div class="swatchbox sw-indigo"></div>
+        <div><div class="name">The fix — the lens</div><div class="tok">--indigo · 100svh</div></div>
+        <div class="desc">The one loud section. Halftone before, cursor lens reveals colour after; 4 rules.</div>
+      </div>
+      <div class="rhythm-row">
+        <span class="num">04</span><div class="swatchbox sw-ink"></div>
+        <div><div class="name">The route</div><div class="tok">--ink</div></div>
+        <div class="desc">Six station nodes grouped into the 3 packages; sticky map + accordion.</div>
+      </div>
+      <div class="rhythm-row">
+        <span class="num">—</span><div class="swatchbox sw-ink2"></div>
+        <div><div class="name">How a build runs</div><div class="tok">--ink-2 · slim band</div></div>
+        <div class="desc">Teardown → Blueprint → Build → Launch → Grow, connector draws on scroll.</div>
+      </div>
+      <div class="rhythm-row">
+        <span class="num">05</span><div class="swatchbox sw-bone"></div>
+        <div><div class="name">In good company</div><div class="tok">--bone</div></div>
+        <div class="desc">Velocity marquee of client names + testimonial band.</div>
+      </div>
+      <div class="rhythm-row">
+        <span class="num">06</span><div class="swatchbox grid"></div>
+        <div><div class="name">The wall</div><div class="tok">--ink · 100svh</div></div>
+        <div class="desc">Draggable field of screenshots + UI crops; difference-blend title.</div>
+      </div>
+      <div class="rhythm-row">
+        <span class="num">→</span><div class="swatchbox sw-ink"></div>
+        <div><div class="name">Footer — Let's build.</div><div class="tok">--ink + staircase</div></div>
+        <div class="desc">Staircase divider in bone, brief form, live clock, giant WU wordmark.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 05 MOTION ============================== -->
+  <section class="band band--ink hairline-t on-dark" id="motion">
+    <div class="band__head">
+      <div class="eyebrow"><b>05</b> Motion tokens — calm, expensive, cheap to run</div>
+      <div class="eyebrow muted">One pinned section. One canvas. Everything gated by IntersectionObserver and reduced-motion.</div>
+    </div>
+
+    <div class="motion-grid">
+      <article class="motion-card">
+        <h4>--ease · general</h4>
+        <div class="curve" aria-hidden="true">
+          <svg viewBox="0 0 120 68" fill="none"><path d="M2 66 C84 66 24 2 118 2" stroke="#C8F24E" stroke-width="2"/><line x1="2" y1="66" x2="118" y2="66" stroke="rgba(250,249,244,.16)"/><line x1="2" y1="2" x2="2" y2="66" stroke="rgba(250,249,244,.16)"/></svg>
+        </div>
+        <code>cubic-bezier(.7, 0, .2, 1)</code>
+        <div class="motion-track"><i></i></div>
+        <p>CSS transitions: color, border, background, underline, chips.</p>
+      </article>
+
+      <article class="motion-card">
+        <h4>--ease-out · reveals</h4>
+        <div class="curve" aria-hidden="true">
+          <svg viewBox="0 0 120 68" fill="none"><path d="M2 66 C20 2 42 2 118 2" stroke="#C8F24E" stroke-width="2"/><line x1="2" y1="66" x2="118" y2="66" stroke="rgba(250,249,244,.16)"/><line x1="2" y1="2" x2="2" y2="66" stroke="rgba(250,249,244,.16)"/></svg>
+        </div>
+        <code>cubic-bezier(.16, 1, .3, 1)</code>
+        <div class="motion-track"><i></i></div>
+        <p>Hover fills, underlines, lens, accordion; GSAP shortcut <b>expo.out</b>.</p>
+      </article>
+
+      <article class="motion-card">
+        <h4>GSAP · entrances</h4>
+        <div class="curve" aria-hidden="true">
+          <svg viewBox="0 0 120 68" fill="none"><path d="M2 66 C24 10 40 -4 118 4" stroke="#C8F24E" stroke-width="2"/><line x1="2" y1="66" x2="118" y2="66" stroke="rgba(250,249,244,.16)"/><line x1="2" y1="2" x2="2" y2="66" stroke="rgba(250,249,244,.16)"/></svg>
+        </div>
+        <code>back.out(2) · elastic.out(1,.5) · expo.inOut</code>
+        <div class="motion-track"><i></i></div>
+        <p>Route stations pop in, active station glows; loader exit and staircase wipe.</p>
+      </article>
+
+      <article class="motion-card">
+        <h4>Durations &amp; stagger</h4>
+        <div class="curve" style="align-items: flex-start; flex-direction: column; gap: 8px; justify-content: center;">
+          <div class="mono" style="color: var(--chalk);">micro&nbsp;&nbsp;&nbsp;.25–.5s</div>
+          <div class="mono" style="color: var(--chalk);">reveal&nbsp;&nbsp;.8–1s</div>
+          <div class="mono" style="color: var(--chalk);">wipe&nbsp;&nbsp;&nbsp;&nbsp;.9–1.1s</div>
+          <div class="mono" style="color: var(--chalk);">loader&nbsp;&nbsp;2.2s total</div>
+        </div>
+        <code>stagger .04 rows · .07 lines · .1 words</code>
+        <p>Loader: monogram assembles, BUILD 000→100, staircase exit. Wipe: staircase panel in indigo.</p>
+      </article>
+    </div>
+
+    <div class="token-strip">
+      <span><b>pad</b> clamp(16px, 2.4vw, 40px)</span>
+      <span><b>section</b> clamp(88px, 11vw, 168px)</span>
+      <span><b>radius</b> pills 56px · frames 12px · chips 8px</span>
+      <span><b>hairline</b> 1px · border 1.5px</span>
+      <span><b>frame shadow</b> 0 40px 80px −40px rgba(15,16,19,.55)</span>
+      <span><b>grain</b> .05 · steps(6) 1s</span>
+      <span><b>grid</b> 64px · rgba(250,249,244,.045)</span>
+      <span><b>selection</b> lime bg · ink text</span>
+    </div>
+  </section>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="tile-footer on-dark">
+    <div class="tile-footer__inner">
+      <div class="tile-footer__top">
+        <div>
+          <div class="eyebrow" style="color: var(--lime); margin-bottom: 14px;">(End) Style tile — v1.3 · 2026-12-21</div>
+          <p class="tile-footer__line">every step of the way.</p>
+        </div>
+        <div class="eyebrow" style="color: var(--ash); text-align: right; line-height: 1.9;">
+          Palette A · Page 01 of 01<br>
+          Tokens: docs/02-wu-studios-foundation.md<br>
+          Next: capture the 3 works → build the home skeleton
+        </div>
+      </div>
+      <div class="tile-footer__word" aria-hidden="true">WU Studios</div>
+    </div>
+    <div class="tile-footer__base">
+      <span class="eyebrow">© 2026 The WU Studios · With Us is With You, every step of the way.</span>
+      <span class="eyebrow">Ideate → Build &amp; manage → Market</span>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,71 @@
+"use client";
+
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+
+/** Field values captured by the multi-step brief (/start). Mirrors the zod schema. */
+export interface BriefDraft {
+  name: string;
+  email: string;
+  business: string;
+  website: string;
+  projectType: "" | "New website" | "Redesign" | "Online store" | "SEO" | "Content" | "Retainer";
+  package: "" | "ideation" | "web" | "marketing" | "unsure";
+  timeline: string;
+  budget: string;
+  goals: string;
+}
+
+export const emptyBriefDraft: BriefDraft = {
+  name: "",
+  email: "",
+  business: "",
+  website: "",
+  projectType: "",
+  package: "",
+  timeline: "",
+  budget: "",
+  goals: "",
+};
+
+interface BriefState {
+  draft: BriefDraft;
+  /** 0-based step index (4 steps: You → Project → Scope → Send) */
+  step: number;
+  /** Set when the brief has been accepted by /api/brief */
+  submittedId: string | null;
+
+  setField: <K extends keyof BriefDraft>(key: K, value: BriefDraft[K]) => void;
+  patchDraft: (patch: Partial<BriefDraft>) => void;
+  setStep: (step: number) => void;
+  setSubmittedId: (id: string | null) => void;
+  reset: () => void;
+}
+
+/**
+ * Brief draft — persisted to sessionStorage so an accidental refresh or a trip to
+ * the pricing section doesn't lose answers. PII stays in the browser tab only;
+ * it is cleared after a successful submit.
+ */
+export const useBriefStore = create<BriefState>()(
+  persist(
+    (set) => ({
+      draft: emptyBriefDraft,
+      step: 0,
+      submittedId: null,
+
+      setField: (key, value) => set((state) => ({ draft: { ...state.draft, [key]: value } })),
+      patchDraft: (patch) => set((state) => ({ draft: { ...state.draft, ...patch } })),
+      setStep: (step) => set({ step }),
+      setSubmittedId: (id) => set({ submittedId: id }),
+      reset: () => set({ draft: emptyBriefDraft, step: 0, submittedId: null }),
+    }),
+    {
+      name: "wu-brief-draft",
+      version: 1,
+      storage: createJSONStorage(() => sessionStorage),
+      partialize: (state) => ({ draft: state.draft, step: state.step }),
+      skipHydration: true,
+    },
+  ),
+);

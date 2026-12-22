@@ -1,0 +1,133 @@
+{
+  "siteSettings": {
+    "email": "hello@wustudios.example",
+    "availability": "Open for builds",
+    "location": "Working worldwide",
+    "timeZone": "Africa/Lagos",
+    "instagram": "",
+    "linkedin": "",
+    "behance": ""
+  },
+  "projects": [
+    {
+      "_id": "project-lovenvows",
+      "title": "Lovenvows",
+      "slug": "lovenvows",
+      "client": "Lovenvows Ltd",
+      "sector": "Weddings / SaaS platform",
+      "type": "Platform",
+      "filter": "platforms",
+      "year": "2026",
+      "liveUrl": "https://lovenvows.com",
+      "featured": true,
+      "order": 1,
+      "tagline": "The Digital Home for Modern African Weddings",
+      "summary": "Digital invites and wedsites, Asoebi payments, guest management, a Wall of Love, QR access and a vendor marketplace — one platform for the whole wedding.",
+      "outcome": "One platform for the whole wedding — from digital invites to Asoebi payments and every guest in between.",
+      "situation": "A modern African wedding is not one day or one vendor. It is invitations, wedsites, Asoebi fabric and payments, guest lists, gifts, memories and a long list of vendors who all need to be in the same place. Lovenvows came to us to turn that sprawl into a single digital home couples and their guests could actually enjoy using.",
+      "constraint": "It had to feel like a celebration, not a dashboard — and stay quick on a phone, which is where most couples and their guests will open it.",
+      "changes": [
+        {
+          "title": "Digital invites & wedsites",
+          "copy": "A couple's first impression, online. Invites and wedsites give every wedding its own home — the story, the schedule, the details — and give guests one link they can keep coming back to."
+        },
+        {
+          "title": "Asoebi payments",
+          "copy": "Asoebi is part of the celebration, but collecting for it is usually a spreadsheet and a group chat. Lovenvows brings fabric selections and payments into the platform so nobody is chasing transfers."
+        },
+        {
+          "title": "Guest management & QR access",
+          "copy": "Guest lists, RSVPs and entry belong together. QR access gives the door a simple check-in that matches the list, without a paper register or a name shouted across the room."
+        },
+        {
+          "title": "Wall of Love & vendor marketplace",
+          "copy": "A Wall of Love keeps wishes and memories in one place, while the vendor marketplace connects couples with the people who make the day happen — all inside the same platform."
+        }
+      ],
+      "result": "Lovenvows is live at lovenvows.com: digital invites and wedsites, Asoebi payments, guest management, QR access, a Wall of Love and a vendor marketplace in one place. Open it, click around and judge it the way a couple would.",
+      "services": ["Web Building & Management"],
+      "metrics": [],
+      "permission": false
+    },
+    {
+      "_id": "project-lamide-johnson",
+      "title": "Lamide Johnson",
+      "slug": "lamide-johnson",
+      "client": "Olamide Johnson",
+      "sector": "Personal brand / Startup ecosystem",
+      "type": "Personal brand",
+      "filter": "personal-brands",
+      "year": "2026",
+      "liveUrl": "https://lamidejohnson.com/",
+      "featured": true,
+      "order": 2,
+      "tagline": "Helping founders build, ventures scale, and ecosystems grow",
+      "summary": "Personal brand site for Olamide Johnson — Co-Founder, Startup Ecosystem Builder, Venture Partner and Mentor. About, Work, Writing, Books and Contact.",
+      "outcome": "A personal brand that brings the work, the writing and the books together — and gives the next founder an easy way in.",
+      "situation": "Olamide Johnson works across founders, ventures and ecosystems: Co-Founder, Startup Ecosystem Builder, Venture Partner and Mentor. The site needed to hold all of that without feeling like a portfolio or a CV.",
+      "constraint": "The brand is the person. The design had to get out of the way of the voice and make Work, Writing, Books and Contact obvious within a single visit.",
+      "changes": [
+        {
+          "title": "A homepage with a point of view",
+          "copy": "One clear statement leads: helping founders build, ventures scale and ecosystems grow. Everything below it exists to prove that, not to fill space."
+        },
+        {
+          "title": "Work & ventures in one place",
+          "copy": "A structured Work section gives the ventures and roles a clean, scannable home — useful for partners, journalists and founders checking the credentials."
+        },
+        {
+          "title": "Writing and books, side by side",
+          "copy": "Writing and Books are treated as first-class parts of the brand, not footer links. Someone who arrives for an essay can find the books, and the other way round."
+        },
+        {
+          "title": "A direct path to contact",
+          "copy": "The next introduction is never more than a click away. Contact stays visible and plain — no forms that swallow the message."
+        }
+      ],
+      "result": "Lamidejohnson.com is live: About, Work, Writing, Books and Contact, all in a voice that sounds like Olamide rather than a template. Open it and see how a personal brand can carry a serious body of work without feeling heavy.",
+      "services": ["Web Building & Management"],
+      "metrics": [],
+      "permission": false
+    },
+    {
+      "_id": "project-nf-aware-nigeria",
+      "title": "NF Aware Nigeria",
+      "slug": "nf-aware-nigeria",
+      "client": "NF Aware Nigeria",
+      "sector": "Health nonprofit / Awareness",
+      "type": "Nonprofit",
+      "filter": "nonprofits",
+      "year": "2026",
+      "liveUrl": "https://nfaware.vercel.app/",
+      "featured": true,
+      "order": 3,
+      "tagline": "Understanding NF Together",
+      "summary": "Nonprofit awareness site for neurofibromatosis in Nigeria — know the facts, real voices, medical insights and ways to take action.",
+      "outcome": "A calm, clear home for neurofibromatosis awareness in Nigeria — facts, real voices and a way to take action.",
+      "situation": "Neurofibromatosis is little known and often misunderstood. NF Aware Nigeria needed a website that could explain it plainly to patients, families and supporters without leaning on clinical coldness or fear.",
+      "constraint": "The audience arrives from search, social and word of mouth — often on a phone, often anxious. Every page had to answer 'what is NF?' and 'what can I do?' quickly.",
+      "changes": [
+        {
+          "title": "Facts first",
+          "copy": "The About NF section explains neurofibromatosis in plain language and gives people a calm starting point before anything else asks for their attention."
+        },
+        {
+          "title": "Real voices",
+          "copy": "Stories from people living with NF sit alongside the facts. They turn awareness from an abstract topic into something rooted in real Nigerian lives."
+        },
+        {
+          "title": "Medical insights, made readable",
+          "copy": "Medical information is organised for scanning, so patients, parents and clinicians can find the right guidance without wading through jargon."
+        },
+        {
+          "title": "Clear ways to take action",
+          "copy": "Get involved gives supporters, healthcare workers and partners a simple next step — share, ask, connect and help the work grow."
+        }
+      ],
+      "result": "nfaware.vercel.app is live — facts, real voices, medical insights and clear ways to get involved, brought together on a site built to work as naturally on a phone in a waiting room as it does on a desktop. Click through, and if you can, share the page with someone who needs it.",
+      "services": ["Web Building & Management"],
+      "metrics": [],
+      "permission": false
+    }
+  ]
+}
