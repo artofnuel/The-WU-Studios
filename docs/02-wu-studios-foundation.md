@@ -1541,7 +1541,7 @@ What actually shipped, where it differs from the v1.3 spec above, and how to run
 |---|---|
 | `/` | Hero → TrustStrip → HomeIndex → Belief (01) → SelectedBuilds (02, pinned horizontal scrub ≥900px, snap rail otherwise) → TheFix (03, lens / drag divider / static toggle under reduced motion; illustrative before labelled) → TheRoute (04, 3 packages / 7 stations computed from `lib/services.ts`) → ProcessBand → Company (05, name marquee + studio promises, no invented quotes) → TheWall (06, drag field, reduced-motion rails) → Footer with compact brief form |
 | `/work` | The Index: list + grid explorer with filters; rows open build logs |
-| `/work/[slug]` | 3 static case pages (lovenvows, lamide-johnson, nf-aware-nigeria): hero, meta row, brief, what we changed, what we built (real desktop + mobile captures), result (LIVE chip when no metrics), screens, next build, CTA |
+| `/work/[slug]` | 6 static case pages (lovenvows, lamide-johnson, nf-aware-nigeria, aquatec, n-tier, raum): hero, meta row, brief, what we changed, what we built (real desktop + mobile captures), result (LIVE chip when no metrics), screens, next build, CTA |
 | `/services` | 3 packages / 7 stations, quote factors, FAQ; `Service` + `FAQPage` JSON-LD |
 | `/process` · `/studio` · `/privacy` | Process steps, studio story, plain-language privacy (incl. `wu-brief-draft` sessionStorage, Sanity/Resend/Vercel/Upstash, share-link caveat) |
 | `/start` | 4-step brief (You → Project → Scope → Send); draft persisted in zustand `sessionStorage`, shared with footer form |
@@ -1553,10 +1553,11 @@ What actually shipped, where it differs from the v1.3 spec above, and how to run
 
 ### 14.3 Content, media & OG pipeline
 
-- Sanity project `y288ivtx` (org `ovtaij19n`): `production` (public) + `briefs` (private). CORS allows `http://localhost:3000`. Schemas in `sanity/schemas/`; after schema edits run `pnpm exec sanity schema extract --force`, `pnpm exec sanity typegen generate`, then `pnpm seed`.
+- Sanity project `75fsf9sn`: `production` (public) + `briefs` (private). CORS allows `http://localhost:3000`. Schemas in `sanity/schemas/`; after schema edits run `pnpm exec sanity schema extract --force`, `pnpm exec sanity typegen generate`, then `pnpm seed`.
 - `lib/content/index.ts` reads Sanity via GROQ and falls back to `lib/content/seed.json` when env vars are absent. Seed covers carry no images → `PreviewMock` art; live Sanity covers load from `cdn.sanity.io` through `next/image`.
+- New works added to the index after the original three: **Aquatec** (`aquatec`, Platform / `platforms`, Aquatec Ltd — on-demand water delivery app, live at `https://aquatec-one.vercel.app/`), **n-Tier** (`n-tier`, Launch site / `websites`, n-Tier Technology Group, US), **Raum Africa** (`raum`, Platform / `platforms`, short-let platform, Lagos). They sit at orders 4–6 with `featured: false`, `metrics: []`, `permission: false`; their copy describes what is on the live sites (Aquatec's testimonials, Aquatec coin rewards and subscription claims; Raum's 200+ properties/23 states/25,000 users and investment figures are on-site claims, not audited WU Studios metrics). Index filters now include Platforms, Websites, Stores (hidden when empty), Personal brands, Nonprofits; TheWall rows and palettes in `components/ui/ProjectPreview.tsx` / `components/work/ProjectVisual.tsx` include all six slugs.
 - Screenshots: `pnpm capture` (Playwright Chromium, `scripts/capture.mjs`) writes `public/img/work/<slug>/{cover,tall,full}.png`; `pnpm captures:upload` attaches `cover`/`tall` to the Sanity docs; `pnpm og` renders `public/og/default.jpg` + `public/og/<slug>.jpg` (1200×630 JPEG, reads local captures — run after `capture`).
-- Brief record gained `projectType` (New website · Redesign · Online store · SEO · Content · Retainer) alongside the existing package chip, timeline, budget, goals. Footer form posts the same payload to `/api/brief`, returns the same share link + PDF success state, and links to `/start` ("Prefer the full brief?").
+- Brief record gained `projectType` (New website · Redesign · Online store · SEO · Content · Retainer) and multi-select `packages` (`ideation`, `web`, `marketing` combinable; `full` = all three and `unsure` are exclusive; `togglePackage` / `normalizePackages` in `lib/brief/schema.ts`), with legacy single `package` docs still read via the store fallback. Timeline, budget, goals unchanged. Footer form posts the same payload to `/api/brief`, returns the same share link + PDF success state, and links to `/start` ("Prefer the full brief?"). The zustand `wu-brief-draft` store is at version 2 with a v1 → v2 migration (`package` string → `packages` array).
 - JSON-LD: `Organization` (layout), `WebSite` (home), `Service` + `FAQPage` (`/services`), `CreativeWork` + `BreadcrumbList` (`/work/[slug]`).
 
 ### 14.4 Scripts & environment
@@ -1565,8 +1566,8 @@ What actually shipped, where it differs from the v1.3 spec above, and how to run
 |---|---|
 | `pnpm dev` / `build` / `start` | Next.js dev / production build / serve |
 | `pnpm lint` · `typecheck` · `test` · `format` | ESLint, `tsc --noEmit`, Vitest, Prettier |
-| `pnpm seed` | Upsert the 4 seed documents into Sanity `production` (needs `.env.local` write token) |
-| `pnpm capture` | Playwright screenshots of the 3 live works → `public/img/work/<slug>/` |
+| `pnpm seed` | Upsert the 7 seed documents (site settings + 6 projects) into Sanity `production` (needs `.env.local` write token) |
+| `pnpm capture` | Playwright screenshots of the live works (all `seed.json` projects, or pass slugs) → `public/img/work/<slug>/` |
 | `pnpm captures:upload` | Upload `cover` + `tall` images to the matching Sanity project docs |
 | `pnpm og` | Render static 1200×630 OG cards from brand fonts → `public/og/` |
 | `pnpm shots [outDir] [baseUrl]` | Visual QA pass at 1440 + 390 across all public routes; reports console/network errors |
@@ -1576,7 +1577,7 @@ Env keys (see `.env.example`; `.env.local` is git-ignored): `NEXT_PUBLIC_SITE_UR
 ### 14.5 Still needed before launch
 
 1. Real domain + mailbox → `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`, verify domain in Resend, set `BRIEF_FROM_EMAIL` + `BRIEF_NOTIFY_EMAIL`, add `RESEND_API_KEY`, Upstash vars, `SANITY_API_READ_TOKEN` if `production` ever goes private.
-2. Work facts: years, role, written permissions, real metrics and testimonials (flip `permission: true` + add `metrics`/`testimonial` in Sanity — no invented numbers), real before-shots to replace the illustrative before in TheFix and "What we built" on cases.
+2. Work facts: years, role, written permissions, real metrics and testimonials for all six works (flip `permission: true` + add `metrics`/`testimonial` in Sanity — no invented numbers); confirm canonical live URLs and verify on-site claims/testimonials before presenting them as verified (Aquatec's named customer reviews and coin/subscription claims; Raum's 200+ properties, 23 states, 25,000 users, $500 co-hosting / up to 30% returns and named guest testimonials); real before-shots to replace the illustrative before in TheFix and "What we built" on cases.
 3. Founder bio + photo, founding year, social handles, confirm Lagos/time zone; trim service menu §2.4 if anything in `lib/services.ts` is not real.
 4. Optional polish: loader / staircase page wipe, custom cursor; regenerate `pnpm og` whenever covers/case copy change; Lighthouse + accessibility pass on the deployed preview.
 
@@ -1747,4 +1748,4 @@ All measured values (palette, type sizes, easings, durations, section heights) a
 
 ---
 
-*End of foundation v1.4 — build shipped & QA'd. Locked: Palette A · "With Us is With You, every step of the way." · Anton + Barlow Condensed + Archivo + JetBrains Mono · packages Ideation & Consultation / Web Building & Management / Digital Marketing & Growth · request-a-quote with shareable briefs · Next.js · works: Lovenvows, Lamide Johnson, NF Aware Nigeria · domain/email TBD. Stack as built: Next.js 16.5 Cache Components · React 19 · Tailwind v4 · pnpm · GSAP + Lenis · zustand · Sanity 7 (`/admin`) · Resend · `@react-pdf/renderer`. See §14 for routes, scripts, env and launch checklist; `README.md` for the quickstart.*
+*End of foundation v1.4 — build shipped & QA'd. Locked: Palette A · "With Us is With You, every step of the way." · Anton + Barlow Condensed + Archivo + JetBrains Mono · packages Ideation & Consultation / Web Building & Management / Digital Marketing & Growth · request-a-quote with shareable briefs · Next.js · works: Lovenvows, Lamide Johnson, NF Aware Nigeria, Aquatec, n-Tier, Raum Africa · domain/email TBD. Stack as built: Next.js 16.5 Cache Components · React 19 · Tailwind v4 · pnpm · GSAP + Lenis · zustand · Sanity 7 (`/admin`) · Resend · `@react-pdf/renderer`. See §14 for routes, scripts, env and launch checklist; `README.md` for the quickstart.*

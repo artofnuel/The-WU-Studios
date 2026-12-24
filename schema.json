@@ -76,28 +76,20 @@
         },
         "optional": true
       },
+      "packages": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "string"
+          }
+        },
+        "optional": true
+      },
       "package": {
         "type": "objectAttribute",
         "value": {
-          "type": "union",
-          "of": [
-            {
-              "type": "string",
-              "value": "ideation"
-            },
-            {
-              "type": "string",
-              "value": "web"
-            },
-            {
-              "type": "string",
-              "value": "marketing"
-            },
-            {
-              "type": "string",
-              "value": "unsure"
-            }
-          ]
+          "type": "string"
         },
         "optional": true
       },

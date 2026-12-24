@@ -27,7 +27,8 @@ export type Brief = {
   business?: string;
   website?: string;
   projectType?: string;
-  package?: "ideation" | "web" | "marketing" | "unsure";
+  packages?: Array<string>;
+  package?: string;
   timeline?: string;
   budget?: string;
   goals?: string;

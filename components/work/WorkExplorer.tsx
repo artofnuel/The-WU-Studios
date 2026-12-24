@@ -82,11 +82,11 @@ export function WorkExplorer({ projects }: { projects: Project[] }) {
           </h1>
           <div className="mt-8 grid gap-x-12 gap-y-4 md:grid-cols-[1fr_auto] md:items-end">
             <p className="max-w-[52ch] text-lead text-chalk/85">
-              Every site in this index is live and owned by the person we built it for. Open any
+              Every site in this index is live and owned by the client we built it for. Open any
               row for the build log — and the live site is one click away once you&rsquo;re in.
             </p>
             <p className="eyebrow text-ash">
-              Platforms · Personal brands · Nonprofits · And growing
+              Platforms · Websites · Stores · Personal brands · Nonprofits
             </p>
           </div>
         </div>

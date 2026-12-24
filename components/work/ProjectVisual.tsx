@@ -9,7 +9,14 @@ import {
   type PreviewSlug,
 } from "@/components/ui/ProjectPreview";
 
-const KNOWN: PreviewSlug[] = ["lovenvows", "lamide-johnson", "nf-aware-nigeria"];
+const KNOWN: PreviewSlug[] = [
+  "lovenvows",
+  "lamide-johnson",
+  "nf-aware-nigeria",
+  "aquatec",
+  "n-tier",
+  "raum",
+];
 
 /** Map a project slug onto one of the art-directed stand-in palettes. */
 export function previewSlugFor(slug: string): PreviewSlug {
@@ -140,6 +147,9 @@ const detailLabels: Record<PreviewSlug, string[]> = {
   lovenvows: ["Invites · Wedsites", "Asoebi payments", "Guest management · QR", "Wall of Love · Vendors"],
   "lamide-johnson": ["Work · Ventures", "Writing · Books", "About · Contact", "Personal brand"],
   "nf-aware-nigeria": ["Facts first", "Real voices", "Medical insights", "Get involved"],
+  "aquatec": ["Order water", "Subscriptions", "Why Aquatec", "Company · FAQs"],
+  "n-tier": ["Work areas", "Insights library", "Practice · CareInformatics", "About · Contact"],
+  "raum": ["Verified shortlets", "Host · Property management", "Invest · Co-hosting", "Eco-smart stays"],
 };
 
 /** Pick a detail label for a project + index. */

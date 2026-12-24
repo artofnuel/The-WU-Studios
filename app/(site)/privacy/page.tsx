@@ -45,7 +45,7 @@ const sections = [
         <ul>
           <li>Your name and email address (required).</li>
           <li>
-            Business name, current website, project type, package, timeline, budget range and the
+            Business name, current website, project type, packages, timeline, budget range and the
             description of what you are building — whatever you choose to include.
           </li>
           <li>The date and time you sent the brief, and basic request details such as your IP address and browser user agent, kept with the record for security.</li>

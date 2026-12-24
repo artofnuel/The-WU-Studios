@@ -53,6 +53,10 @@ export function SelectedBuilds({ projects }: { projects: Project[] }) {
         section.dataset.pinned = "true";
         const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
 
+        const updateFromProgress = (progress: number) => {
+          setActive(Math.min(count - 1, Math.max(0, Math.round(progress * (count - 1)))));
+        };
+
         const tween = gsap.to(track, {
           x: () => -distance(),
           ease: "none",
@@ -64,12 +68,12 @@ export function SelectedBuilds({ projects }: { projects: Project[] }) {
             scrub: 0.65,
             anticipatePin: 1,
             invalidateOnRefresh: true,
-            onUpdate: updateFromRects,
-            onRefresh: updateFromRects,
+            onUpdate: (self) => updateFromProgress(self.progress),
+            onRefresh: (self) => updateFromProgress(self.progress),
           },
         });
 
-        updateFromRects();
+        updateFromProgress(0);
 
         return () => {
           delete section.dataset.pinned;
@@ -82,7 +86,7 @@ export function SelectedBuilds({ projects }: { projects: Project[] }) {
 
       return () => mm.revert();
     },
-    { scope: sectionRef },
+    { scope: sectionRef, dependencies: [count] },
   );
 
   if (count === 0) return null;
@@ -117,8 +121,8 @@ export function SelectedBuilds({ projects }: { projects: Project[] }) {
               </em>
             </h2>
             <p className="max-w-[46ch] text-[15px] leading-[1.6] text-chalk/75">
-              Builds from the first chapter. Every one is live — click through and judge for
-              yourself.
+              Platforms, stores, brands and nonprofits. Every one is live — click through and
+              judge for yourself.
             </p>
           </div>
         </div>

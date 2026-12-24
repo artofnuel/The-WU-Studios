@@ -18,17 +18,27 @@ export const brief = defineType({
     defineField({ name: "website", title: "Current website", type: "string" }),
     defineField({ name: "projectType", title: "Project type", type: "string" }),
     defineField({
-      name: "package",
-      title: "Package",
-      type: "string",
+      name: "packages",
+      title: "Packages",
+      type: "array",
+      of: [{ type: "string" }],
+      description:
+        "One or more packages. Core packages can be combined; “Full package” and “Not sure yet” are exclusive.",
       options: {
         list: [
           { title: "Ideation & Consultation", value: "ideation" },
           { title: "Web Building & Management", value: "web" },
           { title: "Digital Marketing & Growth", value: "marketing" },
+          { title: "Full package — all three", value: "full" },
           { title: "Not sure yet", value: "unsure" },
         ],
       },
+    }),
+    defineField({
+      name: "package",
+      title: "Package (legacy — single select)",
+      type: "string",
+      hidden: true,
     }),
     defineField({ name: "timeline", title: "Timeline", type: "string" }),
     defineField({ name: "budget", title: "Budget range", type: "string" }),

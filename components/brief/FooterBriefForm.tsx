@@ -13,7 +13,7 @@ import {
   packageLabels,
   projectTypeOptions,
   timelineOptions,
-  type BriefPackage,
+  togglePackage,
 } from "@/lib/brief/schema";
 import { site } from "@/lib/site";
 import { useBriefStore } from "@/lib/store/brief";
@@ -76,7 +76,6 @@ export function FooterBriefForm() {
   const submit = async () => {
     const payload = {
       ...draft,
-      package: draft.package || ("unsure" as const),
       company_website: honeypot,
     };
     const parsed = briefSchema.safeParse(payload);
@@ -331,6 +330,7 @@ export function FooterBriefForm() {
                 key={option}
                 className={cn(
                   chipClasses({ tone: checked ? "lime" : "outline-light" }),
+                  checked && "border-lime bg-lime text-ink",
                   chipBase,
                   "h-8 px-3 text-[10px]",
                 )}
@@ -352,38 +352,42 @@ export function FooterBriefForm() {
         </div>
       </fieldset>
 
-      {/* Package chips */}
+      {/* Package chips — multi-select */}
       <fieldset className="mt-4">
-        <legend className="mb-2.5 eyebrow text-ash">Package</legend>
-        <div className="flex flex-wrap gap-1.5" {...ariaProps("package")}>
+        <legend className="mb-2.5 eyebrow text-ash">
+          Packages <span className="text-smoke">(pick one or more)</span>
+        </legend>
+        <div className="flex flex-wrap gap-1.5" {...ariaProps("packages")}>
           {briefPackageValues.map((value) => {
-            const checked = draft.package === value;
+            const checked = draft.packages.includes(value);
             return (
               <label
                 key={value}
                 className={cn(
                   chipClasses({ tone: checked ? "lime" : "outline-light" }),
+                  checked && "border-lime bg-lime text-ink",
                   chipBase,
                   "h-8 px-3 text-[10px]",
                 )}
               >
-                {value === "unsure" ? "Not sure yet" : packageLabels[value as BriefPackage]}
+                {packageLabels[value]}
                 <input
-                  type="radio"
-                  name="footer-package"
+                  id={value === briefPackageValues[0] ? "fb-packages" : undefined}
+                  type="checkbox"
+                  name="packages"
                   value={value}
                   className="sr-only"
                   checked={checked}
                   onChange={() => {
-                    setField("package", value);
-                    clearError("package");
+                    setField("packages", togglePackage(draft.packages, value));
+                    clearError("packages");
                   }}
                 />
               </label>
             );
           })}
         </div>
-        {err("package")}
+        {err("packages")}
       </fieldset>
 
       {/* Budget + timeline as compact selects */}

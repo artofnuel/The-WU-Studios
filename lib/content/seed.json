@@ -128,6 +128,126 @@
       "services": ["Web Building & Management"],
       "metrics": [],
       "permission": false
+    },
+    {
+      "_id": "project-aquatec",
+      "title": "Aquatec",
+      "slug": "aquatec",
+      "client": "Aquatec Ltd",
+      "sector": "Water delivery / On-demand app",
+      "type": "Platform",
+      "filter": "platforms",
+      "year": "2025",
+      "liveUrl": "https://aquatec-one.vercel.app/",
+      "featured": false,
+      "order": 4,
+      "tagline": "Stay Hydrated, Anytime, Anywhere",
+      "summary": "App landing site and company story for Aquatec Ltd — on-demand delivery of top water brands, one-time orders or subscriptions, rewards coins and app download links.",
+      "outcome": "One clear front door for a water delivery app — order once or subscribe, meet the team and get answers before downloading.",
+      "situation": "Aquatec Ltd delivers trusted water brands to homes, offices, gyms and events through its own app. The business needed a website that could explain the service quickly, show the app in action and send customers to the App Store or Google Play — while also carrying the company story, team and FAQs behind it.",
+      "constraint": "The product lives in an app, so the site had to sell the app experience with a simple, visual pitch rather than a wall of detail — speaking to one-time buyers, subscription customers and offices at once, with Aquatec's blue as the single accent.",
+      "changes": [
+        {
+          "title": "A promise on the first screen",
+          "copy": "“Stay Hydrated, Anytime, Anywhere” leads the homepage over a blue hero card with a three-phone product shot and App Store / Google Play badges. The pitch — top water brands delivered to your door, one-time or on a schedule — lands before a visitor scrolls."
+        },
+        {
+          "title": "Two ways to order, side by side",
+          "copy": "The features section splits the offer into Buy Instantly (browse water brands in different bottle sizes and packaging, then get fast delivery) and Subscription (daily, twice a week, three times a week, weekends — or custom plans for homes, offices, gyms and events). Each path gets its own illustration and plain-language explanation."
+        },
+        {
+          "title": "Reasons to trust the service",
+          "copy": "Four standout features — access to multiple brands, flexible ordering, timely and reliable delivery, and earning coins as you shop — are set in a scannable icon grid. A Company page adds Aquatec's story, six core values and the team, so the brand has a face behind the app."
+        },
+        {
+          "title": "Answers, proof and a way to reach support",
+          "copy": "Customer testimonials, an FAQ accordion covering orders, scheduling, deliveries, coins and subscriptions, a contact form, a Sanity-backed blog and clear legal pages all sit in the navigation and footer. Someone deciding whether to download finds the answer without leaving the site."
+        }
+      ],
+      "result": "aquatec-one.vercel.app is live — a blue hero with the app store badges, instant-order and subscription paths, company and team pages, testimonials, FAQs, a blog and contact/support pages under one roof. Open it and see how a water delivery app introduces itself.",
+      "services": ["Web Building & Management"],
+      "metrics": [],
+      "permission": false
+    },
+    {
+      "_id": "project-n-tier",
+      "title": "n-Tier",
+      "slug": "n-tier",
+      "client": "n-Tier Technology Group",
+      "sector": "Research & advisory / Health, AI & policy",
+      "type": "Launch site",
+      "filter": "websites",
+      "year": "2026",
+      "liveUrl": "https://www.ntiertechnology.com/",
+      "featured": false,
+      "order": 5,
+      "tagline": "Where Research Meets Practice",
+      "summary": "Website for n-Tier Technology Group — a collective of practitioner scholars applying evidence-based insights across healthcare, life sciences, public health and AI.",
+      "outcome": "A research practice online — clear work areas, a growing insights library and a direct route for clients and scholars to start a conversation.",
+      "situation": "n-Tier Technology Group brings together practitioner scholars who apply evidence-based insights to complex problems in business, technology, healthcare and public policy. The group needed a site that could carry serious research credentials and publish its thinking without looking like a generic consultancy.",
+      "constraint": "The audience is split between organisations looking for expert help and PhD-level scholars looking for a network, so the site had to read credibly to both — substantial enough to earn trust, simple enough to scan without jargon.",
+      "changes": [
+        {
+          "title": "A thesis on the first screen",
+          "copy": "“Where Research Meets Practice” leads the homepage, followed by a short statement of who n-Tier is and the fields it works in. The positioning lands before a visitor has to scroll."
+        },
+        {
+          "title": "Work areas mapped as practice",
+          "copy": "Careinformatics, SourceLab Health, Managed Computing and Agricultural Tech are organised into a clear practice structure, with frontier areas like Health Econometrics and Bioinformatics shown as in development. The structure shows the breadth of the group without losing the thread."
+        },
+        {
+          "title": "Insights treated as the main event",
+          "copy": "A dedicated insights library publishes articles across healthcare informatics, data and AI, public health and policy, and life sciences — with a featured read and a structured feed that is easy to browse. The writing proves the expertise better than any about page could."
+        },
+        {
+          "title": "Clear doors for clients and scholars",
+          "copy": "About Us sets out the group's focus and the invitation for PhDs and PhD students to join the network, while contact details stay visible across the site. Clients and scholars each find their next step without guessing."
+        }
+      ],
+      "result": "ntiertechnology.com is live — a homepage with a point of view, work areas that explain the practice, an insights library across four categories and an open door for scholars. Read a piece in Insights and see how research can be published with clarity.",
+      "services": ["Web Building & Management"],
+      "metrics": [],
+      "permission": false
+    },
+    {
+      "_id": "project-raum",
+      "title": "Raum Africa",
+      "slug": "raum",
+      "client": "Raum Africa",
+      "sector": "Short-term rentals / Proptech",
+      "type": "Platform",
+      "filter": "platforms",
+      "year": "2026",
+      "liveUrl": "https://www.raum.africa/",
+      "featured": false,
+      "order": 6,
+      "tagline": "Find your dream stay — fast, easy and trusted",
+      "summary": "Short-let platform for Nigeria — verified stay listings, property management for hosts, real estate investment and a blog, all under one roof.",
+      "outcome": "A hospitality super-platform in one place — book a stay, list a property or invest, and each audience gets its own front door.",
+      "situation": "Raum Africa connects guests with verified short-term apartments across Nigeria while giving hosts tools to manage bookings, pricing and guest communication. The business also spans real estate acquisition support and a co-hosting investment product, so one website had to make all of those doors easy to find.",
+      "constraint": "Guests, hosts and investors arrive with different questions. The homepage had to sell the stay while routing each visitor to the right product in a click, and stay warm and visual instead of reading like a property spreadsheet.",
+      "changes": [
+        {
+          "title": "A search-led first screen",
+          "copy": "The hero opens over the Raum listings with a search bar for title, city and bedrooms, so a guest can move from landing to a shortlist without leaving the first screen. Overlay text and a single field keep the promise simple: find your dream stay, fast, easy and trusted."
+        },
+        {
+          "title": "Three services, three clear lanes",
+          "copy": "Property management for hosts, eco-smart short-term rentals for guests and real estate acquisition support for investors are explained as separate offerings. Each card has its own “More details” path into a dedicated page."
+        },
+        {
+          "title": "Guest, host and invest journeys",
+          "copy": "Dedicated pages expand what each audience gets: verified listings, 24/7 support, advance booking and app downloads for guests; sign-up, document uploads, listing and payouts for hosts; and the $500 co-hosting investment model for investors. Every path has a clear next step."
+        },
+        {
+          "title": "Trust built from real detail",
+          "copy": "Shortlet amenities — air conditioning, 24/7 power, gym, full kitchen, parking, security, WiFi, pool and hot bath — sit alongside FAQ answers, mission and values, and Lagos office contact details. The site gives visitors reasons to believe before they book, host or invest."
+        }
+      ],
+      "result": "raum.africa is live — a search-led homepage, dedicated guest, host and invest pages, app download paths and company details under one brand. Open it as a guest, a host or an investor and see how one platform speaks to all three.",
+      "services": ["Web Building & Management"],
+      "metrics": [],
+      "permission": false
     }
   ]
 }

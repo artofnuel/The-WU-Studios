@@ -1,15 +1,49 @@
 import { z } from "zod";
 
-/** Package slugs shared with Sanity (`brief.package`) and the draft store. */
-export const briefPackageValues = ["ideation", "web", "marketing", "unsure"] as const;
+/** Package slugs shared with Sanity (`brief.packages`) and the draft store. */
+export const briefPackageValues = ["ideation", "web", "marketing", "full", "unsure"] as const;
 export type BriefPackage = (typeof briefPackageValues)[number];
 
 export const packageLabels: Record<BriefPackage, string> = {
   ideation: "Ideation & Consultation",
   web: "Web Building & Management",
   marketing: "Digital Marketing & Growth",
+  full: "Full package — all three",
   unsure: "Not sure yet",
 };
+
+/** Package slugs that can be combined (everything except "full" / "unsure"). */
+const CORE_PACKAGES = ["ideation", "web", "marketing"] as const;
+
+/**
+ * Toggle a package in a multi-select list.
+ *  - core packages combine freely
+ *  - "full" and "unsure" are exclusive (picking one clears the rest)
+ */
+export function togglePackage(current: readonly BriefPackage[], value: BriefPackage): BriefPackage[] {
+  if (value === "full" || value === "unsure") {
+    return current.length === 1 && current[0] === value ? [] : [value];
+  }
+  const withoutExclusive = current.filter((item) => item === "ideation" || item === "web" || item === "marketing");
+  const next = withoutExclusive.includes(value)
+    ? withoutExclusive.filter((item) => item !== value)
+    : [...withoutExclusive, value];
+  return CORE_PACKAGES.filter((slug) => next.includes(slug));
+}
+
+/** Clean a raw package list: dedupe, enforce exclusivity, default to "unsure". */
+export function normalizePackages(values: readonly string[] | null | undefined): BriefPackage[] {
+  const raw = new Set(values ?? []);
+  if (raw.has("full")) return ["full"];
+  if (raw.has("unsure") && !CORE_PACKAGES.some((slug) => raw.has(slug))) return ["unsure"];
+  const core = CORE_PACKAGES.filter((slug) => raw.has(slug));
+  return core.length ? [...core] : ["unsure"];
+}
+
+/** Human-readable summary: "Web Building & Management + Digital Marketing & Growth". */
+export function formatPackages(packages: readonly BriefPackage[] | null | undefined): string {
+  return normalizePackages(packages).map((value) => packageLabels[value]).join(" + ");
+}
 
 export const projectTypeOptions = [
   "New website",
@@ -51,7 +85,13 @@ export const briefSchema = z.object({
   business: z.string().trim().max(120, "That business name is too long.").optional().default(""),
   website: websiteField.optional().default(""),
   projectType: z.string().trim().max(80).optional().default(""),
-  package: z.enum(briefPackageValues).optional().default("unsure"),
+  /** Multi-select: any of ideation / web / marketing, or "full", or "unsure". */
+  packages: z
+    .array(z.enum(briefPackageValues))
+    .max(briefPackageValues.length)
+    .optional()
+    .default([])
+    .transform((values) => normalizePackages(values)),
   timeline: z.string().trim().max(80).optional().default(""),
   budget: z.string().trim().max(80).optional().default(""),
   goals: z
@@ -69,13 +109,24 @@ export type BriefInput = z.infer<typeof briefSchema>;
 export const briefStepSchemas = [
   briefSchema.pick({ name: true, email: true, business: true }),
   z.object({
-    package: z.enum(briefPackageValues, "Pick a package — or “Not sure yet”."),
+    packages: z
+      .array(z.enum(briefPackageValues))
+      .min(1, "Pick at least one package — or “Not sure yet”.")
+      .max(briefPackageValues.length),
     timeline: briefSchema.shape.timeline,
   }),
   briefSchema.pick({ website: true, budget: true, goals: true }),
 ] as const;
 
-export type BriefStepField = "name" | "email" | "business" | "package" | "timeline" | "website" | "budget" | "goals";
+export type BriefStepField =
+  | "name"
+  | "email"
+  | "business"
+  | "packages"
+  | "timeline"
+  | "website"
+  | "budget"
+  | "goals";
 
 export const briefSteps = [
   { id: "you", label: "You", hint: "Who we're talking to" },
@@ -92,7 +143,7 @@ export interface BriefRecord {
   business: string;
   website: string;
   projectType: string;
-  package: BriefPackage;
+  packages: BriefPackage[];
   timeline: string;
   budget: string;
   goals: string;

@@ -2,7 +2,7 @@ import "server-only";
 
 import { Resend } from "resend";
 
-import { packageLabels, type BriefRecord } from "@/lib/brief/schema";
+import { formatPackages, type BriefRecord } from "@/lib/brief/schema";
 import { site } from "@/lib/site";
 
 function escapeHtml(value: string) {
@@ -21,7 +21,7 @@ function rows(brief: BriefRecord) {
     ["Business", brief.business || "—"],
     ["Current site", brief.website || "—"],
     ["Project type", brief.projectType || "—"],
-    ["Package", packageLabels[brief.package]],
+    ["Packages", formatPackages(brief.packages)],
     ["Timeline", brief.timeline || "—"],
     ["Budget", brief.budget || "—"],
   ];
@@ -79,7 +79,7 @@ export async function sendBriefEmails(
         subject: `New brief ${brief.id} — ${brief.name}${brief.business ? ` (${brief.business})` : ""}`,
         html: emailShell(
           "New project brief",
-          `<p style="margin:0 0 14px;font:600 20px/1.25 Arial,sans-serif;color:#0F1013">${escapeHtml(brief.name)} wants to talk about ${escapeHtml(packageLabels[brief.package])}.</p>
+          `<p style="margin:0 0 14px;font:600 20px/1.25 Arial,sans-serif;color:#0F1013">${escapeHtml(brief.name)} wants to talk about ${escapeHtml(formatPackages(brief.packages))}.</p>
            <table role="presentation" cellpadding="0" cellspacing="0" style="margin:10px 0 18px">${rows(brief)}</table>
            <div style="padding:16px;border-radius:10px;background:#F3F1E9;font:400 15px/1.55 Arial,sans-serif;color:#0F1013;white-space:pre-wrap">${escapeHtml(brief.goals)}</div>
            <p style="margin:22px 0 0"><a href="${escapeHtml(links.url)}" style="display:inline-block;background:#0F1013;color:#FAF9F4;text-decoration:none;border-radius:999px;padding:13px 22px;font:700 12px/1 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase">Open the brief</a>

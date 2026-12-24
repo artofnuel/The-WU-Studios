@@ -33,6 +33,30 @@ export const projectPalettes = {
     tile: "bg-[#0E7A6B]/10 border-[#0E7A6B]/20",
     art: "bg-[radial-gradient(circle_at_35%_40%,#8ED8CC_0%,transparent_55%),radial-gradient(circle_at_70%_75%,#0E7A6B_0%,transparent_60%)] bg-[#BCE3DC]",
   },
+  "aquatec": {
+    page: "bg-[#FFFFFF] text-[#232323]",
+    accent: "text-[#3871C1]",
+    soft: "text-[#667185]",
+    cta: "bg-[#3871C1] text-[#FFFFFF]",
+    tile: "bg-[#3871C1]/[0.06] border-[#3871C1]/15",
+    art: "bg-[radial-gradient(circle_at_35%_35%,#7FA9E3_0%,transparent_55%),radial-gradient(circle_at_72%_70%,#BFD8F7_0%,transparent_55%)] bg-[#EEF3F9]",
+  },
+  "n-tier": {
+    page: "bg-[#FFFFFF] text-[#1A1A1A]",
+    accent: "text-[#A11D0F]",
+    soft: "text-[#1A1A1A]/60",
+    cta: "bg-[#A11D0F] text-[#FFFFFF]",
+    tile: "bg-[#A11D0F]/[0.06] border-[#A11D0F]/15",
+    art: "bg-[radial-gradient(circle_at_35%_35%,#A11D0F_0%,transparent_50%),radial-gradient(circle_at_70%_70%,#E7C6C0_0%,transparent_55%)] bg-[#F5EFEC]",
+  },
+  "raum": {
+    page: "bg-[#151419] text-[#FFFFFF]",
+    accent: "text-[#5B72FF]",
+    soft: "text-[#FFFFFF]/65",
+    cta: "bg-[#2B46FF] text-[#FFFFFF]",
+    tile: "bg-white/[0.06] border-white/10",
+    art: "bg-[radial-gradient(circle_at_30%_30%,#2B46FF_0%,transparent_55%),radial-gradient(circle_at_72%_68%,#8A7A6A_0%,transparent_55%)] bg-[#23222B]",
+  },
 } as const;
 
 export const projectContent = {
@@ -59,6 +83,30 @@ export const projectContent = {
     accentPhrase: "Together.",
     body: "Know the facts, hear real voices, learn from medical insights — and take action.",
     cta: "Learn the facts",
+  },
+  "aquatec": {
+    brand: "Aquatec",
+    nav: ["Features", "Company", "Blog"],
+    heading: "Stay Hydrated, Anytime, Anywhere.",
+    accentPhrase: "Anytime, Anywhere.",
+    body: "Order top water brands and get them delivered to your door — one-time or on subscription.",
+    cta: "Download the app",
+  },
+  "n-tier": {
+    brand: "n-Tier",
+    nav: ["Work Areas", "Insights", "About Us"],
+    heading: "Where Research Meets Practice.",
+    accentPhrase: "Research Meets Practice.",
+    body: "Evidence-based insights for business, health and technology.",
+    cta: "Explore our work",
+  },
+  "raum": {
+    brand: "Raum",
+    nav: ["Listings", "Host", "Invest"],
+    heading: "Find your dream stay. Fast, easy and trusted.",
+    accentPhrase: "Fast, easy and trusted.",
+    body: "Verified shortlets across Nigeria — and tools for hosts and investors.",
+    cta: "Find a stay",
   },
 } as const;
 

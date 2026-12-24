@@ -7,7 +7,12 @@ import { CopyLinkButton } from "@/components/brief/CopyLinkButton";
 import { Chip } from "@/components/ui/Chip";
 import { SectionHead } from "@/components/ui/Eyebrow";
 import { getBrief } from "@/lib/brief/store";
-import { packageLabels, STATUS_LABELS, type BriefRecord } from "@/lib/brief/schema";
+import {
+  formatPackages,
+  packageLabels,
+  STATUS_LABELS,
+  type BriefRecord,
+} from "@/lib/brief/schema";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -80,7 +85,7 @@ function BriefSheet({ brief }: { brief: BriefRecord }) {
     ["Business / brand", brief.business || "—"],
     ["Current website", brief.website || "—"],
     ["Project type", brief.projectType || "—"],
-    ["Package", packageLabels[brief.package]],
+    ["Packages", formatPackages(brief.packages)],
     ["Timeline", brief.timeline || "—"],
     ["Budget range", brief.budget || "—"],
     ["Received", formatDate(brief.createdAt)],
@@ -106,7 +111,11 @@ function BriefSheet({ brief }: { brief: BriefRecord }) {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Chip tone="live">{STATUS_LABELS[brief.status]}</Chip>
-          <Chip tone="indigo">{packageLabels[brief.package]}</Chip>
+          {brief.packages.map((slug) => (
+            <Chip key={slug} tone={slug === "full" ? "indigo" : "default"}>
+              {packageLabels[slug]}
+            </Chip>
+          ))}
           {brief.timeline ? <Chip>{brief.timeline}</Chip> : null}
         </div>
       </header>

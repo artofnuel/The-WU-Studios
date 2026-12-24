@@ -3,7 +3,7 @@ import "server-only";
 import { getBriefsWriteClient } from "@/lib/sanity/client";
 import { hasSanityEnv } from "@/lib/sanity/config";
 
-import type { BriefInput, BriefRecord } from "./schema";
+import { normalizePackages, type BriefInput, type BriefRecord } from "./schema";
 
 /** True when the private briefs dataset can be written from this deployment. */
 export function isBriefStoreConfigured() {
@@ -26,7 +26,7 @@ export async function createBrief(
     business: input.business,
     website: input.website,
     projectType: input.projectType,
-    package: input.package,
+    packages: input.packages,
     timeline: input.timeline,
     budget: input.budget,
     goals: input.goals,
@@ -37,7 +37,7 @@ export async function createBrief(
 }
 
 const BRIEF_PROJECTION = `{
-  briefId, name, email, business, website, projectType, package, timeline, budget, goals, status, createdAt
+  briefId, name, email, business, website, projectType, packages, package, timeline, budget, goals, status, createdAt
 }`;
 
 interface BriefDoc {
@@ -47,7 +47,10 @@ interface BriefDoc {
   business?: string | null;
   website?: string | null;
   projectType?: string | null;
-  package?: BriefRecord["package"] | null;
+  /** Multi-select packages (current shape). */
+  packages?: string[] | null;
+  /** Legacy single-select package (pre-v1.4 briefs). */
+  package?: string | null;
   timeline?: string | null;
   budget?: string | null;
   goals?: string | null;
@@ -74,7 +77,9 @@ export async function getBrief(id: string): Promise<BriefRecord | null> {
     business: doc.business ?? "",
     website: doc.website ?? "",
     projectType: doc.projectType ?? "",
-    package: doc.package ?? "unsure",
+    packages: normalizePackages(
+      doc.packages?.length ? doc.packages : doc.package ? [doc.package] : undefined,
+    ),
     timeline: doc.timeline ?? "",
     budget: doc.budget ?? "",
     goals: doc.goals ?? "",

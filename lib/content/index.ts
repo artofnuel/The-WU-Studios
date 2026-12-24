@@ -107,7 +107,7 @@ function mapSanityProject(doc: SanityProjectDoc): Project {
 
 /**
  * All builds, ordered for the reel/index. Reads Sanity when configured; falls back
- * to the typed seed (the 3 supplied works) so the site always builds and renders.
+ * to the typed seed (all six works) so the site always builds and renders.
  */
 export async function getProjects(): Promise<Project[]> {
   "use cache";

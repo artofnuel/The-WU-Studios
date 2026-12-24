@@ -92,8 +92,9 @@ export const project = defineType({
     }),
     defineField({
       name: "featured",
-      title: "Featured in the reel",
-      description: "Max 5. Launch set: Lovenvows, Lamide Johnson, NF Aware Nigeria.",
+      title: "Featured work",
+      description:
+        "The first featured project is the home hero flagship. Leave on for the original launch set; new works join the reel and index regardless.",
       type: "boolean",
       group: "identity",
       initialValue: false,

@@ -67,7 +67,7 @@ export async function POST(request: Request) {
     business: input.business,
     website: input.website,
     projectType: input.projectType,
-    package: input.package,
+    packages: input.packages,
     timeline: input.timeline,
     budget: input.budget,
     goals: input.goals,

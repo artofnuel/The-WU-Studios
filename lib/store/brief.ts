@@ -3,14 +3,16 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-/** Field values captured by the multi-step brief (/start). Mirrors the zod schema. */
+import type { BriefPackage } from "@/lib/brief/schema";
+
+/** Field values captured by the multi-step brief (/start) and footer form. Mirrors the zod schema. */
 export interface BriefDraft {
   name: string;
   email: string;
   business: string;
   website: string;
   projectType: "" | "New website" | "Redesign" | "Online store" | "SEO" | "Content" | "Retainer";
-  package: "" | "ideation" | "web" | "marketing" | "unsure";
+  packages: BriefPackage[];
   timeline: string;
   budget: string;
   goals: string;
@@ -22,7 +24,7 @@ export const emptyBriefDraft: BriefDraft = {
   business: "",
   website: "",
   projectType: "",
-  package: "",
+  packages: [],
   timeline: "",
   budget: "",
   goals: "",
@@ -62,9 +64,27 @@ export const useBriefStore = create<BriefState>()(
     }),
     {
       name: "wu-brief-draft",
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => sessionStorage),
       partialize: (state) => ({ draft: state.draft, step: state.step }),
+      // v1 → v2: single `package` string became a multi-select `packages` array.
+      migrate: (persisted) => {
+        const state = (persisted ?? {}) as { draft?: Record<string, unknown>; step?: number };
+        const raw = state.draft ?? {};
+        const legacyPackage = typeof raw.package === "string" ? raw.package : "";
+        const { package: _legacy, ...rest } = raw;
+        void _legacy;
+        const packages = Array.isArray(raw.packages)
+          ? raw.packages.filter((value): value is BriefPackage => typeof value === "string")
+          : legacyPackage
+            ? ([legacyPackage] as BriefPackage[])
+            : [];
+        return {
+          ...state,
+          step: typeof state.step === "number" ? state.step : 0,
+          draft: { ...emptyBriefDraft, ...rest, packages } as BriefDraft,
+        } as never;
+      },
       skipHydration: true,
     },
   ),

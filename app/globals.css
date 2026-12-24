@@ -271,7 +271,10 @@
   }
 
   [data-pinned] .reel-track {
-    overflow-x: hidden;
+    /* The track itself moves via transform — it must not clip its own cards.
+       The section's overflow-hidden still crops cleanly at the viewport edge. */
+    width: max-content;
+    overflow-x: visible;
     scroll-snap-type: none;
   }
 

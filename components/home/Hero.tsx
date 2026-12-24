@@ -6,7 +6,14 @@ import { HeroIntro } from "@/components/home/HeroIntro";
 import { site } from "@/lib/site";
 import type { Project } from "@/lib/content/types";
 
-const KNOWN_SLUGS: PreviewSlug[] = ["lovenvows", "lamide-johnson", "nf-aware-nigeria"];
+const KNOWN_SLUGS: PreviewSlug[] = [
+  "lovenvows",
+  "lamide-johnson",
+  "nf-aware-nigeria",
+  "aquatec",
+  "n-tier",
+  "raum",
+];
 
 function previewFor(slug: string): PreviewSlug {
   return (KNOWN_SLUGS as string[]).includes(slug) ? (slug as PreviewSlug) : "lovenvows";

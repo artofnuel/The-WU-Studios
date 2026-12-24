@@ -11,38 +11,59 @@ type Tile =
   | { kind: "project"; slug: string; label: string; index: string }
   | { kind: "word"; word: string; tone: "indigo" | "lime" | "ink" | "bone" };
 
-const ROWS: Tile[][] = [
-  [
-    { kind: "project", slug: "lovenvows", label: detailLabelFor("lovenvows", 0), index: "01" },
-    { kind: "word", word: "Speed", tone: "indigo" },
-    { kind: "project", slug: "lamide-johnson", label: detailLabelFor("lamide-johnson", 0), index: "02" },
-    { kind: "word", word: "Clarity", tone: "lime" },
-    { kind: "project", slug: "nf-aware-nigeria", label: detailLabelFor("nf-aware-nigeria", 0), index: "03" },
-    { kind: "word", word: "Launch", tone: "bone" },
-    { kind: "project", slug: "lovenvows", label: detailLabelFor("lovenvows", 1), index: "01" },
-    { kind: "word", word: "Stores", tone: "ink" },
-  ],
-  [
-    { kind: "word", word: "SEO", tone: "lime" },
-    { kind: "project", slug: "nf-aware-nigeria", label: detailLabelFor("nf-aware-nigeria", 1), index: "03" },
-    { kind: "word", word: "Checkout", tone: "ink" },
-    { kind: "project", slug: "lovenvows", label: detailLabelFor("lovenvows", 2), index: "01" },
-    { kind: "word", word: "Grow", tone: "indigo" },
-    { kind: "project", slug: "lamide-johnson", label: detailLabelFor("lamide-johnson", 1), index: "02" },
-    { kind: "word", word: "Email", tone: "bone" },
-    { kind: "project", slug: "nf-aware-nigeria", label: detailLabelFor("nf-aware-nigeria", 2), index: "03" },
-  ],
-  [
-    { kind: "project", slug: "lamide-johnson", label: detailLabelFor("lamide-johnson", 2), index: "02" },
-    { kind: "word", word: "Conversion", tone: "indigo" },
-    { kind: "project", slug: "nf-aware-nigeria", label: detailLabelFor("nf-aware-nigeria", 3), index: "03" },
-    { kind: "word", word: "Proof", tone: "lime" },
-    { kind: "project", slug: "lovenvows", label: detailLabelFor("lovenvows", 3), index: "01" },
-    { kind: "word", word: "Content", tone: "bone" },
-    { kind: "project", slug: "lovenvows", label: detailLabelFor("lovenvows", 0), index: "01" },
-    { kind: "word", word: "Measure", tone: "ink" },
-  ],
+const WALL_WORDS: { word: string; tone: "indigo" | "lime" | "ink" | "bone" }[] = [
+  { word: "Speed", tone: "indigo" },
+  { word: "Clarity", tone: "lime" },
+  { word: "Launch", tone: "bone" },
+  { word: "Stores", tone: "ink" },
+  { word: "SEO", tone: "lime" },
+  { word: "Checkout", tone: "ink" },
+  { word: "Grow", tone: "indigo" },
+  { word: "Email", tone: "bone" },
+  { word: "Conversion", tone: "indigo" },
+  { word: "Proof", tone: "lime" },
+  { word: "Content", tone: "bone" },
+  { word: "Measure", tone: "ink" },
 ];
+
+/**
+ * Build three wall rows from the published works: every project gets its four
+ * detail crops, with type tiles between them. Grows automatically as the index
+ * grows (foundation §6.2 #10).
+ */
+function buildWallRows(projects: Project[]): Tile[][] {
+  if (projects.length === 0) return [];
+  const perRow = Math.max(1, Math.ceil((projects.length * 4) / 3));
+  const rows: Tile[][] = [];
+  let cursor = 0;
+  let wordCursor = 0;
+
+  for (let r = 0; r < 3; r += 1) {
+    const tiles: Tile[] = [];
+    for (let j = 0; j < perRow; j += 1) {
+      const projectIndex = cursor % projects.length;
+      const project = projects[projectIndex]!;
+      const labelIndex = Math.floor(cursor / projects.length) % 4;
+      tiles.push({
+        kind: "project",
+        slug: project.slug,
+        label: detailLabelFor(project.slug, labelIndex),
+        index: String(projectIndex + 1).padStart(2, "0"),
+      });
+      cursor += 1;
+
+      const addWord = r === 1 ? j % 2 === 0 : j % 2 === 1;
+      if (addWord) {
+        const word = WALL_WORDS[wordCursor % WALL_WORDS.length]!;
+        tiles.push({ kind: "word", word: word.word, tone: word.tone });
+        wordCursor += 1;
+      }
+    }
+    rows.push(tiles);
+  }
+
+  return rows;
+}
 
 const WORD_TONES: Record<"indigo" | "lime" | "ink" | "bone", string> = {
   indigo: "bg-indigo text-chalk border-indigo",
@@ -98,7 +119,7 @@ function WallTile({ tile, onNavigate }: { tile: Tile; onNavigate: (event: React.
  * Reduced motion: a plain horizontal rail of tiles, no drift.
  */
 export function TheWall({ projects }: { projects: Project[] }) {
-  void projects;
+  const rows = buildWallRows(projects);
   const sectionRef = useRef<HTMLElement>(null);
   const rowsWrapRef = useRef<HTMLDivElement>(null);
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -294,6 +315,7 @@ export function TheWall({ projects }: { projects: Project[] }) {
 
   /* Reduced-motion fallback: static horizontal rails, no blending, no drag */
   if (reduced) {
+    if (rows.length === 0) return null;
     return (
       <section
         id="wall"
@@ -307,7 +329,7 @@ export function TheWall({ projects }: { projects: Project[] }) {
             Proof is in the build.
           </h2>
           <div className="no-scrollbar -mx-pad mt-10 flex flex-col gap-4 overflow-x-auto px-pad">
-            {ROWS.map((tiles, r) => (
+            {rows.map((tiles, r) => (
               <div key={r} className="flex w-max gap-4">
                 {tiles.map((tile, i) => (
                   <WallTile key={`${r}-${i}`} tile={tile} onNavigate={onNavigate} />
@@ -328,6 +350,8 @@ export function TheWall({ projects }: { projects: Project[] }) {
     );
   }
 
+  if (rows.length === 0) return null;
+
   return (
     <section
       ref={sectionRef}
@@ -345,7 +369,7 @@ export function TheWall({ projects }: { projects: Project[] }) {
         ref={rowsWrapRef}
         className="absolute inset-0 flex flex-col justify-center gap-[clamp(12px,1.6vw,22px)] will-change-transform"
       >
-        {ROWS.map((tiles, r) => (
+        {rows.map((tiles, r) => (
           <div
             key={r}
             ref={(node) => {

@@ -11,9 +11,11 @@ import {
   briefStepSchemas,
   briefSteps,
   budgetOptions,
+  formatPackages,
   packageLabels,
   projectTypeOptions,
   timelineOptions,
+  togglePackage,
   type BriefPackage,
 } from "@/lib/brief/schema";
 import { site } from "@/lib/site";
@@ -112,7 +114,9 @@ export function BriefForm() {
 
   const validateAll = (): Errors => {
     const all: Errors = { ...validateStep(0), ...validateStep(1), ...validateStep(2) };
-    if (!draft.package) all.package = "Pick a package — or “Not sure yet”.";
+    if (draft.packages.length === 0) {
+      all.packages = "Pick at least one package — or “Not sure yet”.";
+    }
     if (!draft.goals.trim()) all.goals = "Tell us a little about what you need.";
     return all;
   };
@@ -125,7 +129,7 @@ export function BriefForm() {
       const firstKey = Object.keys(all)[0];
       const firstStep = ["name", "email", "business"].includes(firstKey ?? "")
         ? 0
-        : ["package", "timeline"].includes(firstKey ?? "")
+        : ["packages", "timeline"].includes(firstKey ?? "")
           ? 1
           : 2;
       setStep(firstStep);
@@ -141,7 +145,6 @@ export function BriefForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...draft,
-          package: draft.package || "unsure",
           company_website: honeypot,
         }),
       });
@@ -417,12 +420,16 @@ export function BriefForm() {
           </fieldset>
 
           <fieldset>
-            <legend className="eyebrow mb-3 text-ash">
-              Which package fits? <span className="text-lime">*</span>
+            <legend className="eyebrow mb-1.5 text-ash">
+              Which packages fit? <span className="text-lime">*</span>
             </legend>
-            <div className="grid gap-2.5" {...ariaProps("package")}>
+            <p className="mb-3 text-[13px] leading-snug text-ash">
+              Pick one, several, or the full package. Not sure yet is a fine answer too.
+            </p>
+            <div className="grid gap-2.5" {...ariaProps("packages")}>
               {briefPackageValues.map((value) => {
-                const checked = draft.package === value;
+                const checked = draft.packages.includes(value);
+                const isExclusive = value === "full" || value === "unsure";
                 return (
                   <label
                     key={value}
@@ -438,11 +445,19 @@ export function BriefForm() {
                       <span
                         aria-hidden
                         className={cn(
-                          "flex h-4 w-4 items-center justify-center rounded-full border",
+                          "flex h-4 w-4 items-center justify-center border",
+                          isExclusive ? "rounded-full" : "rounded-[4px]",
                           checked ? "border-lime bg-lime" : "border-chalk/40",
                         )}
                       >
-                        {checked ? <span className="h-1.5 w-1.5 rounded-full bg-ink" /> : null}
+                        {checked ? (
+                          <span
+                            className={cn(
+                              "bg-ink",
+                              isExclusive ? "h-1.5 w-1.5 rounded-full" : "h-2 w-2 rounded-[2px]",
+                            )}
+                          />
+                        ) : null}
                       </span>
                       <span className="font-body text-[15px] font-semibold">
                         {packageLabels[value as BriefPackage]}
@@ -455,25 +470,27 @@ export function BriefForm() {
                           ? "Sites, stores, care"
                           : value === "marketing"
                             ? "SEO, content, ads"
-                            : "Help me choose"}
+                            : value === "full"
+                              ? "All three, one journey"
+                              : "Help me choose"}
                     </span>
                     <input
-                      id={value === briefPackageValues[0] ? "brief-package" : undefined}
-                      type="radio"
-                      name="package"
+                      id={value === briefPackageValues[0] ? "brief-packages" : undefined}
+                      type="checkbox"
+                      name="packages"
                       value={value}
                       className="sr-only"
                       checked={checked}
                       onChange={() => {
-                        setField("package", value);
-                        clearError("package");
+                        setField("packages", togglePackage(draft.packages, value));
+                        clearError("packages");
                       }}
                     />
                   </label>
                 );
               })}
             </div>
-            {err("package")}
+            {err("packages")}
           </fieldset>
 
           <fieldset>
@@ -590,7 +607,7 @@ export function BriefForm() {
               ["Email", draft.email || "—"],
               ["Business", draft.business || "—"],
               ["Project type", draft.projectType || "—"],
-              ["Package", draft.package ? packageLabels[draft.package] : "Not sure yet"],
+              ["Packages", formatPackages(draft.packages)],
               ["Timeline", draft.timeline || "—"],
               ["Budget", draft.budget || "—"],
               ["Current site", draft.website || "—"],

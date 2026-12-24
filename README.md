@@ -18,8 +18,8 @@ Scripts:
 |---|---|
 | `pnpm dev` / `build` / `start` | Next.js dev server / production build / serve |
 | `pnpm lint` · `typecheck` · `test` · `format` | ESLint · `tsc --noEmit` · Vitest · Prettier |
-| `pnpm seed` | Upsert the 4 seed documents into Sanity `production` (needs `.env.local` write token) |
-| `pnpm capture` | Playwright screenshots of the 3 live works → `public/img/work/<slug>/{cover,tall,full}.png` |
+| `pnpm seed` | Upsert the 7 seed documents (site settings + 6 projects) into Sanity `production` (needs `.env.local` write token) |
+| `pnpm capture` | Playwright screenshots of the live works (all `seed.json` projects, or pass slugs) → `public/img/work/<slug>/{cover,tall,full}.png` |
 | `pnpm captures:upload` | Upload `cover` + `tall` images to the matching Sanity project docs |
 | `pnpm og` | Render static 1200×630 OG cards from brand fonts → `public/og/` (run after `capture`) |
 | `pnpm shots [outDir] [baseUrl]` | Visual QA at 1440 + 390 across all public routes; reports console/network errors |
@@ -30,8 +30,8 @@ Scripts:
 - **Tailwind CSS v4** CSS-first: tokens as `@theme` variables and `@utility` helpers in `app/globals.css`; `cn()` = clsx + tailwind-merge.
 - **Motion:** GSAP + ScrollTrigger, Lenis via `components/motion/MotionProvider.tsx` (respects `prefers-reduced-motion`).
 - **State:** zustand (`lib/store/brief.ts` persists the brief draft to `sessionStorage` as `wu-brief-draft`, shared by the `/start` 4-step form and the compact footer form).
-- **Content:** Sanity 7 + next-sanity; embedded Studio at `/admin`; `lib/content` queries `production` with a `seed.json` fallback; private `briefs` dataset stores brief submissions.
-- **Brief:** Zod validation, honeypot + Upstash/memory rate limit, Resend notify + auto-reply (graceful no-op when `RESEND_API_KEY` is unset), shareable `/brief/[id]` page + `@react-pdf/renderer` PDF.
+- **Content:** Sanity 7 + next-sanity; embedded Studio at `/admin`; `lib/content` queries `production` with a `seed.json` fallback (site settings + 6 projects: Lovenvows, Lamide Johnson, NF Aware Nigeria, Aquatec, n-Tier, Raum Africa); private `briefs` dataset stores brief submissions.
+- **Brief:** Zod validation, honeypot + Upstash/memory rate limit, Resend notify + auto-reply (graceful no-op when `RESEND_API_KEY` is unset), shareable `/brief/[id]` page + `@react-pdf/renderer` PDF. Includes `projectType` and multi-select `packages` (Ideation, Web, Marketing, all three, or Not sure), shared by `/start` and the footer form.
 - **Fonts:** self-hosted in `app/fonts/` via `next/font/local` — Anton 400, Barlow Condensed 800 italic, Archivo variable, JetBrains Mono variable.
 
 ## Routes
@@ -39,7 +39,7 @@ Scripts:
 | Route | What it is |
 |---|---|
 | `/` | Home: Hero → TrustStrip → HomeIndex → Belief → SelectedBuilds → TheFix → TheRoute → ProcessBand → Company → TheWall → Footer (compact brief form) |
-| `/work` · `/work/[slug]` | The Index (list/grid + filters) and 3 static case studies (`lovenvows`, `lamide-johnson`, `nf-aware-nigeria`) |
+| `/work` · `/work/[slug]` | The Index (list/grid + filters) and 6 static case studies (`lovenvows`, `lamide-johnson`, `nf-aware-nigeria`, `aquatec`, `n-tier`, `raum`) |
 | `/services` · `/process` · `/studio` | Packages + stations + FAQ · how a build runs · the studio story |
 | `/start` · `/teardown` | 4-step brief (request a quote) · 3-field free teardown request |
 | `/brief/[id]` · `/brief/[id]/pdf` | Read-only shareable brief (`noindex`) and its A4 PDF |

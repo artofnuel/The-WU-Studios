@@ -33,6 +33,8 @@ export const PROJECT_TYPES: ProjectType[] = [
 export const PROJECT_FILTERS: { value: ProjectFilter | "all"; label: string }[] = [
   { value: "all", label: "All" },
   { value: "platforms", label: "Platforms" },
+  { value: "websites", label: "Websites" },
+  { value: "stores", label: "Stores" },
   { value: "personal-brands", label: "Personal brands" },
   { value: "nonprofits", label: "Nonprofits" },
 ];

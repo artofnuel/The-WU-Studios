@@ -2,7 +2,7 @@ import "server-only";
 
 import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 
-import { packageLabels, STATUS_LABELS, type BriefRecord } from "@/lib/brief/schema";
+import { formatPackages, STATUS_LABELS, type BriefRecord } from "@/lib/brief/schema";
 import { site } from "@/lib/site";
 
 const colors = {
@@ -59,7 +59,7 @@ function BriefDocument({ brief, shareUrl }: { brief: BriefRecord; shareUrl: stri
     ["Business / brand", brief.business || "—"],
     ["Current website", brief.website || "—"],
     ["Project type", brief.projectType || "—"],
-    ["Package", packageLabels[brief.package]],
+    ["Packages", formatPackages(brief.packages)],
     ["Timeline", brief.timeline || "—"],
     ["Budget range", brief.budget || "—"],
     ["Status", STATUS_LABELS[brief.status]],
@@ -97,7 +97,7 @@ function BriefDocument({ brief, shareUrl }: { brief: BriefRecord; shareUrl: stri
         <View style={styles.body}>
           <View style={styles.statusRow}>
             <Text style={[styles.chip, styles.chipLime]}>{STATUS_LABELS[brief.status]}</Text>
-            <Text style={styles.chip}>{packageLabels[brief.package]}</Text>
+            <Text style={styles.chip}>{formatPackages(brief.packages)}</Text>
             {brief.timeline ? <Text style={styles.chip}>{brief.timeline}</Text> : null}
           </View>
 

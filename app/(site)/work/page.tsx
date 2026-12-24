@@ -7,7 +7,7 @@ import { getProjects } from "@/lib/content";
 export const metadata: Metadata = {
   title: "The index",
   description:
-    "Every build in The WU Studios index is a live site — platforms, personal brands and nonprofits we designed, built and launched. Open them, click around, see the work running.",
+    "Every build in The WU Studios index is a live site — platforms, websites, stores, personal brands and nonprofits we designed, built and launched. Open them, click around, see the work running.",
   alternates: { canonical: "/work" },
 };
 
