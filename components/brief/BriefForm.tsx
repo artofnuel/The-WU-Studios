@@ -4,13 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 import { CopyLinkButton } from "@/components/brief/CopyLinkButton";
+import { CurrencySwitcher } from "@/components/brief/CurrencySwitcher";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { chipClasses } from "@/components/ui/Chip";
 import {
   briefPackageValues,
   briefStepSchemas,
   briefSteps,
-  budgetOptions,
+  budgetLabels,
+  budgetTierValues,
+  formatBudget,
   formatPackages,
   packageLabels,
   projectTypeOptions,
@@ -20,6 +23,7 @@ import {
 } from "@/lib/brief/schema";
 import { site } from "@/lib/site";
 import { useBriefStore } from "@/lib/store/brief";
+import { useCurrencyStore } from "@/lib/store/currency";
 import { cn } from "@/lib/utils";
 
 type Errors = Partial<Record<string, string>>;
@@ -40,6 +44,9 @@ export function BriefForm() {
   const setStep = useBriefStore((s) => s.setStep);
   const reset = useBriefStore((s) => s.reset);
 
+  const currency = useCurrencyStore((s) => s.currency);
+  const initializeCurrency = useCurrencyStore((s) => s.initialize);
+
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -55,6 +62,11 @@ export function BriefForm() {
   useEffect(() => {
     void useBriefStore.persist.rehydrate();
   }, []);
+
+  // Detect the visitor's budget currency once, after hydration.
+  useEffect(() => {
+    void initializeCurrency();
+  }, [initializeCurrency]);
 
   // Move focus to the new step heading + scroll the card into view on step change.
   useEffect(() => {
@@ -145,6 +157,7 @@ export function BriefForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...draft,
+          budgetCurrency: currency,
           company_website: honeypot,
         }),
       });
@@ -530,25 +543,32 @@ export function BriefForm() {
             <legend className="eyebrow mb-3 text-ash">
               Budget range <span className="text-smoke">(optional — helps us scope honestly)</span>
             </legend>
+            <div className="mb-3 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-smoke">
+                Show in
+              </span>
+              <CurrencySwitcher />
+            </div>
             <div className="flex flex-wrap gap-2">
-              {budgetOptions.map((option) => {
-                const checked = draft.budget === option;
+              {budgetTierValues.map((tier) => {
+                const checked = draft.budget === tier;
                 return (
                   <label
-                    key={option}
+                    key={tier}
                     className={cn(
                       chipClasses({ tone: checked ? "lime" : "outline-light" }),
+                      checked && "border-lime bg-lime text-ink",
                       "cursor-pointer hover:border-chalk/50 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-lime",
                     )}
                   >
-                    {option}
+                    {budgetLabels[currency][tier]}
                     <input
                       type="radio"
                       name="budget"
-                      value={option}
+                      value={tier}
                       className="sr-only"
                       checked={checked}
-                      onChange={() => setField("budget", option)}
+                      onChange={() => setField("budget", tier)}
                     />
                   </label>
                 );
@@ -609,7 +629,7 @@ export function BriefForm() {
               ["Project type", draft.projectType || "—"],
               ["Packages", formatPackages(draft.packages)],
               ["Timeline", draft.timeline || "—"],
-              ["Budget", draft.budget || "—"],
+              ["Budget", formatBudget(draft.budget, currency) || "—"],
               ["Current site", draft.website || "—"],
             ].map(([label, value]) => (
               <div key={label} className="grid grid-cols-[110px_1fr] gap-4 py-3">

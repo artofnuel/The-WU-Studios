@@ -103,7 +103,50 @@
       "budget": {
         "type": "objectAttribute",
         "value": {
-          "type": "string"
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "under"
+            },
+            {
+              "type": "string",
+              "value": "5-10k"
+            },
+            {
+              "type": "string",
+              "value": "10-25k"
+            },
+            {
+              "type": "string",
+              "value": "25k-plus"
+            },
+            {
+              "type": "string",
+              "value": "not-sure"
+            }
+          ]
+        },
+        "optional": true
+      },
+      "budgetCurrency": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "NGN"
+            },
+            {
+              "type": "string",
+              "value": "EUR"
+            },
+            {
+              "type": "string",
+              "value": "USD"
+            }
+          ]
         },
         "optional": true
       },

@@ -11,6 +11,10 @@ self-host and use commercially. Files are the Latin subsets served by Google Fon
 | `archivo-var.woff2` | Archivo (variable) | 100–900, width 62–125% | Google Fonts |
 | `jetbrains-mono-var.woff2` | JetBrains Mono (variable) | 400–500 | Google Fonts |
 
+Note: these Latin subsets include `€` and `$` but not the Naira sign (`₦`, U+20A6). The CSS stacks in
+`lib/fonts.ts` / `app/globals.css` fall back to system fonts (Arial / Segoe UI / Noto Sans / DejaVu)
+for that glyph on the web; the brief PDF embeds a full Archivo TTF from `lib/brief/fonts/`.
+
 OFL licence: https://openfontlicense.org / https://fonts.google.com/
 
 Upgrade path: swap any family for a licensed display face later by replacing the file

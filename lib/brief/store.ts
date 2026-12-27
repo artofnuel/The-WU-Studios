@@ -3,7 +3,13 @@ import "server-only";
 import { getBriefsWriteClient } from "@/lib/sanity/client";
 import { hasSanityEnv } from "@/lib/sanity/config";
 
-import { normalizePackages, type BriefInput, type BriefRecord } from "./schema";
+import {
+  normalizeBudgetTier,
+  normalizePackages,
+  resolveCurrency,
+  type BriefInput,
+  type BriefRecord,
+} from "./schema";
 
 /** True when the private briefs dataset can be written from this deployment. */
 export function isBriefStoreConfigured() {
@@ -29,6 +35,7 @@ export async function createBrief(
     packages: input.packages,
     timeline: input.timeline,
     budget: input.budget,
+    budgetCurrency: input.budgetCurrency,
     goals: input.goals,
     status: "received",
     createdAt: new Date().toISOString(),
@@ -37,7 +44,7 @@ export async function createBrief(
 }
 
 const BRIEF_PROJECTION = `{
-  briefId, name, email, business, website, projectType, packages, package, timeline, budget, goals, status, createdAt
+  briefId, name, email, business, website, projectType, packages, package, timeline, budget, budgetCurrency, goals, status, createdAt
 }`;
 
 interface BriefDoc {
@@ -53,6 +60,7 @@ interface BriefDoc {
   package?: string | null;
   timeline?: string | null;
   budget?: string | null;
+  budgetCurrency?: string | null;
   goals?: string | null;
   status?: BriefRecord["status"] | null;
   createdAt?: string | null;
@@ -81,7 +89,8 @@ export async function getBrief(id: string): Promise<BriefRecord | null> {
       doc.packages?.length ? doc.packages : doc.package ? [doc.package] : undefined,
     ),
     timeline: doc.timeline ?? "",
-    budget: doc.budget ?? "",
+    budget: normalizeBudgetTier(doc.budget) || (doc.budget ?? ""),
+    budgetCurrency: resolveCurrency(doc.budgetCurrency),
     goals: doc.goals ?? "",
     status: doc.status ?? "received",
     createdAt: doc.createdAt ?? "",

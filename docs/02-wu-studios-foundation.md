@@ -1250,7 +1250,7 @@ All three sites were reviewed live on 2026-12-21. They are all built with **Next
 | Rate limiting | **Upstash Ratelimit** when configured, in-memory fallback otherwise (`lib/rate-limit.ts`) | Honeypot + IP hash; protects `/api/brief` and `/api/teardown` |
 | Hosting | **Vercel** (first choice for Next.js) — Cloudflare Workers via OpenNext is an alternative | Preview deploy per branch |
 | Analytics | **Vercel Analytics + Speed Insights** (`@vercel/analytics`, `@vercel/speed-insights`) | Mounted in the site layout; 404s only in local `next start` without Vercel |
-| CMS | **Sanity Studio embedded at `/admin`** (`app/(studio)/layout.tsx`, no globals.css) | Schemas: `project`, `testimonial`, `siteSettings`, `brief`; typegen → `sanity.types.ts`; `lib/content` falls back to `seed.json` when env is missing; `/api/revalidate` + `revalidateTag("sanity","max")` for webhook revalidation |
+| CMS | **Sanity Studio embedded at `/admin`** (`app/(studio)/layout.tsx`, no globals.css) | Workspaces: **Content** (`/admin/content`, public `production`: `project`, `testimonial`, `siteSettings`) and **Briefs** (`/admin/briefs`, private `briefs`: `brief`, requires Sanity sign-in); typegen → `sanity.types.ts`; `lib/content` falls back to `seed.json` when env is missing; `/api/revalidate` + `revalidateTag("sanity","max")` for webhook revalidation |
 | Client state | **zustand** (`lib/store/brief.ts`, `lib/store/ui.ts`) | Brief draft persisted to `sessionStorage` (`wu-brief-draft`, `skipHydration` + rehydrate on mount), shared by the 4-step brief and the compact footer form |
 
 **Architecture rules**
@@ -1295,14 +1295,14 @@ testimonial:
 **Brief data model — as built: Sanity `brief` document in the private `briefs` dataset**
 
 ```
-brief (Sanity document, private dataset, readOnly in Studio)
+brief (Sanity document, private dataset; all fields readOnly in Studio except status)
   _id           "brief.wu-<xxx>-<xxxxxx>"
   briefId       wu-7f3-2k9a1x  (unguessable, validated by regex)
   name, email, business, website
   projectType   New website | Redesign | Online store | SEO | Content | Retainer
-  package       ideation | web | marketing | unsure
-  timeline, budget, goals
-  status        received | quoted | booked | archived
+  packages      ideation | web | marketing | full | unsure (array; legacy `package` string still read)
+  timeline, budget (canonical tier), budgetCurrency (NGN | EUR | USD), goals
+  status        received | quoted | booked | archived  (editable workflow field)
   createdAt, userAgent
 ```
 
@@ -1315,7 +1315,7 @@ brief (Sanity document, private dataset, readOnly in Studio)
 | `/brief/[id]/pdf` | GET | Generated A4 PDF (`@react-pdf/renderer`) |
 | `/api/teardown` | POST | 3-field teardown request (name, email, URL) → validators in `lib/teardown.ts`, honeypot + rate limit + Resend notify/auto-reply |
 | `/api/revalidate` | POST | Sanity webhook → `revalidateTag("sanity","max")`, guarded by `SANITY_REVALIDATE_SECRET` |
-| `/admin` | GET (Studio) | Embedded Sanity Studio (bare route group, no site chrome); briefs are managed in the `briefs` dataset workspace |
+| `/admin` · `/admin/content` · `/admin/briefs` | GET (Studio) | Embedded Sanity Studio (bare route group, no site chrome); `/admin` redirects to the Content workspace; Briefs workspace lists submissions with status filters and edit-status action |
 
 ### 9.2 Repo structure
 
@@ -1530,7 +1530,7 @@ What actually shipped, where it differs from the v1.3 spec above, and how to run
 ### 14.1 Stack & conventions
 
 - Next.js 16.5.3 (App Router, React 19.3.1, Cache Components), TypeScript strict, Tailwind CSS v4 CSS-first (`app/globals.css` `@theme` tokens + `@utility` helpers; `cn()` = clsx + tailwind-merge), GSAP + ScrollTrigger, Lenis, zustand, Sanity 7 + next-sanity 13, `@react-pdf/renderer`, Resend, zod, pnpm 12.
-- Two root layouts: `app/(site)/layout.tsx` (fonts, globals, `MotionProvider`, Nav, Footer, Grain, Analytics, Organization JSON-LD) and `app/(studio)/layout.tsx` (bare, no site CSS, hosts Sanity Studio at `/admin`). `app/global-not-found.tsx` is the 404.
+- Two root layouts: `app/(site)/layout.tsx` (fonts, globals, `MotionProvider`, Nav, Footer, Grain, Analytics, Organization JSON-LD) and `app/(studio)/layout.tsx` (bare, no site CSS, hosts Sanity Studio at `/admin` with Content `/admin/content` and Briefs `/admin/briefs` workspaces). `app/global-not-found.tsx` is the 404.
 - Cache Components rules: route segment config (`runtime`, `dynamic`, `revalidate`) is forbidden — none of the API routes declare it; `usePathname()` and route `params`/`searchParams` are read inside `<Suspense>` boundaries (`MotionProvider` → `RouteScrollReset`, `Nav` desktop links, case/brief pages); revalidation is `revalidateTag("sanity", "max")`.
 - Fonts are self-hosted in `app/fonts/` via `next/font/local` (`lib/fonts.ts`): Anton 400, Barlow Condensed 800 italic, Archivo variable, JetBrains Mono variable.
 - Palette A tokens in `app/globals.css`: `--ink #0F1013`, `--ink-2 #17181D`, `--bone #F3F1E9`, `--chalk #FAF9F4`, `--indigo #3B3BF5`, `--indigo-deep #2323C9`, `--lime #C8F24E`, `--smoke #6F6F69`, `--ash #A5A59D`, `--sand #E6E1D3`; `lock:` breakpoint = 900px; `--spacing-pad/section/nav` power `px-pad`, `py-section`, `h-nav`. Lime is never used as text on bone.
@@ -1547,17 +1547,17 @@ What actually shipped, where it differs from the v1.3 spec above, and how to run
 | `/start` | 4-step brief (You → Project → Scope → Send); draft persisted in zustand `sessionStorage`, shared with footer form |
 | `/teardown` | 3-field form + illustrative sample teardown; own API route, no lead stored |
 | `/brief/[id]` · `/brief/[id]/pdf` | Server-rendered share sheet (`noindex`) + A4 PDF from the same data |
-| `/admin` | Embedded Sanity Studio |
-| `/api/brief` · `/api/teardown` · `/api/revalidate` | Route handlers (honeypot + rate limit; Resend no-ops when unset) |
+| `/admin` · `/admin/content` · `/admin/briefs` | Embedded Sanity Studio: `/admin` → Content workspace (public `production`); Briefs workspace reads the private `briefs` dataset (requires Sanity sign-in) |
+| `/api/brief` · `/api/teardown` · `/api/geo` · `/api/revalidate` | Route handlers (honeypot + rate limit; Resend no-ops when unset; `/api/geo` maps the platform country header to a budget currency, no store) |
 | `/sitemap.xml` · `/robots.txt` | Static routes + case slugs (excludes `/brief/*`); robots disallows `/admin`, `/api/`, `/brief/` |
 
 ### 14.3 Content, media & OG pipeline
 
-- Sanity project `75fsf9sn`: `production` (public) + `briefs` (private). CORS allows `http://localhost:3000`. Schemas in `sanity/schemas/`; after schema edits run `pnpm exec sanity schema extract --force`, `pnpm exec sanity typegen generate`, then `pnpm seed`.
+- Sanity project `75fsf9sn`: `production` (public content) + `briefs` (private brief submissions) are both provisioned. The Studio mounts them as separate workspaces (`/admin/content`, `/admin/briefs`) via `sanity.config.ts`; because multi-workspace extraction needs a combined pass, `sanity.schema.config.ts` + `pnpm schema:extract` feed `schema.json` and `pnpm exec sanity typegen generate`. CORS allows `http://localhost:3000`; add the deployed origin under Sanity → API → CORS origins before using the Studio in production. After schema edits run `pnpm schema:extract`, `pnpm exec sanity typegen generate`, then `pnpm seed` if seed data changed. Briefs are created via `/api/brief` (server write token) and read in the Briefs workspace through the signed-in Sanity member's own session; only `status` is editable there.
 - `lib/content/index.ts` reads Sanity via GROQ and falls back to `lib/content/seed.json` when env vars are absent. Seed covers carry no images → `PreviewMock` art; live Sanity covers load from `cdn.sanity.io` through `next/image`.
 - New works added to the index after the original three: **Aquatec** (`aquatec`, Platform / `platforms`, Aquatec Ltd — on-demand water delivery app, live at `https://aquatec-one.vercel.app/`), **n-Tier** (`n-tier`, Launch site / `websites`, n-Tier Technology Group, US), **Raum Africa** (`raum`, Platform / `platforms`, short-let platform, Lagos). They sit at orders 4–6 with `featured: false`, `metrics: []`, `permission: false`; their copy describes what is on the live sites (Aquatec's testimonials, Aquatec coin rewards and subscription claims; Raum's 200+ properties/23 states/25,000 users and investment figures are on-site claims, not audited WU Studios metrics). Index filters now include Platforms, Websites, Stores (hidden when empty), Personal brands, Nonprofits; TheWall rows and palettes in `components/ui/ProjectPreview.tsx` / `components/work/ProjectVisual.tsx` include all six slugs.
 - Screenshots: `pnpm capture` (Playwright Chromium, `scripts/capture.mjs`) writes `public/img/work/<slug>/{cover,tall,full}.png`; `pnpm captures:upload` attaches `cover`/`tall` to the Sanity docs; `pnpm og` renders `public/og/default.jpg` + `public/og/<slug>.jpg` (1200×630 JPEG, reads local captures — run after `capture`).
-- Brief record gained `projectType` (New website · Redesign · Online store · SEO · Content · Retainer) and multi-select `packages` (`ideation`, `web`, `marketing` combinable; `full` = all three and `unsure` are exclusive; `togglePackage` / `normalizePackages` in `lib/brief/schema.ts`), with legacy single `package` docs still read via the store fallback. Timeline, budget, goals unchanged. Footer form posts the same payload to `/api/brief`, returns the same share link + PDF success state, and links to `/start` ("Prefer the full brief?"). The zustand `wu-brief-draft` store is at version 2 with a v1 → v2 migration (`package` string → `packages` array).
+- Brief record gained `projectType` (New website · Redesign · Online store · SEO · Content · Retainer) and multi-select `packages` (`ideation`, `web`, `marketing` combinable; `full` = all three and `unsure` are exclusive; `togglePackage` / `normalizePackages` in `lib/brief/schema.ts`), with legacy single `package` docs still read via the store fallback. Budget is now a canonical tier (`under`, `5-10k`, `10-25k`, `25k-plus`, `not-sure`) plus `budgetCurrency` (`NGN` | `EUR` | `USD`); labels render as ₦ (Nigeria), € (eurozone) or $ (rest) introduced by `/api/geo` (`x-vercel-ip-country` / `cf-ipcountry`), with browser time-zone/locale fallback and a manual switcher persisted in `localStorage` (`wu-budget-currency`). Legacy combined budget labels are normalised on read. Web fallbacks cover the ₦ glyph; the PDF embeds the full Archivo TTF (`lib/brief/fonts/`) for its budget cell. Footer form posts the same payload to `/api/brief`, returns the same share link + PDF success state, and links to `/start` ("Prefer the full brief?"). The zustand `wu-brief-draft` store is at version 3 with migrations from v1 (`package` string → `packages` array) and v2 (legacy budget label → tier).
 - JSON-LD: `Organization` (layout), `WebSite` (home), `Service` + `FAQPage` (`/services`), `CreativeWork` + `BreadcrumbList` (`/work/[slug]`).
 
 ### 14.4 Scripts & environment
@@ -1570,13 +1570,14 @@ What actually shipped, where it differs from the v1.3 spec above, and how to run
 | `pnpm capture` | Playwright screenshots of the live works (all `seed.json` projects, or pass slugs) → `public/img/work/<slug>/` |
 | `pnpm captures:upload` | Upload `cover` + `tall` images to the matching Sanity project docs |
 | `pnpm og` | Render static 1200×630 OG cards from brand fonts → `public/og/` |
+| `pnpm schema:extract` | Extract the combined Content + Briefs schema (`sanity.schema.config.ts`) → `schema.json` for TypeGen |
 | `pnpm shots [outDir] [baseUrl]` | Visual QA pass at 1440 + 390 across all public routes; reports console/network errors |
 
 Env keys (see `.env.example`; `.env.local` is git-ignored): `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SANITY_BRIEFS_DATASET`, `NEXT_PUBLIC_SANITY_API_VERSION`, `SANITY_API_WRITE_TOKEN`, `SANITY_API_READ_TOKEN` (optional), `SANITY_REVALIDATE_SECRET`, `RESEND_API_KEY`, `BRIEF_FROM_EMAIL`, `BRIEF_NOTIFY_EMAIL`, `NEXT_PUBLIC_CONTACT_EMAIL`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`.
 
 ### 14.5 Still needed before launch
 
-1. Real domain + mailbox → `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`, verify domain in Resend, set `BRIEF_FROM_EMAIL` + `BRIEF_NOTIFY_EMAIL`, add `RESEND_API_KEY`, Upstash vars, `SANITY_API_READ_TOKEN` if `production` ever goes private.
+1. Real domain + mailbox → `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`; add the deployed origin to Sanity CORS; verify the domain in Resend and switch `BRIEF_FROM_EMAIL` off `onboarding@resend.dev`; add Upstash vars; `SANITY_API_READ_TOKEN` only if `production` ever goes private. (`briefs` private dataset and `RESEND_API_KEY` are now set up.)
 2. Work facts: years, role, written permissions, real metrics and testimonials for all six works (flip `permission: true` + add `metrics`/`testimonial` in Sanity — no invented numbers); confirm canonical live URLs and verify on-site claims/testimonials before presenting them as verified (Aquatec's named customer reviews and coin/subscription claims; Raum's 200+ properties, 23 states, 25,000 users, $500 co-hosting / up to 30% returns and named guest testimonials); real before-shots to replace the illustrative before in TheFix and "What we built" on cases.
 3. Founder bio + photo, founding year, social handles, confirm Lagos/time zone; trim service menu §2.4 if anything in `lib/services.ts` is not real.
 4. Optional polish: loader / staircase page wipe, custom cursor; regenerate `pnpm og` whenever covers/case copy change; Lighthouse + accessibility pass on the deployed preview.

@@ -4,12 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 import { CopyLinkButton } from "@/components/brief/CopyLinkButton";
+import { CurrencySwitcher } from "@/components/brief/CurrencySwitcher";
 import { Button } from "@/components/ui/Button";
 import { chipClasses } from "@/components/ui/Chip";
 import {
   briefPackageValues,
   briefSchema,
-  budgetOptions,
+  budgetLabels,
+  budgetTierValues,
+  normalizeBudgetTier,
   packageLabels,
   projectTypeOptions,
   timelineOptions,
@@ -17,6 +20,7 @@ import {
 } from "@/lib/brief/schema";
 import { site } from "@/lib/site";
 import { useBriefStore } from "@/lib/store/brief";
+import { useCurrencyStore } from "@/lib/store/currency";
 import { cn } from "@/lib/utils";
 
 type Errors = Partial<Record<string, string>>;
@@ -48,6 +52,9 @@ export function FooterBriefForm() {
   const setField = useBriefStore((s) => s.setField);
   const reset = useBriefStore((s) => s.reset);
 
+  const currency = useCurrencyStore((s) => s.currency);
+  const initializeCurrency = useCurrencyStore((s) => s.initialize);
+
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -59,6 +66,10 @@ export function FooterBriefForm() {
   useEffect(() => {
     void useBriefStore.persist.rehydrate();
   }, []);
+
+  useEffect(() => {
+    void initializeCurrency();
+  }, [initializeCurrency]);
 
   useEffect(() => {
     if (result) successRef.current?.focus();
@@ -76,6 +87,7 @@ export function FooterBriefForm() {
   const submit = async () => {
     const payload = {
       ...draft,
+      budgetCurrency: currency,
       company_website: honeypot,
     };
     const parsed = briefSchema.safeParse(payload);
@@ -393,20 +405,23 @@ export function FooterBriefForm() {
       {/* Budget + timeline as compact selects */}
       <div className="mt-4 grid gap-x-5 gap-y-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="fb-budget" className="mb-1 block eyebrow text-ash">
-            Budget <span className="text-smoke">(optional)</span>
-          </label>
+          <div className="mb-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+            <label htmlFor="fb-budget" className="block eyebrow text-ash">
+              Budget <span className="text-smoke">(optional)</span>
+            </label>
+            <CurrencySwitcher size="sm" />
+          </div>
           <select
             id="fb-budget"
             name="budget"
             className={cn(selectBase, !draft.budget && "text-chalk/45")}
             value={draft.budget}
-            onChange={(e) => setField("budget", e.target.value)}
+            onChange={(e) => setField("budget", normalizeBudgetTier(e.target.value))}
           >
             <option value="">Pick a range</option>
-            {budgetOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
+            {budgetTierValues.map((tier) => (
+              <option key={tier} value={tier}>
+                {budgetLabels[currency][tier]}
               </option>
             ))}
           </select>

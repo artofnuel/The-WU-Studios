@@ -6,7 +6,7 @@ import type { Metadata } from "next";
  * the site's global styles never touch Studio UI.
  */
 export const metadata: Metadata = {
-  title: "The WU Studios — Content Studio",
+  title: "The WU Studios — Studio",
   robots: { index: false, follow: false },
 };
 

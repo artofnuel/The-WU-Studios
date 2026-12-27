@@ -70,6 +70,7 @@ export async function POST(request: Request) {
     packages: input.packages,
     timeline: input.timeline,
     budget: input.budget,
+    budgetCurrency: input.budgetCurrency,
     goals: input.goals,
     status: "received" as const,
     createdAt: new Date().toISOString(),

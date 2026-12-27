@@ -3,7 +3,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-import type { BriefPackage } from "@/lib/brief/schema";
+import { normalizeBudgetTier, type BriefPackage, type BudgetTier } from "@/lib/brief/schema";
 
 /** Field values captured by the multi-step brief (/start) and footer form. Mirrors the zod schema. */
 export interface BriefDraft {
@@ -14,7 +14,8 @@ export interface BriefDraft {
   projectType: "" | "New website" | "Redesign" | "Online store" | "SEO" | "Content" | "Retainer";
   packages: BriefPackage[];
   timeline: string;
-  budget: string;
+  /** Canonical budget tier — displayed in the visitor's selected currency. */
+  budget: BudgetTier | "";
   goals: string;
 }
 
@@ -64,10 +65,11 @@ export const useBriefStore = create<BriefState>()(
     }),
     {
       name: "wu-brief-draft",
-      version: 2,
+      version: 3,
       storage: createJSONStorage(() => sessionStorage),
       partialize: (state) => ({ draft: state.draft, step: state.step }),
       // v1 → v2: single `package` string became a multi-select `packages` array.
+      // v2 → v3: combined budget labels became canonical tiers (currency is separate).
       migrate: (persisted) => {
         const state = (persisted ?? {}) as { draft?: Record<string, unknown>; step?: number };
         const raw = state.draft ?? {};
@@ -79,10 +81,11 @@ export const useBriefStore = create<BriefState>()(
           : legacyPackage
             ? ([legacyPackage] as BriefPackage[])
             : [];
+        const budget = normalizeBudgetTier(typeof raw.budget === "string" ? raw.budget : "");
         return {
           ...state,
           step: typeof state.step === "number" ? state.step : 0,
-          draft: { ...emptyBriefDraft, ...rest, packages } as BriefDraft,
+          draft: { ...emptyBriefDraft, ...rest, packages, budget } as BriefDraft,
         } as never;
       },
       skipHydration: true,

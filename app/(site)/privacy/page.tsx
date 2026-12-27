@@ -45,8 +45,9 @@ const sections = [
         <ul>
           <li>Your name and email address (required).</li>
           <li>
-            Business name, current website, project type, packages, timeline, budget range and the
-            description of what you are building — whatever you choose to include.
+            Business name, current website, project type, packages, timeline, budget range (and the
+            currency shown when you picked it) and the description of what you are building —
+            whatever you choose to include.
           </li>
           <li>The date and time you sent the brief, and basic request details such as your IP address and browser user agent, kept with the record for security.</li>
         </ul>
@@ -63,6 +64,11 @@ const sections = [
             advertising cookies or track you across other sites.
           </li>
           <li>Short-lived IP-based rate limiting on the forms to stop spam and abuse.</li>
+          <li>
+            Your approximate country (read from our hosting platform&rsquo;s request headers) to
+            show budget ranges in a familiar currency. We do not store it; you can switch currency
+            at any time.
+          </li>
         </ul>
       </>
     ),

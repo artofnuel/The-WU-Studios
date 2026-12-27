@@ -30,7 +30,8 @@ export type Brief = {
   packages?: Array<string>;
   package?: string;
   timeline?: string;
-  budget?: string;
+  budget?: "under" | "5-10k" | "10-25k" | "25k-plus" | "not-sure";
+  budgetCurrency?: "NGN" | "EUR" | "USD";
   goals?: string;
   status?: "received" | "quoted" | "booked" | "archived";
   createdAt?: string;

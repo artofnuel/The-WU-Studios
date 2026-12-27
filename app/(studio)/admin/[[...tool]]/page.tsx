@@ -5,7 +5,7 @@ import { Studio } from "./Studio";
 
 export const metadata: Metadata = {
   ...studioMetadata,
-  title: "The WU Studios — Content Studio",
+  title: "The WU Studios — Studio",
 };
 
 export const viewport = studioViewport;

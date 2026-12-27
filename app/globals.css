@@ -23,10 +23,10 @@
   --alert: #e5543b;
 
   /* Type — families wired to next/font/local CSS variables (app/layout.tsx) */
-  --display: var(--font-anton), "Arial Narrow", Impact, sans-serif;
-  --display-italic: var(--font-barlow), "Arial Narrow", sans-serif;
-  --body: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
-  --mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+  --display: var(--font-anton), "Arial Narrow", Impact, Arial, "Segoe UI", "Noto Sans", sans-serif;
+  --display-italic: var(--font-barlow), "Arial Narrow", Arial, "Segoe UI", "Noto Sans", sans-serif;
+  --body: var(--font-archivo), "Helvetica Neue", Arial, "Segoe UI", "Noto Sans", sans-serif;
+  --mono: var(--font-jetbrains), ui-monospace, "SF Mono", Consolas, Arial, "Noto Sans", monospace;
 
   /* Space */
   --pad: clamp(16px, 2.4vw, 40px);

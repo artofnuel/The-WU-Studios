@@ -2,7 +2,7 @@ import "server-only";
 
 import { Resend } from "resend";
 
-import { formatPackages, type BriefRecord } from "@/lib/brief/schema";
+import { formatBudget, formatPackages, type BriefRecord } from "@/lib/brief/schema";
 import { site } from "@/lib/site";
 
 function escapeHtml(value: string) {
@@ -23,7 +23,7 @@ function rows(brief: BriefRecord) {
     ["Project type", brief.projectType || "—"],
     ["Packages", formatPackages(brief.packages)],
     ["Timeline", brief.timeline || "—"],
-    ["Budget", brief.budget || "—"],
+    ["Budget", formatBudget(brief.budget, brief.budgetCurrency) || "—"],
   ];
   return items
     .map(

@@ -1,9 +1,24 @@
 import "server-only";
 
-import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+import path from "node:path";
 
-import { formatPackages, STATUS_LABELS, type BriefRecord } from "@/lib/brief/schema";
+import { Document, Font, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+
+import {
+  formatBudget,
+  formatPackages,
+  STATUS_LABELS,
+  type BriefRecord,
+} from "@/lib/brief/schema";
 import { site } from "@/lib/site";
+
+// Full Archivo (OFL) — the Latin-subset site font has no ₦ (U+20A6) glyph, and
+// the built-in PDF fonts don't either. Used for the budget value cell.
+Font.register({
+  family: "ArchivoPdf",
+  src: path.join(process.cwd(), "lib/brief/fonts/Archivo-Variable.ttf"),
+  fontWeight: 400,
+});
 
 const colors = {
   ink: "#0F1013",
@@ -17,39 +32,154 @@ const colors = {
 };
 
 const styles = StyleSheet.create({
-  page: { backgroundColor: colors.chalk, paddingTop: 0, paddingBottom: 56, paddingHorizontal: 0, fontFamily: "Helvetica", color: colors.ink, fontSize: 10.5, lineHeight: 1.5 },
-  header: { backgroundColor: colors.ink, paddingHorizontal: 44, paddingTop: 34, paddingBottom: 28 },
+  page: {
+    backgroundColor: colors.chalk,
+    paddingTop: 0,
+    paddingBottom: 64,
+    paddingHorizontal: 0,
+    fontFamily: "Helvetica",
+    color: colors.ink,
+    fontSize: 10,
+    lineHeight: 1.45,
+  },
+  header: {
+    backgroundColor: colors.ink,
+    paddingHorizontal: 44,
+    paddingTop: 30,
+    paddingBottom: 24,
+  },
   headerRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" },
-  mark: { backgroundColor: colors.lime, color: colors.ink, fontFamily: "Helvetica-Bold", fontSize: 20, paddingVertical: 5, paddingHorizontal: 7, borderRadius: 5 },
-  brand: { color: colors.chalk, fontFamily: "Helvetica-Bold", fontSize: 13, letterSpacing: 1.6, marginTop: 10 },
-  eyebrowLight: { color: "#A5A59D", fontFamily: "Courier", fontSize: 7.5, letterSpacing: 1.4, textTransform: "uppercase" },
-  headerTitle: { color: colors.chalk, fontFamily: "Helvetica-Bold", fontSize: 34, marginTop: 22, lineHeight: 1.0 },
+  mark: {
+    backgroundColor: colors.lime,
+    color: colors.ink,
+    fontFamily: "Helvetica-Bold",
+    fontSize: 19,
+    paddingVertical: 5,
+    paddingHorizontal: 7,
+    borderRadius: 5,
+  },
+  brand: {
+    color: colors.chalk,
+    fontFamily: "Helvetica-Bold",
+    fontSize: 12,
+    letterSpacing: 1.6,
+    marginTop: 8,
+  },
+  eyebrowLight: {
+    color: "#A5A59D",
+    fontFamily: "Courier",
+    fontSize: 7.5,
+    letterSpacing: 1.4,
+    textTransform: "uppercase",
+  },
+  headerTitle: {
+    color: colors.chalk,
+    fontFamily: "Helvetica-Bold",
+    fontSize: 29,
+    marginTop: 15,
+    lineHeight: 1.04,
+  },
   headerAccent: { color: colors.lime, fontFamily: "Helvetica-Oblique", fontWeight: 700 },
-  headerMeta: { color: "#A5A59D", fontFamily: "Courier", fontSize: 8, letterSpacing: 1.2, marginTop: 10, textTransform: "uppercase" },
-  body: { paddingHorizontal: 44, paddingTop: 30 },
-  statusRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: 24 },
-  chip: { borderWidth: 1, borderColor: colors.ink, borderRadius: 20, paddingVertical: 5, paddingHorizontal: 11, fontFamily: "Helvetica-Bold", fontSize: 7.5, letterSpacing: 1.2, textTransform: "uppercase" },
+  headerMeta: {
+    color: "#A5A59D",
+    fontFamily: "Courier",
+    fontSize: 7.5,
+    letterSpacing: 1.1,
+    marginTop: 9,
+    textTransform: "uppercase",
+  },
+  body: { paddingHorizontal: 44, paddingTop: 22 },
+  statusRow: { flexDirection: "row", flexWrap: "wrap", gap: 7, marginBottom: 18 },
+  chip: {
+    borderWidth: 1,
+    borderColor: colors.ink,
+    borderRadius: 20,
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+    fontFamily: "Helvetica-Bold",
+    fontSize: 7,
+    letterSpacing: 1.1,
+    textTransform: "uppercase",
+    flexShrink: 1,
+  },
   chipLime: { backgroundColor: colors.lime, borderColor: colors.lime },
-  section: { marginBottom: 24 },
-  sectionLabel: { fontFamily: "Courier", fontSize: 7.5, letterSpacing: 1.5, textTransform: "uppercase", color: colors.smoke, paddingBottom: 6, borderBottomWidth: 1, borderBottomColor: colors.line, marginBottom: 12 },
+  section: { marginBottom: 18 },
+  sectionLabel: {
+    fontFamily: "Courier",
+    fontSize: 7.5,
+    letterSpacing: 1.5,
+    textTransform: "uppercase",
+    color: colors.smoke,
+    paddingBottom: 5,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.line,
+    marginBottom: 10,
+  },
   grid: { flexDirection: "row", flexWrap: "wrap" },
-  cell: { width: "50%", paddingRight: 16, marginBottom: 12 },
-  cellLabel: { fontFamily: "Courier", fontSize: 7, letterSpacing: 1.3, textTransform: "uppercase", color: colors.smoke, marginBottom: 3 },
-  cellValue: { fontFamily: "Helvetica-Bold", fontSize: 11.5, color: colors.ink },
-  goals: { backgroundColor: colors.bone, borderRadius: 8, padding: 16, fontSize: 11, lineHeight: 1.6, color: colors.ink },
-  steps: { flexDirection: "row", gap: 14 },
-  step: { flex: 1, borderTopWidth: 2, borderTopColor: colors.ink, paddingTop: 9 },
-  stepNo: { fontFamily: "Courier", fontSize: 8, color: colors.indigo, marginBottom: 4 },
-  stepTitle: { fontFamily: "Helvetica-Bold", fontSize: 10.5, marginBottom: 2 },
-  stepCopy: { fontSize: 9, color: colors.smoke, lineHeight: 1.45 },
-  footer: { position: "absolute", bottom: 26, left: 44, right: 44, borderTopWidth: 1, borderTopColor: colors.line, paddingTop: 10, flexDirection: "row", justifyContent: "space-between" },
-  footerText: { fontFamily: "Courier", fontSize: 7, letterSpacing: 1.1, color: colors.smoke, textTransform: "uppercase" },
+  cell: { width: "33.333%", paddingRight: 14, marginBottom: 9 },
+  cellLabel: {
+    fontFamily: "Courier",
+    fontSize: 6.7,
+    letterSpacing: 1.2,
+    textTransform: "uppercase",
+    color: colors.smoke,
+    marginBottom: 2,
+  },
+  cellValue: {
+    fontFamily: "Helvetica-Bold",
+    fontSize: 10.5,
+    lineHeight: 1.3,
+    color: colors.ink,
+  },
+  budgetValue: { fontFamily: "ArchivoPdf", fontWeight: 400 },
+  goals: {
+    backgroundColor: colors.bone,
+    borderRadius: 8,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    fontSize: 10.5,
+    lineHeight: 1.55,
+    color: colors.ink,
+  },
+  steps: { flexDirection: "row", gap: 12 },
+  step: { flex: 1, borderTopWidth: 2, borderTopColor: colors.ink, paddingTop: 8 },
+  stepNo: { fontFamily: "Courier", fontSize: 7.5, color: colors.indigo, marginBottom: 3 },
+  stepTitle: {
+    fontFamily: "Helvetica-Bold",
+    fontSize: 9.8,
+    lineHeight: 1.28,
+    marginBottom: 2,
+  },
+  stepCopy: { fontSize: 8.5, color: colors.smoke, lineHeight: 1.42 },
+  footer: {
+    position: "absolute",
+    bottom: 24,
+    left: 44,
+    right: 44,
+    borderTopWidth: 1,
+    borderTopColor: colors.line,
+    paddingTop: 9,
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  footerText: {
+    fontFamily: "Courier",
+    fontSize: 6.7,
+    letterSpacing: 1.05,
+    color: colors.smoke,
+    textTransform: "uppercase",
+  },
 });
 
 function formatDate(iso: string) {
   const d = iso ? new Date(iso) : new Date();
   if (Number.isNaN(d.getTime())) return "—";
-  return new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }).format(d);
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(d);
 }
 
 function BriefDocument({ brief, shareUrl }: { brief: BriefRecord; shareUrl: string }) {
@@ -61,7 +191,7 @@ function BriefDocument({ brief, shareUrl }: { brief: BriefRecord; shareUrl: stri
     ["Project type", brief.projectType || "—"],
     ["Packages", formatPackages(brief.packages)],
     ["Timeline", brief.timeline || "—"],
-    ["Budget range", brief.budget || "—"],
+    ["Budget range", formatBudget(brief.budget, brief.budgetCurrency) || "—"],
     ["Status", STATUS_LABELS[brief.status]],
   ];
 
@@ -80,12 +210,14 @@ function BriefDocument({ brief, shareUrl }: { brief: BriefRecord; shareUrl: stri
             </View>
             <View style={{ alignItems: "flex-end" }}>
               <Text style={styles.eyebrowLight}>Project brief</Text>
-              <Text style={{ color: colors.lime, fontFamily: "Courier", fontSize: 10, marginTop: 6 }}>{brief.id}</Text>
+              <Text style={{ color: colors.lime, fontFamily: "Courier", fontSize: 10, marginTop: 5 }}>
+                {brief.id}
+              </Text>
             </View>
           </View>
           <Text style={styles.brand}>THE WU STUDIOS</Text>
           <Text style={styles.headerTitle}>
-            With Us is With You,{" "}
+            With Us is With You,{"\n"}
             <Text style={styles.headerAccent}>every step of the way.</Text>
           </Text>
           <Text style={styles.headerMeta}>
@@ -95,46 +227,62 @@ function BriefDocument({ brief, shareUrl }: { brief: BriefRecord; shareUrl: stri
         </View>
 
         <View style={styles.body}>
-          <View style={styles.statusRow}>
+          <View style={styles.statusRow} wrap={false}>
             <Text style={[styles.chip, styles.chipLime]}>{STATUS_LABELS[brief.status]}</Text>
             <Text style={styles.chip}>{formatPackages(brief.packages)}</Text>
             {brief.timeline ? <Text style={styles.chip}>{brief.timeline}</Text> : null}
           </View>
 
-          <View style={styles.section}>
+          <View style={styles.section} wrap={false}>
             <Text style={styles.sectionLabel}>01 — The basics</Text>
             <View style={styles.grid}>
               {cells.map(([label, value]) => (
                 <View key={label} style={styles.cell}>
                   <Text style={styles.cellLabel}>{label}</Text>
-                  <Text style={styles.cellValue}>{value}</Text>
+                  <Text
+                    style={
+                      label === "Budget range"
+                        ? [styles.cellValue, styles.budgetValue]
+                        : styles.cellValue
+                    }
+                  >
+                    {value}
+                  </Text>
                 </View>
               ))}
             </View>
           </View>
 
           <View style={styles.section}>
-            <Text style={styles.sectionLabel}>02 — What we&rsquo;re building</Text>
+            <Text style={styles.sectionLabel} minPresenceAhead={42}>
+              02 — What we&rsquo;re building
+            </Text>
             <Text style={styles.goals}>{brief.goals}</Text>
           </View>
 
-          <View style={styles.section}>
+          <View style={styles.section} wrap={false}>
             <Text style={styles.sectionLabel}>03 — What happens next</Text>
             <View style={styles.steps}>
               <View style={styles.step}>
                 <Text style={styles.stepNo}>01</Text>
                 <Text style={styles.stepTitle}>We read it properly</Text>
-                <Text style={styles.stepCopy}>A human reads every word and checks the live site if you have one.</Text>
+                <Text style={styles.stepCopy}>
+                  A human reads every word and checks the live site if you have one.
+                </Text>
               </View>
               <View style={styles.step}>
                 <Text style={styles.stepNo}>02</Text>
                 <Text style={styles.stepTitle}>We come back with questions or a quote</Text>
-                <Text style={styles.stepCopy}>Scoped to the work, not a template. Usually within one business day.</Text>
+                <Text style={styles.stepCopy}>
+                  Scoped to the work, not a template. Usually within one business day.
+                </Text>
               </View>
               <View style={styles.step}>
                 <Text style={styles.stepNo}>03</Text>
                 <Text style={styles.stepTitle}>We build, together</Text>
-                <Text style={styles.stepCopy}>From first idea to long after launch — every step of the way.</Text>
+                <Text style={styles.stepCopy}>
+                  From first idea to long after launch — every step of the way.
+                </Text>
               </View>
             </View>
           </View>

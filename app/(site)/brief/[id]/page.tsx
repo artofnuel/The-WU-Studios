@@ -8,6 +8,7 @@ import { Chip } from "@/components/ui/Chip";
 import { SectionHead } from "@/components/ui/Eyebrow";
 import { getBrief } from "@/lib/brief/store";
 import {
+  formatBudget,
   formatPackages,
   packageLabels,
   STATUS_LABELS,
@@ -87,7 +88,7 @@ function BriefSheet({ brief }: { brief: BriefRecord }) {
     ["Project type", brief.projectType || "—"],
     ["Packages", formatPackages(brief.packages)],
     ["Timeline", brief.timeline || "—"],
-    ["Budget range", brief.budget || "—"],
+    ["Budget range", formatBudget(brief.budget, brief.budgetCurrency) || "—"],
     ["Received", formatDate(brief.createdAt)],
   ];
 
