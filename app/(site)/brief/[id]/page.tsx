@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   title: "Project brief",
   description: "Your project brief with The WU Studios — shareable link and PDF.",
   robots: { index: false, follow: false },
+  // The URL is the access key: don't pass it on as a referrer.
+  referrer: "no-referrer",
 };
 
 export default function BriefPage({ params }: PageProps<"/brief/[id]">) {

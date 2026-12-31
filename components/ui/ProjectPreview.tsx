@@ -1,9 +1,8 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Art-directed stand-in for a live site while real 2× captures are pending
- * (foundation §8.4). Swap for <Frame image={project.cover}> once the
- * Playwright capture script has filled /public/img/work/<slug>/.
+ * Art-directed stand-in for a live site that has no real capture yet, in Sanity or
+ * in /public/img/work/<slug>/ (foundation §8.4).
  *
  * Purely decorative — the surrounding Frame carries the accessible label.
  */

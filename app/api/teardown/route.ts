@@ -2,12 +2,14 @@ import { NextResponse } from "next/server";
 
 import { sendTeardownEmails } from "@/lib/email";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { site } from "@/lib/site";
 import { normalizeWebsite, teardownSchema } from "@/lib/teardown";
 
 /**
  * POST /api/teardown
  * Validate → honeypot → rate-limit → notify studio + confirm to the enquirer.
- * No record is stored: the lead lives in the studio inbox.
+ * No record is stored: the lead lives in the studio inbox, so if that email isn't
+ * delivered the visitor must be told, never shown a success.
  */
 export async function POST(request: Request) {
   let body: unknown;
@@ -47,10 +49,14 @@ export async function POST(request: Request) {
   }
 
   const website = normalizeWebsite(input.website);
-  try {
-    await sendTeardownEmails({ name: input.name, email: input.email, website });
-  } catch (error) {
-    console.error("[teardown] Unexpected email failure.", error);
+  const { notified } = await sendTeardownEmails({ name: input.name, email: input.email, website });
+  if (!notified) {
+    return NextResponse.json(
+      {
+        error: `We couldn't get your request through just now. Please email ${site.contact.email} with your site address and we'll take it from there.`,
+      },
+      { status: 502 },
+    );
   }
 
   return NextResponse.json({ ok: true }, { status: 201 });

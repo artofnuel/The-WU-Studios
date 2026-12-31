@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import type { Project } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +29,7 @@ export function frameUrlFor(project: Project) {
   return (project.liveUrl || "https://lovenvows.com").replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 
-/** Browser-framed hero / cover. Real Sanity screenshot when present, stand-in otherwise. */
+/** Browser-framed hero / cover. Real screenshot (Sanity or local capture) when present, stand-in otherwise. */
 export function ProjectFrame({
   project,
   className,
@@ -89,8 +91,7 @@ export function PhoneFrame({
         )}
       >
         <div className="relative aspect-[9/19] overflow-hidden rounded-[1.45rem] bg-sand">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={tall.url} alt={tall.alt} className="absolute inset-0 h-full w-full object-cover object-top" />
+          <Image src={tall.url} alt={tall.alt} fill sizes="248px" className="object-cover object-top" />
         </div>
       </div>
     );
@@ -158,7 +159,7 @@ export function detailLabelFor(slug: string, i: number) {
   return labels[i % labels.length]!;
 }
 
-/** Art-directed detail crop — a palette-led tile standing in for a screenshot. */
+/** Art-directed detail crop — a decorative, palette-led illustration, never a screenshot. */
 export function DetailTile({
   slug,
   label,

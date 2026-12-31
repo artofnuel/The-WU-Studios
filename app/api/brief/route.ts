@@ -5,6 +5,7 @@ import { briefSchema } from "@/lib/brief/schema";
 import { createBrief, isBriefStoreConfigured } from "@/lib/brief/store";
 import { sendBriefEmails } from "@/lib/email";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { site } from "@/lib/site";
 
 /**
  * POST /api/brief
@@ -53,7 +54,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Brief storage isn't connected yet. Email us directly and we'll pick it up right away.",
+          `We couldn't take your brief just now. Please email ${site.contact.email} and we'll pick it up right away.`,
       },
       { status: 503 },
     );
@@ -79,22 +80,22 @@ export async function POST(request: Request) {
   try {
     await createBrief(id, input, { userAgent: request.headers.get("user-agent") ?? "" });
   } catch (error) {
-    console.error("[brief] Failed to store brief.", error);
+    // Message only: the full Sanity error can carry the submitted fields.
+    console.error("[brief] Failed to store brief.", error instanceof Error ? error.message : "");
     return NextResponse.json(
       { error: "We couldn't save your brief just now. Please try again in a moment." },
       { status: 500 },
     );
   }
 
-  const origin = (process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin).replace(
-    /\/$/,
-    "",
-  );
-  const url = `${origin}/brief/${id}`;
-  const pdf = `${origin}/brief/${id}/pdf`;
+  const url = `${site.url}/brief/${id}`;
+  const pdf = `${url}/pdf`;
 
   // Emails are best-effort — the brief is already stored and the link works.
-  await sendBriefEmails(record, { url, pdf });
+  // `copySent` tells the form whether it may promise the visitor a copy by email.
+  const { notified, replied } = await sendBriefEmails(record, { url, pdf });
+  // No id in the log: it is the brief's access key.
+  if (!notified) console.error("[brief] Stored, but the studio was NOT notified. Check /admin/briefs.");
 
-  return NextResponse.json({ ok: true, id, url, pdf }, { status: 201 });
+  return NextResponse.json({ ok: true, id, url, pdf, copySent: replied }, { status: 201 });
 }

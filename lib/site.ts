@@ -2,9 +2,29 @@
  * Single source of truth for domain, contact details, navigation and package copy.
  * Safe to import from both Server and Client Components (no server-only APIs).
  *
- * Domain & email are NOT purchased yet (foundation §9.4). Everything below is a
- * placeholder until the real values are confirmed — update this file + env vars.
+ * No custom domain or mailbox yet (foundation §9.4): the site lives on its Vercel URL
+ * and enquiries go to a personal inbox. When that changes, set NEXT_PUBLIC_SITE_URL and
+ * NEXT_PUBLIC_CONTACT_EMAIL, or update the defaults here.
  */
+
+const PRODUCTION_URL = "https://wu-studios.vercel.app";
+const DEVELOPMENT_URL = "http://localhost:3000";
+const DEFAULT_EMAIL = "emmanuelinua.work@gmail.com";
+
+/** Public origin without a trailing slash. A localhost value never survives a production build. */
+export function resolveSiteUrl(value: string | undefined, nodeEnv: string | undefined): string {
+  const url = value?.trim().replace(/\/+$/, "") ?? "";
+  const production = nodeEnv === "production";
+  const local = /^(https?:\/\/)?(localhost|127\.0\.0\.1)(:|\/|$)/i.test(url);
+  if (url && !(production && local)) return url;
+  return production ? PRODUCTION_URL : DEVELOPMENT_URL;
+}
+
+/** The address, or `fallback` when it is empty or on the reserved `.example` TLD. */
+export function resolveEmail(value: string | null | undefined, fallback: string = DEFAULT_EMAIL): string {
+  const email = value?.trim() ?? "";
+  return email && !/\.example>?$/i.test(email) ? email : fallback;
+}
 
 export const site = {
   name: "The WU Studios",
@@ -20,12 +40,11 @@ export const site = {
   description:
     "The WU Studios (With Us) ideates, builds, manages and markets websites, stores and content for startups, ecommerce sellers and small brands. Ideation & consultation, web building & management, digital marketing & growth — request a quote.",
 
-  /** Falls back to localhost until NEXT_PUBLIC_SITE_URL is set (see .env.example) */
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
+  /** NEXT_PUBLIC_* must be referenced literally so they are inlined into client bundles. */
+  url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL, process.env.NODE_ENV),
 
-  /** PLACEHOLDER until the domain is bought. `.example` is a reserved TLD — safe to ship in dev. */
   contact: {
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@wustudios.example",
+    email: resolveEmail(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
     location: "Working worldwide",
     city: "Lagos, Nigeria", // confirm before launch
     timeZone: "Africa/Lagos", // confirm before launch
