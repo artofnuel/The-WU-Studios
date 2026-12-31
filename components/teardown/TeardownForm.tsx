@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/Button";
@@ -21,6 +21,14 @@ export function TeardownForm() {
   const [honeypot, setHoneypot] = useState("");
   const [sentName, setSentName] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+  const sentRef = useRef<HTMLDivElement>(null);
+
+  // The confirmation is shorter than the form, so bring it into view and announce it.
+  useEffect(() => {
+    if (status !== "sent") return;
+    sentRef.current?.focus({ preventScroll: true });
+    sentRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [status]);
 
   const validateField = (field: Field) => {
     const result = teardownSchema.safeParse({ ...values, nickname: "" });
@@ -79,9 +87,11 @@ export function TeardownForm() {
   if (status === "sent") {
     return (
       <div
+        ref={sentRef}
+        tabIndex={-1}
         role="status"
         aria-live="polite"
-        className="flex flex-col justify-between rounded-frame border border-line-l bg-ink-2 p-[clamp(22px,3vw,40px)]"
+        className="scroll-mt-[calc(var(--nav-h)+16px)] outline-none flex flex-col justify-between rounded-frame border border-line-l bg-ink-2 p-[clamp(22px,3vw,40px)]"
       >
         <div>
           <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-lime font-display text-[20px] leading-none text-ink">
@@ -236,6 +246,13 @@ export function TeardownForm() {
             Free · 20 minutes · No obligation
           </p>
         </div>
+
+        <p className="text-[12px] leading-snug text-ash">
+          We only use your details to reply.{" "}
+          <Link href="/privacy" className="underline underline-offset-2 transition-colors hover:text-lime">
+            How we handle them
+          </Link>
+        </p>
       </form>
     </div>
   );

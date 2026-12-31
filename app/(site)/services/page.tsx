@@ -82,7 +82,9 @@ export default function ServicesPage() {
                   <p className="mt-5 max-w-[40ch] text-[15px] leading-[1.6] text-smoke">{pkg.forWhom}</p>
 
                   <div className="mt-6 flex flex-wrap gap-2">
-                    <Chip tone="active">{pkg.timeline}</Chip>
+                    <Chip tone="active" className="h-auto min-h-9 max-w-full py-2 leading-[1.25] whitespace-normal">
+                      {pkg.timeline}
+                    </Chip>
                     <Chip>{pkg.shape}</Chip>
                   </div>
 

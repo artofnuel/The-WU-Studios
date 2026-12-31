@@ -385,14 +385,8 @@ async function CaseView({ params }: { params: Promise<{ slug: string }> }) {
           ) : (
             <>
               <ProjectFrame project={project} className="md:col-span-8" />
-              <div className="grid gap-4 md:col-span-4 md:gap-5">
-                <DetailTile slug={project.slug} label={detailLabelFor(project.slug, 1)} className="min-h-[140px]" />
-                <DetailTile slug={project.slug} label={detailLabelFor(project.slug, 2)} className="min-h-[140px]" />
-              </div>
-              <DetailTile slug={project.slug} label={detailLabelFor(project.slug, 3)} className="min-h-[190px] md:col-span-4" />
-              <DetailTile slug={project.slug} label={detailLabelFor(project.slug, 0)} className="min-h-[190px] md:col-span-4" />
               <div className="flex items-center justify-center rounded-[12px] border border-line bg-bone p-4 md:col-span-4">
-                <PhoneFrame slug={project.slug} tall={project.tall} className="max-w-[168px]" />
+                <PhoneFrame slug={project.slug} tall={project.tall} className="max-w-[168px] lg:max-w-[220px]" />
               </div>
             </>
           )}

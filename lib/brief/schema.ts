@@ -31,6 +31,18 @@ export function togglePackage(current: readonly BriefPackage[], value: BriefPack
   return CORE_PACKAGES.filter((slug) => next.includes(slug));
 }
 
+/**
+ * Add the package named in `/start?package=` to a draft. Unlike togglePackage it never
+ * removes one that is already picked, so it is safe to apply more than once.
+ */
+export function preselectPackage(
+  current: readonly BriefPackage[],
+  value: string | null | undefined,
+): readonly BriefPackage[] {
+  const slug = CORE_PACKAGES.find((item) => item === value);
+  return !slug || current.includes(slug) ? current : togglePackage(current, slug);
+}
+
 /** Clean a raw package list: dedupe, enforce exclusivity, default to "unsure". */
 export function normalizePackages(values: readonly string[] | null | undefined): BriefPackage[] {
   const raw = new Set(values ?? []);

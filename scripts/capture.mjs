@@ -59,14 +59,6 @@ async function settle(page) {
         if (el instanceof HTMLElement) el.style.setProperty("display", "none", "important");
       });
     }
-    // Unfix sticky headers so they don't cover the top of the capture mid-page.
-    document.querySelectorAll("header, nav").forEach((el) => {
-      const pos = getComputedStyle(el).position;
-      if (pos === "fixed" || pos === "sticky") {
-        el.style.setProperty("position", "static", "important");
-        el.style.setProperty("transform", "none", "important");
-      }
-    });
     document.querySelectorAll("video").forEach((v) => {
       try {
         v.pause();
@@ -79,6 +71,23 @@ async function settle(page) {
     window.scrollTo(0, 0);
   });
   await page.waitForTimeout(350);
+}
+
+/**
+ * Unfix sticky headers so they don't repeat mid-page in the full-page capture.
+ * Never run this before a viewport shot: it pushes the header into the flow and
+ * leaves a blank band above it on sites that pad for a fixed header.
+ */
+async function unfixHeaders(page) {
+  await page.evaluate(() => {
+    document.querySelectorAll("header, nav").forEach((el) => {
+      const pos = getComputedStyle(el).position;
+      if (pos === "fixed" || pos === "sticky") {
+        el.style.setProperty("position", "static", "important");
+        el.style.setProperty("transform", "none", "important");
+      }
+    });
+  });
 }
 
 async function run() {
@@ -106,6 +115,7 @@ async function run() {
       await page.goto(project.liveUrl, { waitUntil: "networkidle", timeout: 60_000 }).catch(() => {});
       await settle(page);
       await page.screenshot({ path: path.join(outDir, "cover.png"), type: "png" });
+      await unfixHeaders(page);
       await page.screenshot({ path: path.join(outDir, "full.png"), type: "png", fullPage: true });
       await desktop.close();
 

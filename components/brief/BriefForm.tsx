@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 
 import { CopyLinkButton } from "@/components/brief/CopyLinkButton";
 import { CurrencySwitcher } from "@/components/brief/CurrencySwitcher";
@@ -16,6 +17,7 @@ import {
   formatBudget,
   formatPackages,
   packageLabels,
+  preselectPackage,
   projectTypeOptions,
   timelineOptions,
   togglePackage,
@@ -32,10 +34,35 @@ interface BriefResult {
   id: string;
   url: string;
   pdf: string;
+  /** True when the confirmation email was accepted for delivery */
+  copySent: boolean;
 }
 
 const fieldBase =
   "w-full border-0 border-b border-line-l bg-transparent py-3 font-body text-[16px] text-chalk outline-none transition-colors duration-300 placeholder:text-chalk/35 focus:border-lime aria-[invalid=true]:border-alert";
+
+/**
+ * Applies /start?package=… to the draft. Rehydrates first so the saved draft is merged
+ * with, not overwritten by, the pick — whichever of this and BriefForm's effect runs first.
+ * The param is then dropped from the URL, so coming back or reloading can't undo a later choice.
+ */
+function PackageFromUrl() {
+  const value = useSearchParams().get("package");
+
+  useEffect(() => {
+    void useBriefStore.persist?.rehydrate(); // synchronous with sessionStorage
+    const { draft, setField } = useBriefStore.getState();
+    const next = preselectPackage(draft.packages, value);
+    if (next !== draft.packages) setField("packages", [...next]);
+
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("package")) return;
+    url.searchParams.delete("package");
+    window.history.replaceState(null, "", url);
+  }, [value]);
+
+  return null;
+}
 
 export function BriefForm() {
   const draft = useBriefStore((s) => s.draft);
@@ -60,7 +87,7 @@ export function BriefForm() {
 
   // Draft lives in sessionStorage (skipped during SSR) — rehydrate after mount.
   useEffect(() => {
-    void useBriefStore.persist.rehydrate();
+    void useBriefStore.persist?.rehydrate();
   }, []);
 
   // Detect the visitor's budget currency once, after hydration.
@@ -75,6 +102,9 @@ export function BriefForm() {
       return;
     }
     if (step > 0 || errors.name) stepHeadingRef.current?.focus({ preventScroll: true });
+    // Only when the top of the card has scrolled away, so loading the page never jumps.
+    const card = formTopRef.current;
+    if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start", behavior: "instant" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, result]);
 
@@ -165,6 +195,7 @@ export function BriefForm() {
         id?: string;
         url?: string;
         pdf?: string;
+        copySent?: boolean;
         error?: string;
         fieldErrors?: Record<string, string>;
       };
@@ -179,7 +210,7 @@ export function BriefForm() {
       }
 
       setSentEmail(draft.email);
-      setResult({ id: data.id!, url: data.url!, pdf: data.pdf! });
+      setResult({ id: data.id!, url: data.url!, pdf: data.pdf!, copySent: data.copySent === true });
       reset();
     } catch {
       setSubmitError("Network hiccup — your brief wasn't sent. Check your connection and try again.");
@@ -198,7 +229,7 @@ export function BriefForm() {
         tabIndex={-1}
         role="status"
         aria-live="polite"
-        className="rounded-frame border border-lime/40 bg-ink-2 p-[clamp(20px,3vw,40px)] outline-none"
+        className="min-w-0 scroll-mt-[calc(var(--nav-h)+16px)] rounded-frame border border-lime/40 bg-ink-2 p-[clamp(20px,3vw,40px)] outline-none"
       >
         <span
           aria-hidden
@@ -221,7 +252,7 @@ export function BriefForm() {
             <dt className="eyebrow text-ash">Your brief ID</dt>
             <dd className="mt-1.5 font-mono text-[15px] tracking-[0.04em] text-lime">{result.id}</dd>
           </div>
-          <div>
+          <div className="min-w-0">
             <dt className="eyebrow text-ash">Shareable link</dt>
             <dd className="mt-1.5 truncate font-mono text-[12px] tracking-[0.02em] text-chalk">
               {result.url}
@@ -243,9 +274,13 @@ export function BriefForm() {
         </div>
 
         <p className="mt-7 text-[13px] leading-[1.6] text-ash">
-          A copy is on its way to{" "}
-          <span className="text-chalk">{sentEmail || "your inbox"}</span>. Bookmark the link — it
-          is yours to share with partners, investors or your team.
+          {result.copySent ? (
+            <>
+              A copy is on its way to{" "}
+              <span className="text-chalk">{sentEmail || "your inbox"}</span>.{" "}
+            </>
+          ) : null}
+          Bookmark the link — it is yours to share with partners, investors or your team.
         </p>
       </div>
     );
@@ -269,8 +304,13 @@ export function BriefForm() {
   return (
     <div
       ref={formTopRef}
-      className="rounded-frame border border-line-l bg-ink-2 p-[clamp(20px,3vw,40px)]"
+      className="min-w-0 scroll-mt-[calc(var(--nav-h)+16px)] rounded-frame border border-line-l bg-ink-2 p-[clamp(20px,3vw,40px)]"
     >
+      {/* Search params are runtime data — isolated so the form itself stays prerendered. */}
+      <Suspense fallback={null}>
+        <PackageFromUrl />
+      </Suspense>
+
       {/* Progress head */}
       <div className="flex items-center justify-between gap-4">
         <p className="eyebrow text-ash" aria-live="polite">
@@ -661,7 +701,11 @@ export function BriefForm() {
           <p className="mt-6 text-[13px] leading-[1.6] text-ash">
             By sending this brief you agree we can email you about it. No newsletters, no lists —
             just this conversation. Your brief gets a private, shareable link and a PDF the moment
-            it&rsquo;s sent.
+            it&rsquo;s sent. How we handle your details:{" "}
+            <Link href="/privacy" className="underline underline-offset-2 transition-colors hover:text-lime">
+              Privacy
+            </Link>
+            .
           </p>
         </div>
 

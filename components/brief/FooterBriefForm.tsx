@@ -29,6 +29,8 @@ interface BriefResult {
   id: string;
   url: string;
   pdf: string;
+  /** True when the confirmation email was accepted for delivery */
+  copySent: boolean;
 }
 
 const fieldBase =
@@ -64,7 +66,7 @@ export function FooterBriefForm() {
   const successRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    void useBriefStore.persist.rehydrate();
+    void useBriefStore.persist?.rehydrate();
   }, []);
 
   useEffect(() => {
@@ -120,6 +122,7 @@ export function FooterBriefForm() {
         id?: string;
         url?: string;
         pdf?: string;
+        copySent?: boolean;
         error?: string;
         fieldErrors?: Record<string, string>;
       };
@@ -129,7 +132,7 @@ export function FooterBriefForm() {
         return;
       }
       setSentEmail(draft.email);
-      setResult({ id: data.id!, url: data.url!, pdf: data.pdf! });
+      setResult({ id: data.id!, url: data.url!, pdf: data.pdf!, copySent: data.copySent === true });
       reset();
     } catch {
       setSubmitError(
@@ -191,7 +194,12 @@ export function FooterBriefForm() {
             </Button>
           </div>
           <p className="mt-5 text-[12px] leading-[1.6] text-ash">
-            A copy is on its way to <span className="text-chalk">{sentEmail || "your inbox"}</span>.{" "}
+            {result.copySent ? (
+              <>
+                A copy is on its way to{" "}
+                <span className="text-chalk">{sentEmail || "your inbox"}</span>.{" "}
+              </>
+            ) : null}
             <Link
               href={`/brief/${result.id}`}
               className="text-chalk underline decoration-line-l underline-offset-4 transition-colors hover:text-lime"
@@ -508,7 +516,10 @@ export function FooterBriefForm() {
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line-l pt-4">
         <p className="text-[11px] leading-[1.5] text-ash">
-          Shareable link + PDF the moment it&rsquo;s sent. No newsletters.
+          Shareable link + PDF the moment it&rsquo;s sent. No newsletters.{" "}
+          <Link href="/privacy" className="underline underline-offset-2 transition-colors hover:text-lime">
+            How we handle your details
+          </Link>
         </p>
         <Link
           href="/start"

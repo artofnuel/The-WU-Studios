@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { Footer } from "@/components/layout/Footer";
 import { Grain } from "@/components/layout/Grain";
 import { Nav } from "@/components/layout/Nav";
+import { VercelInsights } from "@/components/layout/VercelInsights";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { JsonLd, organizationSchema } from "@/components/seo/JsonLd";
 import { getSiteSettings } from "@/lib/content";
@@ -97,8 +96,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
 
         <Grain />
         <JsonLd data={organizationSchema()} />
-        <Analytics />
-        <SpeedInsights />
+        <VercelInsights />
       </body>
     </html>
   );

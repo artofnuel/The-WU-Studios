@@ -10,7 +10,26 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const LAST_UPDATED = "22 December 2026";
+const LAST_UPDATED = "31 December 2026";
+
+/** Must match the code: forms, lib/email.ts, lib/rate-limit.ts, lib/store/*, VercelInsights. */
+const SITE_HOST = site.url.replace(/^https?:\/\//, "");
+
+function EmailLink() {
+  return (
+    <a href={`mailto:${site.contact.email}`} className="font-semibold text-indigo underline underline-offset-4">
+      {site.contact.email}
+    </a>
+  );
+}
+
+function Strong({ children }: { children: React.ReactNode }) {
+  return <strong className="font-semibold text-ink">{children}</strong>;
+}
+
+function Code({ children }: { children: React.ReactNode }) {
+  return <code className="rounded bg-bone px-1.5 py-0.5 font-mono text-[12px]">{children}</code>;
+}
 
 const sections = [
   {
@@ -20,17 +39,18 @@ const sections = [
     body: (
       <>
         <p>
-          The WU Studios (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a small web studio. This notice
-          explains what happens to your information when you use {site.url.replace(/^https?:\/\//, "")},
-          send us a brief, or ask for a free teardown.
+          WU Studios, shown on this site as The WU Studios (&ldquo;we&rdquo;, &ldquo;us&rdquo;), is a
+          small web studio based in Lagos, Nigeria, working with clients worldwide. We decide how and why the information described
+          here is used, which makes us the &ldquo;data controller&rdquo; under Nigerian law and the
+          GDPR, and the &ldquo;responsible party&rdquo; under South Africa&rsquo;s POPIA.
+        </p>
+        <p>
+          This notice explains what happens to your information when you use {SITE_HOST}, send us a
+          brief, or ask for a free teardown.
         </p>
         <p>
           We have tried to write it the way we write everything else: plainly. If anything is
-          unclear, email{" "}
-          <a href={`mailto:${site.contact.email}`} className="font-semibold text-indigo underline underline-offset-4">
-            {site.contact.email}
-          </a>{" "}
-          and we will explain.
+          unclear, email <EmailLink /> and we will explain.
         </p>
       </>
     ),
@@ -43,31 +63,51 @@ const sections = [
       <>
         <p className="font-semibold text-ink">When you request a quote (the brief):</p>
         <ul>
-          <li>Your name and email address (required).</li>
           <li>
-            Business name, current website, project type, packages, timeline, budget range (and the
-            currency shown when you picked it) and the description of what you are building —
-            whatever you choose to include.
+            Your name, your email address and a description of what you are building (required).
           </li>
-          <li>The date and time you sent the brief, and basic request details such as your IP address and browser user agent, kept with the record for security.</li>
+          <li>
+            Business name, current website, project type, packages, timeline and budget range:
+            whatever you choose to include. We also save the currency the budgets were shown in,
+            which is normally based on your country.
+          </li>
+          <li>
+            The date and time you sent it, and your browser&rsquo;s user agent (a line of text
+            naming your browser and device type). We do not save your IP address with the brief.
+          </li>
         </ul>
         <p className="mt-4 font-semibold text-ink">When you request a free teardown:</p>
         <ul>
           <li>Your name, email address and the website address you would like us to review.</li>
-          <li>We send these to our studio inbox so we can reply. We do not store teardown requests in a database.</li>
+          <li>
+            These are emailed to our studio inbox so we can reply. We do not store teardown requests
+            in a database.
+          </li>
+        </ul>
+        <p className="mt-4 font-semibold text-ink">When you email us:</p>
+        <ul>
+          <li>Your email address and whatever you write or attach.</li>
         </ul>
         <p className="mt-4 font-semibold text-ink">When you simply browse:</p>
         <ul>
           <li>
-            Hosting, performance and privacy-friendly analytics data (pages viewed, rough region,
-            device and load timings). We use Vercel Analytics and Speed Insights, which do not use
-            advertising cookies or track you across other sites.
+            Page views and load timings, through Vercel Web Analytics and Speed Insights. This
+            includes the page address, the site that referred you, your approximate location (down
+            to city), and your browser, operating system and device type. Pages showing a brief are
+            left out. Vercel tells visitors apart with a code created from the request, not with
+            third-party cookies, and does not follow you across other websites.
           </li>
-          <li>Short-lived IP-based rate limiting on the forms to stop spam and abuse.</li>
           <li>
-            Your approximate country (read from our hosting platform&rsquo;s request headers) to
-            show budget ranges in a familiar currency. We do not store it; you can switch currency
-            at any time.
+            Your approximate country, read from our hosting platform&rsquo;s request headers, so we
+            can show budget ranges in a familiar currency. We do not store the country itself. You can
+            switch currency at any time.
+          </li>
+        </ul>
+        <p className="mt-4 font-semibold text-ink">When you send either form:</p>
+        <ul>
+          <li>
+            Your IP address, used for a short time to limit how many forms one connection can send.
+            This is how we slow down spam.
           </li>
         </ul>
       </>
@@ -80,16 +120,25 @@ const sections = [
     body: (
       <>
         <p>
-          We do not set advertising or cross-site tracking cookies, and there is no cookie banner
-          because there is nothing to opt in to.
+          We do not set advertising or cross-site tracking cookies. The site does save two things in
+          your own browser:
         </p>
+        <ul>
+          <li>
+            <Strong>Your brief draft.</Strong> While you fill in the brief, your answers, including
+            your name and email, are saved in <Code>sessionStorage</Code> under the key{" "}
+            <Code>wu-brief-draft</Code>, so a refresh does not lose them. The draft normally goes
+            when you close the tab, and your answers are cleared when you send the brief.
+          </li>
+          <li>
+            <Strong>Your currency choice.</Strong> If you switch currency, we save that choice in{" "}
+            <Code>localStorage</Code> under the key <Code>wu-budget-currency</Code>, so the site
+            remembers it next time. It stays until you clear it.
+          </li>
+        </ul>
         <p>
-          While you fill in the brief, your answers are saved in your own browser&rsquo;s{" "}
-          <code className="rounded bg-bone px-1.5 py-0.5 font-mono text-[12px]">sessionStorage</code>{" "}
-          under the key <code className="rounded bg-bone px-1.5 py-0.5 font-mono text-[12px]">wu-brief-draft</code>{" "}
-          so you do not lose them on a refresh. That data stays on your device, clears when you
-          close the tab, and is removed when you send the brief. You can clear it at any time from
-          your browser settings.
+          Both stay on your device until you send the form. You can clear them at any time in your
+          browser settings.
         </p>
       </>
     ),
@@ -99,21 +148,35 @@ const sections = [
     number: "04",
     title: "Why we use it",
     body: (
-      <ul>
-        <li>
-          <strong className="font-semibold text-ink">To answer you.</strong> Reading your brief,
-          preparing a quote and replying to the teardown request — steps you have asked for before
-          any contract exists.
-        </li>
-        <li>
-          <strong className="font-semibold text-ink">To keep the site safe.</strong> Rate limiting
-          and basic request logs, because forms attract spam (our legitimate interest).
-        </li>
-        <li>
-          <strong className="font-semibold text-ink">To understand what helps.</strong> Aggregate,
-          privacy-friendly traffic and speed figures, so we can fix what is slow or unused.
-        </li>
-      </ul>
+      <>
+        <ul>
+          <li>
+            <Strong>To answer you.</Strong> We read your brief or teardown request, reply, and
+            prepare a quote if you asked for one. The legal basis is taking steps you asked for
+            before a contract (section 25(1)(b)(i) of the Nigeria Data Protection Act 2023, and
+            Article 6(1)(b) of the GDPR).
+          </li>
+          <li>
+            <Strong>To keep the site safe.</Strong> We limit repeat form submissions and keep the
+            browser user agent with each brief, because forms attract spam. The legal basis is our
+            legitimate interest in a working, secure site (section 25(1)(b)(v) of the Nigerian Act,
+            and Article 6(1)(f) of the GDPR).
+          </li>
+          <li>
+            <Strong>To understand what helps.</Strong> We look at traffic and speed figures so we
+            can fix what is slow or unused. The legal basis is our legitimate interest in improving
+            the site, under the same provisions.
+          </li>
+        </ul>
+        <p>
+          You do not have to give us any of this. Without a name and email address, though, we
+          cannot reply to a brief or a teardown request.
+        </p>
+        <p>
+          We do not use your information to make automated decisions that have legal or similarly
+          significant effects on you. A person reads each brief.
+        </p>
+      </>
     ),
   },
   {
@@ -124,20 +187,27 @@ const sections = [
       <>
         <p>
           We do not sell your information and we do not share it for advertising. We use a small
-          number of service providers who process it on our instructions:
+          number of service providers to run the site and our email:
         </p>
         <ul>
-          <li><strong className="font-semibold text-ink">Sanity</strong> — stores brief records in a private dataset that is never readable by the public.</li>
-          <li><strong className="font-semibold text-ink">Resend</strong> — delivers the notification and confirmation emails.</li>
-          <li><strong className="font-semibold text-ink">Vercel</strong> — hosting, privacy-friendly analytics and speed monitoring.</li>
-          <li><strong className="font-semibold text-ink">Upstash</strong> — rate limiting for the forms (stores a short-lived counter keyed to an IP hash).</li>
+          <li><Strong>Sanity</Strong> stores brief records in a private dataset.</li>
+          <li><Strong>Resend</Strong> delivers the notification and confirmation emails.</li>
+          <li><Strong>Google</Strong> provides the Gmail inbox we use for email.</li>
+          <li><Strong>Vercel</Strong> hosts the site and provides analytics and speed monitoring.</li>
+          <li>
+            <Strong>Upstash</Strong>, where we have it switched on, holds a short-lived counter
+            linked to your IP address so we can limit repeat form submissions. Otherwise, that
+            counter sits in our server&rsquo;s temporary memory at Vercel.
+          </li>
         </ul>
-        <p className="mt-4">
-          Some of these providers process data outside your country (for example in the EU or the
-          United States). Where required, transfers rely on standard contractual clauses. If you
-          send us a project that involves third-party tools, we will tell you before adding any
-          others.
+        <p>
+          These providers may handle your information outside Nigeria and outside your own country,
+          for example in the United States. When you send a brief or a teardown request, we need to
+          pass it to them to do what you asked. For those requests we rely on section 43(1)(b) of
+          the Nigeria Data Protection Act, which allows a transfer needed to take steps at your
+          request before a contract.
         </p>
+        <p>If your project involves other third-party tools, we will tell you before adding them.</p>
       </>
     ),
   },
@@ -148,14 +218,16 @@ const sections = [
     body: (
       <>
         <p>
-          Every brief gets a private link and a PDF so you can pass it to a partner, investor or
-          co-founder. The link is long and unguessable, marked <code className="rounded bg-bone px-1.5 py-0.5 font-mono text-[12px]">noindex</code>,
-          and anyone who has the URL can open it. Treat it like a shared document. Do not include
-          anything in a brief that you would not want a recipient of that link to read.
+          Every brief gets its own link and a PDF, so you can pass it to a partner, investor or
+          co-founder. The link contains a random code and we ask search engines not to list it, but
+          there is no password: anyone who has the link can open the brief and see everything in it,
+          including your name and email address. Treat it like a shared document, and leave out
+          anything you would not want a recipient to read.
         </p>
         <p>
-          Want a brief or its link deleted? Email us from the address on the brief and we will
-          remove it.
+          Want a brief deleted? Email us from the address on the brief. Once we delete the record,
+          the link and its PDF stop working. We cannot recall copies that someone has already
+          downloaded or forwarded.
         </p>
       </>
     ),
@@ -165,12 +237,40 @@ const sections = [
     number: "07",
     title: "How long we keep it",
     body: (
-      <ul>
-        <li>Briefs: kept while we are in touch about your project and for a reasonable period afterwards (normally up to 24 months from the last conversation), then deleted. Ask us sooner and we will delete it sooner.</li>
-        <li>Teardown requests: kept in the studio inbox until handled, then archived for up to 12 months.</li>
-        <li>Emails: kept for as long as needed to deal with your enquiry and for our business records.</li>
-        <li>Analytics and rate-limiting data: aggregated or short-lived (minutes to hours).</li>
-      </ul>
+      <>
+        <ul>
+          <li>
+            <Strong>Briefs that do not become a project:</Strong> up to 6 months after our last
+            conversation, then deleted.
+          </li>
+          <li>
+            <Strong>Teardown requests:</Strong> up to 6 months after we reply, then deleted from our
+            inbox.
+          </li>
+          <li>
+            <Strong>Briefs that become a project:</Strong> for as long as we work together, and
+            afterwards only for as long as we need them for tax, accounting or a legal claim.
+          </li>
+          <li>
+            <Strong>Other emails:</Strong> up to 6 months after the conversation ends, unless we need
+            them for one of those same reasons.
+          </li>
+          <li>
+            <Strong>Rate-limit counters:</Strong> about 20 minutes in Upstash. If the counter is in
+            our server&rsquo;s memory instead, it goes when that memory is cleared, at the latest
+            when the server restarts.
+          </li>
+          <li>
+            <Strong>Analytics:</Strong> Vercel discards visitor sessions after 24 hours. We keep the
+            traffic and speed figures, which do not name you.
+          </li>
+        </ul>
+        <p>
+          We delete by hand, not automatically. Ask us sooner and we will delete it sooner. Our
+          providers may keep their own delivery logs or backups for a further period under their
+          terms.
+        </p>
+      </>
     ),
   },
   {
@@ -180,25 +280,40 @@ const sections = [
     body: (
       <>
         <p>
-          Depending on where you live — including under the GDPR (UK/EU) and POPIA (South Africa)
-          — you can ask us to:
+          Under the Nigeria Data Protection Act 2023, and under laws such as the GDPR (UK and EU)
+          and POPIA (South Africa) where they apply to you, you can ask us to:
         </p>
         <ul>
-          <li>confirm what personal information we hold about you, and give you a copy;</li>
-          <li>correct information that is wrong or out of date;</li>
+          <li>
+            confirm what personal information we hold about you, and give you a copy in a common
+            electronic format;
+          </li>
+          <li>correct information that is wrong, incomplete or out of date;</li>
           <li>delete your information;</li>
-          <li>object to or restrict certain processing (for example, our legitimate-interest uses);</li>
-          <li>withdraw consent you previously gave, at any time.</li>
+          <li>pause our use of it while a request or objection is sorted out;</li>
+          <li>stop using it where you object, including uses based on our legitimate interests.</li>
         </ul>
-        <p className="mt-4">
-          Email{" "}
-          <a href={`mailto:${site.contact.email}`} className="font-semibold text-indigo underline underline-offset-4">
-            {site.contact.email}
-          </a>{" "}
-          from the address you used and we will respond within 30 days. You also have the right to
-          complain to your local data-protection authority (for example the ICO in the UK, your
-          EU supervisory authority, or the Information Regulator in South Africa).
+        <p>
+          We do not rely on your consent for anything described in this notice. If we ever ask for
+          it, you can withdraw it at any time. Some of these rights have limits. If we cannot do
+          what you ask, we will tell you why.
         </p>
+        <p>
+          Email <EmailLink /> from the address you used, and we will respond within 30 days.
+        </p>
+        <p>You can also complain to a regulator, and you do not have to come to us first:</p>
+        <ul>
+          <li>
+            <Strong>Nigeria:</Strong> the Nigeria Data Protection Commission (NDPC),{" "}
+            <a href="https://ndpc.gov.ng" target="_blank" rel="noopener noreferrer" className="font-semibold text-indigo underline underline-offset-4">
+              ndpc.gov.ng
+            </a>
+            , info@ndpc.gov.ng.
+          </li>
+          <li><Strong>UK:</Strong> the Information Commissioner&rsquo;s Office (ICO).</li>
+          <li><Strong>EU:</Strong> the data protection authority in your country.</li>
+          <li><Strong>South Africa:</Strong> the Information Regulator.</li>
+        </ul>
       </>
     ),
   },
@@ -208,9 +323,9 @@ const sections = [
     title: "Changes to this notice",
     body: (
       <p>
-        If we add a tool or change how the site works, we will update this page and the date
-        above. Material changes affecting an open brief or teardown request will be emailed to
-        you first.
+        If we add a tool or change how the site works, we will update this page and the date at the
+        top. If a change makes a real difference to a brief or teardown request you have open with
+        us, we will also email you.
       </p>
     ),
   },
@@ -235,7 +350,7 @@ export default function PrivacyPage() {
             </em>
           </>
         }
-        lead="What we collect when you browse, send a brief or ask for a teardown — why we collect it, who processes it, and how to have it deleted. No tracking cookies, no selling data."
+        lead="What we collect when you browse, send a brief or ask for a teardown, why we collect it, who handles it, and how to have it deleted. No advertising cookies, no selling data."
       />
 
       <section className="bg-bone px-pad py-section text-ink">
@@ -275,9 +390,10 @@ export default function PrivacyPage() {
           <div className="max-w-[68ch]">
             <p className="rounded-frame border border-line bg-chalk p-[clamp(18px,2.4vw,28px)] text-[15px] leading-[1.65] text-ink/85">
               <strong className="font-bold text-ink">The short version:</strong> we collect what you
-              type into the brief or teardown form, use it to reply and quote, store briefs in a
-              private Sanity dataset, send emails through Resend, and never sell it. The share link
-              is readable by anyone you give it to. There are no advertising cookies.
+              type into the brief or teardown form and use it to reply and quote. Briefs are stored in
+              a private Sanity dataset, and emails go through Resend and Gmail. We never sell your
+              information. Anyone who has a brief&rsquo;s share link can read that brief. There are no
+              advertising cookies.
             </p>
 
             <div className="mt-4">

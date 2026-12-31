@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-import { FooterBriefForm } from "@/components/brief/FooterBriefForm";
 import { Clock } from "@/components/layout/Clock";
+import { FooterBrief } from "@/components/layout/FooterBrief";
 import { Button, LinkArrow } from "@/components/ui/Button";
 import { LiveDot } from "@/components/ui/Chip";
 import { site } from "@/lib/site";
@@ -37,8 +37,8 @@ export function Footer({ settings }: { settings: SiteSettings }) {
       <StaircaseDivider />
       <footer id="contact" className="on-dark bg-ink text-chalk">
         <div className="px-pad pt-[clamp(56px,7vw,112px)]">
-          {/* CTA row */}
-          <div className="grid gap-x-[clamp(28px,5vw,96px)] gap-y-12 border-b border-line-l pb-[clamp(48px,6vw,96px)] lg:grid-cols-[1.1fr_1fr]">
+          {/* CTA row — one column on /start, where the form is left out */}
+          <div className="grid gap-x-[clamp(28px,5vw,96px)] gap-y-12 border-b border-line-l pb-[clamp(48px,6vw,96px)] lg:has-[[data-footer-form]]:grid-cols-[1.1fr_1fr]">
             <div>
               <p className="eyebrow mb-6 text-ash">
                 <span className="mr-2 text-lime">(07)</span> Start a brief
@@ -65,9 +65,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
               </div>
             </div>
 
-            <div className="min-w-0">
-              <FooterBriefForm />
-            </div>
+            <FooterBrief />
           </div>
 
           {/* Link grid */}
@@ -100,20 +98,14 @@ export function Footer({ settings }: { settings: SiteSettings }) {
               </li>
             </FooterColumn>
 
-            <FooterColumn title="Follow">
-              {socials.length > 0 ? (
-                socials.map((s) => (
-                  <li key={s.label}>
-                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="footer-link">
-                      {s.label} <span aria-hidden>↗</span>
-                    </a>
-                  </li>
-                ))
-              ) : (
-                <li className="font-mono text-[11px] uppercase tracking-[0.1em] text-smoke">
-                  Handles coming soon
+            <FooterColumn title={socials.length > 0 ? "Follow" : "Contact"}>
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="footer-link">
+                    {s.label} <span aria-hidden>↗</span>
+                  </a>
                 </li>
-              )}
+              ))}
               <li>
                 <a href={`mailto:${settings.email}`} className="footer-link">
                   Email
@@ -152,6 +144,9 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ash">
               © {site.copyrightYear} {site.name}. With Us is With You — every step of the way.
             </p>
+            <Link href="/privacy" className="footer-link">
+              Privacy
+            </Link>
             <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ash">
               Ideate <span className="text-lime">→</span> Build &amp; manage{" "}
               <span className="text-lime">→</span> Market

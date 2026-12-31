@@ -3,6 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { sanityClient } from "@/lib/sanity/client";
 import { hasSanityEnv } from "@/lib/sanity/config";
 import { PROJECTS_QUERY, SITE_SETTINGS_QUERY } from "@/lib/sanity/queries";
+import { resolveEmail, site } from "@/lib/site";
 
 import seed from "./seed.json";
 import type {
@@ -50,6 +51,35 @@ interface SanityProjectDoc {
   film: string | null;
 }
 
+/** Works with real Playwright captures in public/img/work/<slug>/ (`pnpm capture`). */
+const CAPTURED_SLUGS = new Set([
+  "lovenvows",
+  "lamide-johnson",
+  "nf-aware-nigeria",
+  "aquatec",
+  "n-tier",
+  "raum",
+]);
+
+/** Local homepage captures, used wherever Sanity has no image. */
+function localCaptures(slug: string, title: string): Pick<Project, "cover" | "tall"> {
+  if (!CAPTURED_SLUGS.has(slug)) return { cover: null, tall: null };
+  return {
+    cover: {
+      url: `/img/work/${slug}/cover.png`,
+      alt: `Screenshot of the ${title} homepage on desktop`,
+      width: 2880,
+      height: 1800,
+    },
+    tall: {
+      url: `/img/work/${slug}/tall.png`,
+      alt: `Screenshot of the ${title} homepage on a phone`,
+      width: 780,
+      height: 1688,
+    },
+  };
+}
+
 const seedProjects: Project[] = (
   seed.projects as unknown as Omit<
     Project,
@@ -57,8 +87,7 @@ const seedProjects: Project[] = (
   >[]
 ).map((project) => ({
   ...project,
-  cover: null,
-  tall: null,
+  ...localCaptures(project.slug, project.title),
   before: null,
   after: null,
   gallery: [],
@@ -66,17 +95,19 @@ const seedProjects: Project[] = (
   testimonial: null,
 }));
 
-const seedSettings: SiteSettings = seed.siteSettings;
+const seedSettings: SiteSettings = { ...seed.siteSettings, email: site.contact.email };
 
 function imageOrNull(image: ProjectImage | null | undefined): ProjectImage | null {
   return image?.url ? image : null;
 }
 
 function mapSanityProject(doc: SanityProjectDoc): Project {
+  const slug = doc.slug ?? doc._id.replace(/^project-/, "");
+  const local = localCaptures(slug, doc.title);
   return {
     _id: doc._id,
     title: doc.title,
-    slug: doc.slug ?? doc._id.replace(/^project-/, ""),
+    slug,
     client: doc.client ?? doc.title,
     sector: doc.sector ?? "",
     type: doc.type ?? "Launch site",
@@ -94,8 +125,8 @@ function mapSanityProject(doc: SanityProjectDoc): Project {
     result: doc.result ?? "",
     services: doc.services ?? [],
     metrics: doc.metrics ?? [],
-    cover: imageOrNull(doc.cover),
-    tall: imageOrNull(doc.tall),
+    cover: imageOrNull(doc.cover) ?? local.cover,
+    tall: imageOrNull(doc.tall) ?? local.tall,
     before: imageOrNull(doc.before),
     after: imageOrNull(doc.after),
     gallery: (doc.gallery ?? []).filter((img): img is ProjectImage => Boolean(img?.url)),
@@ -137,7 +168,7 @@ export async function getProject(slug: string): Promise<Project | null> {
   return projects.find((project) => project.slug === slug) ?? null;
 }
 
-/** Site-wide settings (email, availability, socials). Sanity overrides seed. */
+/** Site-wide settings (email, availability, socials). Sanity overrides seed, except placeholder emails. */
 export async function getSiteSettings(): Promise<SiteSettings> {
   "use cache";
   cacheTag(SANITY_CACHE_TAG);
@@ -153,6 +184,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       ...Object.fromEntries(
         Object.entries(doc).filter(([, value]) => value !== null && value !== undefined && value !== ""),
       ),
+      email: resolveEmail(doc.email, seedSettings.email),
     };
   } catch (error) {
     console.warn("[content] Sanity site settings fetch failed — using seed data.", error);

@@ -1,6 +1,6 @@
 # The WU Studios — website
 
-**Status:** v1.4 — built and passing production build (Next.js 16.5 · React 19 · Tailwind v4 · Sanity 7 · pnpm). Domain/email and client facts (metrics, testimonials, before-shots, founder bio/socials) are still placeholders — see §14.5 of the foundation doc.
+**Status:** v1.4 — built and passing production build (Next.js 16.5 · React 19 · Tailwind v4 · Sanity 7 · pnpm). The site runs at https://wu-studios.vercel.app with emmanuelinua.work@gmail.com as the contact until there is a custom domain and mailbox. Client facts (metrics, testimonials, before-shots, founder bio/socials) are still placeholders — see §14.5 of the foundation doc.
 
 The WU Studios (With Us) builds and grows websites, stores and digital foundations for startups, ecommerce sellers and small brands. **With Us is With You, every step of the way.**
 
@@ -32,7 +32,7 @@ Scripts:
 - **Motion:** GSAP + ScrollTrigger, Lenis via `components/motion/MotionProvider.tsx` (respects `prefers-reduced-motion`).
 - **State:** zustand (`lib/store/brief.ts` persists the brief draft to `sessionStorage` as `wu-brief-draft`; `lib/store/currency.ts` keeps the budget currency choice shared via `localStorage`, both shared by the `/start` 4-step form and the compact footer form).
 - **Content:** Sanity 7 + next-sanity; embedded Studio at `/admin` with two workspaces: **Content** (`/admin/content`, public `production` dataset: site settings, testimonials, 6 projects incl. Lovenvows, Lamide Johnson, NF Aware Nigeria, Aquatec, n-Tier, Raum Africa) and **Briefs** (`/admin/briefs`, private `briefs` dataset; requires Sanity sign-in). `lib/content` queries `production` with a `seed.json` fallback.
-- **Brief:** Zod validation, honeypot + Upstash/memory rate limit, Resend notify + auto-reply (graceful no-op when `RESEND_API_KEY` is unset), shareable `/brief/[id]` page + `@react-pdf/renderer` PDF. Includes `projectType` and multi-select `packages` (Ideation, Web, Marketing, all three, or Not sure), shared by `/start` and the footer form. Budget ranges are canonical tiers shown in **₦ NGN** (Nigeria), **€ EUR** (eurozone) or **$ USD** (rest of world), detected via `/api/geo` with a manual switcher; the brief stores the tier + currency shown.
+- **Brief:** Zod validation, honeypot + Upstash/memory rate limit, Resend notify + auto-reply (briefs are still stored when `RESEND_API_KEY` is unset or a send fails; teardown requests are email-only, so `/api/teardown` returns an error instead), shareable `/brief/[id]` page + `@react-pdf/renderer` PDF. Includes `projectType` and multi-select `packages` (Ideation, Web, Marketing, all three, or Not sure), shared by `/start` and the footer form. Budget ranges are canonical tiers shown in **₦ NGN** (Nigeria), **€ EUR** (eurozone) or **$ USD** (rest of world), detected via `/api/geo` with a manual switcher; the brief stores the tier + currency shown.
 - **Fonts:** self-hosted in `app/fonts/` via `next/font/local` — Anton 400, Barlow Condensed 800 italic, Archivo variable, JetBrains Mono variable. The full Archivo TTF in `lib/brief/fonts/` supplies the ₦ glyph in the brief PDF (the Latin subsets have no U+20A6).
 
 ## Routes
@@ -57,7 +57,7 @@ Scripts:
 
 ## Environment
 
-Copy `.env.example` to `.env.local` (git-ignored). Nothing in `.env.local` is required to build or run locally — missing keys fall back to the seed content, no-op email, and an in-memory rate limiter.
+Copy `.env.example` to `.env.local` (git-ignored). Nothing in `.env.local` is required to build or run locally — missing keys fall back to the seed content, no email, and an in-memory rate limiter. Placeholder values are ignored too: a localhost `NEXT_PUBLIC_SITE_URL` in a production build falls back to the live URL, and `*.example` addresses fall back to the contact email in `lib/site.ts`.
 
 | Group | Keys |
 |---|---|
