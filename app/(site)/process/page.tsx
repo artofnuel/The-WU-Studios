@@ -7,14 +7,14 @@ import { Chip } from "@/components/ui/Chip";
 export const metadata: Metadata = {
   title: "How a build runs",
   description:
-    "No mystery. Here's exactly how a build runs at The WU Studios, week by week — teardown, blueprint, build, launch and grow.",
+    "No mystery. Here's exactly how a build runs at The WU Studios, week by week — review, blueprint, build, launch and grow.",
   alternates: { canonical: "/process" },
 };
 
 const steps = [
   {
     number: "01",
-    name: "Teardown",
+    name: "Review",
     timing: "Week 1",
     copy: "A call and a look under the hood: goals, audience, analytics, what's broken, what's worth keeping.",
     youGet: ["Audit notes and a recommendation", "An honest yes / no on a rebuild", "A short list of quick wins"],
@@ -180,11 +180,11 @@ export default function ProcessPage() {
             Ready when you are.
           </p>
           <div className="flex flex-wrap items-center gap-4">
-            <Button href="/start" variant="ink">
-              Request a quote <span aria-hidden>→</span>
+            <Button href="/teardown" variant="ink">
+              Get a free teardown <span aria-hidden>→</span>
             </Button>
-            <Button href="/teardown" variant="outline" className="text-ink">
-              Free teardown
+            <Button href="/start" variant="outline" className="text-ink">
+              Request a quote
             </Button>
           </div>
         </div>

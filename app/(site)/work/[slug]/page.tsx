@@ -450,20 +450,20 @@ async function CaseView({ params }: { params: Promise<{ slug: string }> }) {
               </em>
             </h2>
             <p className="mt-6 max-w-[44ch] text-lead text-chalk/85">
-              Tell us where you are — ideating, building or marketing. You&rsquo;ll get a scoped
-              quote, a shareable brief and a plan with dates.
+              Start with a free teardown of your current site. Or send a brief and get a scoped quote and
+              a plan with dates.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-4">
-            <Button href="/start" variant="solid">
-              Request a quote <span aria-hidden>→</span>
+            <Button href="/teardown" variant="solid">
+              Get a free teardown <span aria-hidden>→</span>
             </Button>
             <Button
-              href="/teardown"
+              href="/start"
               variant="outline"
               className="border-chalk text-chalk before:bg-ink hover:border-ink"
             >
-              Get a free teardown
+              Request a quote
             </Button>
           </div>
         </div>

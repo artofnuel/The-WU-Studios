@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const LAST_UPDATED = "31 December 2026";
+const LAST_UPDATED = "1 January 2027";
 
 /** Must match the code: forms, lib/email.ts, lib/rate-limit.ts, lib/store/*, VercelInsights. */
 const SITE_HOST = site.url.replace(/^https?:\/\//, "");
@@ -80,13 +80,20 @@ const sections = [
         <ul>
           <li>Your name, email address and the website address you would like us to review.</li>
           <li>
-            These are emailed to our studio inbox so we can reply. We do not store teardown requests
-            in a database.
+            These are emailed to our studio inbox so we can reply and check in about your
+            teardown. We do not store teardown requests in a database.
           </li>
         </ul>
         <p className="mt-4 font-semibold text-ink">When you email us:</p>
         <ul>
           <li>Your email address and whatever you write or attach.</li>
+        </ul>
+        <p className="mt-4 font-semibold text-ink">When you message us on WhatsApp:</p>
+        <ul>
+          <li>
+            Your WhatsApp number, your profile name and the messages you send us. Opening the
+            WhatsApp link is your choice, and the site itself sends WhatsApp nothing.
+          </li>
         </ul>
         <p className="mt-4 font-semibold text-ink">When you simply browse:</p>
         <ul>
@@ -99,7 +106,7 @@ const sections = [
           </li>
           <li>
             Your approximate country, read from our hosting platform&rsquo;s request headers, so we
-            can show budget ranges in a familiar currency. We do not store the country itself. You can
+            can show prices and budget ranges in a familiar currency. We do not store the country itself. You can
             switch currency at any time.
           </li>
         </ul>
@@ -157,6 +164,12 @@ const sections = [
             Article 6(1)(b) of the GDPR).
           </li>
           <li>
+            <Strong>To check in about your teardown.</Strong> After we send it, we may email you up to
+            three times to ask if it was useful and whether you would like help with it. Tell us to
+            stop and we will. The legal basis is our legitimate interest in following up on work you
+            asked for (section 25(1)(b)(v) of the Nigerian Act, and Article 6(1)(f) of the GDPR).
+          </li>
+          <li>
             <Strong>To keep the site safe.</Strong> We limit repeat form submissions and keep the
             browser user agent with each brief, because forms attract spam. The legal basis is our
             legitimate interest in a working, secure site (section 25(1)(b)(v) of the Nigerian Act,
@@ -201,9 +214,13 @@ const sections = [
           </li>
         </ul>
         <p>
+          If you choose to message us there, <Strong>WhatsApp</Strong> (owned by Meta) also handles
+          your number, profile name and messages, under its own terms.
+        </p>
+        <p>
           These providers may handle your information outside Nigeria and outside your own country,
           for example in the United States. When you send a brief or a teardown request, we need to
-          pass it to them to do what you asked. For those requests we rely on section 43(1)(b) of
+          pass it to the providers listed above to do what you asked. For those requests we rely on section 43(1)(b) of
           the Nigeria Data Protection Act, which allows a transfer needed to take steps at your
           request before a contract.
         </p>
@@ -244,8 +261,8 @@ const sections = [
             conversation, then deleted.
           </li>
           <li>
-            <Strong>Teardown requests:</Strong> up to 6 months after we reply, then deleted from our
-            inbox.
+            <Strong>Teardown requests:</Strong> up to 6 months after our last message about it, then
+            deleted from our inbox.
           </li>
           <li>
             <Strong>Briefs that become a project:</Strong> for as long as we work together, and
@@ -254,6 +271,10 @@ const sections = [
           <li>
             <Strong>Other emails:</Strong> up to 6 months after the conversation ends, unless we need
             them for one of those same reasons.
+          </li>
+          <li>
+            <Strong>WhatsApp messages:</Strong> up to 6 months after the conversation ends, then
+            deleted, unless it becomes a project.
           </li>
           <li>
             <Strong>Rate-limit counters:</Strong> about 20 minutes in Upstash. If the counter is in
@@ -390,7 +411,7 @@ export default function PrivacyPage() {
           <div className="max-w-[68ch]">
             <p className="rounded-frame border border-line bg-chalk p-[clamp(18px,2.4vw,28px)] text-[15px] leading-[1.65] text-ink/85">
               <strong className="font-bold text-ink">The short version:</strong> we collect what you
-              type into the brief or teardown form and use it to reply and quote. Briefs are stored in
+              type into the brief or teardown form and use it to reply, quote and check in about a teardown. Briefs are stored in
               a private Sanity dataset, and emails go through Resend and Gmail. We never sell your
               information. Anyone who has a brief&rsquo;s share link can read that brief. There are no
               advertising cookies.

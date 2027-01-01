@@ -13,14 +13,15 @@ function FormColumn() {
   );
 }
 
-/** /start already is the full brief, so the compact form would only repeat it. */
+/** /start has the full brief; / and /teardown lead with the free teardown instead. */
+const HIDDEN_ON = ["/", "/teardown", "/start"];
 function FormColumnWithPath() {
-  return usePathname() === "/start" ? null : <FormColumn />;
+  return HIDDEN_ON.includes(usePathname()) ? null : <FormColumn />;
 }
 
 /**
- * Compact brief in the footer CTA row, on every page except /start. The path is runtime
- * data only on dynamic routes (never /start), so the form is a safe Suspense fallback.
+ * Compact brief in the footer CTA row, except on HIDDEN_ON. The path is runtime
+ * data only on dynamic routes (never those three), so the form is a safe Suspense fallback.
  */
 export function FooterBrief() {
   return (

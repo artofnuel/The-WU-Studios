@@ -14,9 +14,9 @@ const promises = [
   {
     number: "02",
     quote: "The people you meet are the people who build.",
-    chip: "Senior only",
+    chip: "No relay",
     detail:
-      "No account-manager relay. The strategist, designer and developer in the room are the ones doing the work.",
+      "No account-manager relay. You talk directly to the people doing the work.",
   },
   {
     number: "03",
@@ -26,6 +26,34 @@ const promises = [
       "Hosting, edits, SEO and growth once the site is live — so launch is a beginning, not a handover cliff.",
   },
 ] as const;
+
+/** The three studio promises. Also used by Belief on the homepage. */
+export function PromiseCards() {
+  return (
+    <div className="mt-8 grid gap-px overflow-hidden rounded-frame border border-line bg-line md:grid-cols-3">
+      {promises.map((item) => (
+        <article key={item.number} className="flex flex-col justify-between bg-chalk p-[clamp(20px,2.6vw,34px)]">
+          <div>
+            <div className="flex items-center justify-between gap-3">
+              <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-indigo">
+                {item.number}
+              </span>
+              <Chip tone="lime" className="h-7 px-3 text-[10px]">
+                {item.chip}
+              </Chip>
+            </div>
+            <blockquote className="mt-7 font-display text-[clamp(24px,2.4vw,36px)] uppercase leading-[1.02] text-ink">
+              &ldquo;{item.quote}&rdquo;
+            </blockquote>
+          </div>
+          <div className="mt-7 border-t border-line pt-4">
+            <p className="text-[13.5px] leading-[1.65] text-smoke">{item.detail}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
 
 function StairGlyph() {
   return (
@@ -102,28 +130,7 @@ export function Company({ projects }: { projects: Project[] }) {
         </p>
       </div>
 
-      <div className="mt-8 grid gap-px overflow-hidden rounded-frame border border-line bg-line md:grid-cols-3">
-        {promises.map((item) => (
-          <article key={item.number} className="flex flex-col justify-between bg-chalk p-[clamp(20px,2.6vw,34px)]">
-            <div>
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-indigo">
-                  {item.number}
-                </span>
-                <Chip tone="lime" className="h-7 px-3 text-[10px]">
-                  {item.chip}
-                </Chip>
-              </div>
-              <blockquote className="mt-7 font-display text-[clamp(24px,2.4vw,36px)] uppercase leading-[1.02] text-ink">
-                &ldquo;{item.quote}&rdquo;
-              </blockquote>
-            </div>
-            <div className="mt-7 border-t border-line pt-4">
-              <p className="text-[13.5px] leading-[1.65] text-smoke">{item.detail}</p>
-            </div>
-          </article>
-        ))}
-      </div>
+      <PromiseCards />
     </section>
   );
 }

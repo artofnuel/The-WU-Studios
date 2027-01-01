@@ -17,7 +17,7 @@ const outDir = process.argv[2] || path.join(os.tmpdir(), "opencode", "qa");
 const base = (process.argv[3] || "http://localhost:3000").replace(/\/$/, "");
 
 const routes = [
-  { name: "home", path: "/", sections: ["#belief", "#builds", "#fix", "#route", "#process", "#company", "#wall"] },
+  { name: "home", path: "/", sections: ["#builds", "#fix", "#route", "#belief"] },
   { name: "work", path: "/work" },
   { name: "case-lovenvows", path: "/work/lovenvows" },
   { name: "case-lamide", path: "/work/lamide-johnson" },

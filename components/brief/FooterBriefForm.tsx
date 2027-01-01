@@ -6,6 +6,7 @@ import Link from "next/link";
 import { CopyLinkButton } from "@/components/brief/CopyLinkButton";
 import { CurrencySwitcher } from "@/components/brief/CurrencySwitcher";
 import { Button } from "@/components/ui/Button";
+import { ContactLinks } from "@/components/ui/ContactLinks";
 import { chipClasses } from "@/components/ui/Chip";
 import {
   briefPackageValues,
@@ -207,6 +208,7 @@ export function FooterBriefForm() {
               Open the brief page →
             </Link>
           </p>
+          <ContactLinks className="mt-5 text-chalk" />
         </div>
       </div>
     );
@@ -504,7 +506,7 @@ export function FooterBriefForm() {
           href="/teardown"
           className="group inline-flex items-center gap-1.5 font-body text-[11px] font-extrabold tracking-[0.1em] text-chalk/80 uppercase no-underline transition-colors hover:text-lime"
         >
-          Or book a 20-minute teardown
+          Or get a free teardown
           <span
             aria-hidden
             className="transition-transform duration-300 group-hover:translate-x-0.5"

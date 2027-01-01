@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { Button } from "@/components/ui/Button";
 import { SectionHead } from "@/components/ui/Eyebrow";
 import { PreviewMock } from "@/components/ui/ProjectPreview";
 import type { Project } from "@/lib/content/types";
 import { previewSlugFor } from "@/components/work/ProjectVisual";
+import { site } from "@/lib/site";
 
 const rules = [
   {
@@ -200,7 +202,7 @@ export function TheFix({ project }: { project: Project | null }) {
       <div className="relative grid w-full items-center gap-x-[clamp(32px,5vw,88px)] gap-y-12 lg:grid-cols-[0.95fr_1.05fr]">
         {/* Left — argument + rules */}
         <div>
-          <SectionHead tone="on-indigo" index="03" label="The fix" meta="Four places sites leak" />
+          <SectionHead tone="on-indigo" index="02" label="The fix" meta="Four places sites leak" />
 
           <h2 className="mt-7 font-display text-[clamp(44px,6vw,108px)] uppercase leading-[0.86] tracking-[-0.005em] text-chalk">
             Look closer at
@@ -211,8 +213,14 @@ export function TheFix({ project }: { project: Project | null }) {
           </h2>
 
           <p className="mt-5 max-w-[42ch] text-lead text-chalk/85">
-            Most sites lose customers in four places. Move the lens and see what we change first.
+            Most sites lose customers in four places. Want to know where yours does? We&rsquo;ll look
+            for free.
           </p>
+          <div className="mt-7">
+            <Button href={site.navCta.href} variant="solid">
+              {site.navCta.label}
+            </Button>
+          </div>
 
           <ul className="mt-8 border-t border-chalk/20" aria-label="The four fixes">
             {rules.map((rule, i) => {
@@ -338,7 +346,7 @@ export function TheFix({ project }: { project: Project | null }) {
                 mode === "static" && staticView === "before" ? "opacity-0" : "opacity-100"
               }`}
             >
-              After · real {project?.title ?? "Lovenvows"} crop
+              After<span className="hidden sm:inline">&nbsp;· real {project?.title ?? "Lovenvows"} crop</span>
             </span>
 
             {/* Lens ring */}

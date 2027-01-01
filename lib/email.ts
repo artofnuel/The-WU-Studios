@@ -110,7 +110,7 @@ export async function sendBriefEmails(
     html: emailShell(
       "Brief received",
       `<p style="margin:0 0 12px;font:600 22px/1.25 Arial,sans-serif;color:#0F1013">Got it, ${escapeHtml(brief.name.split(" ")[0] || brief.name)}. We're on it.</p>
-       <p style="margin:0 0 14px;font:400 15px/1.6 Arial,sans-serif;color:#0F1013">Thanks for the brief. We'll read it properly and come back within one business day with questions or a scoped quote — no template pricing.</p>
+       <p style="margin:0 0 14px;font:400 15px/1.6 Arial,sans-serif;color:#0F1013">Thanks for the brief. We'll read it properly and come back within one business day with questions or a scoped quote.</p>
        <p style="margin:0 0 6px;font:500 11px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#6F6F69">Your brief</p>
        <p style="margin:0 0 4px;font:700 16px/1.4 Arial,sans-serif;color:#0F1013">${escapeHtml(brief.id)}</p>
        <p style="margin:0 0 18px;font:400 14px/1.6 Arial,sans-serif;color:#6F6F69">Bookmark this link — it's yours to share: <a href="${escapeHtml(links.url)}" style="color:#2323C9">${escapeHtml(links.url)}</a></p>
@@ -148,12 +148,12 @@ export async function sendTeardownEmails(input: {
     subject: `Free teardown request — ${input.name} — ${input.website}`,
     html: emailShell(
       "Teardown request",
-      `<p style="margin:0 0 14px;font:600 20px/1.25 Arial,sans-serif;color:#0F1013">${escapeHtml(input.name)} would like a free 20-minute teardown.</p>
+      `<p style="margin:0 0 14px;font:600 20px/1.25 Arial,sans-serif;color:#0F1013">${escapeHtml(input.name)} would like a free teardown.</p>
        <table role="presentation" cellpadding="0" cellspacing="0" style="margin:10px 0 18px">
          <tr><td style="padding:6px 16px 6px 0;color:#6F6F69;font:500 11px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase">Site</td><td style="padding:6px 0;color:#0F1013;font:600 15px/1.45 Arial,sans-serif"><a href="${escapeHtml(input.website)}" style="color:#2323C9">${escapeHtml(input.website)}</a></td></tr>
          <tr><td style="padding:6px 16px 6px 0;color:#6F6F69;font:500 11px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase">Email</td><td style="padding:6px 0;color:#0F1013;font:600 15px/1.45 Arial,sans-serif">${escapeHtml(input.email)}</td></tr>
        </table>
-       <p style="margin:0;font:400 14px/1.6 Arial,sans-serif;color:#6F6F69">Reply within one working day with the five fixes and a 20-minute call offer.</p>`,
+       <p style="margin:0;font:400 14px/1.6 Arial,sans-serif;color:#6F6F69">Reply within two working days with up to five fixes and the offer of a free 20-minute call.</p>`,
     ),
   });
 
@@ -168,7 +168,8 @@ export async function sendTeardownEmails(input: {
     html: emailShell(
       "Teardown requested",
       `<p style="margin:0 0 12px;font:600 22px/1.25 Arial,sans-serif;color:#0F1013">Got it, ${escapeHtml(input.name.split(" ")[0] || input.name)}.</p>
-       <p style="margin:0 0 14px;font:400 15px/1.6 Arial,sans-serif;color:#0F1013">We'll walk through ${escapeHtml(input.website)} ourselves and come back within one working day with up to five fixes, one page, no obligation — and an honest answer on whether we're the right people to make them.</p>
+       <p style="margin:0 0 14px;font:400 15px/1.6 Arial,sans-serif;color:#0F1013">We'll go through ${escapeHtml(input.website)} ourselves and email you within two working days with up to five fixes on one page, and an honest answer on whether we're the right people to make them. Free, with no obligation.</p>
+       <p style="margin:0 0 14px;font:400 15px/1.6 Arial,sans-serif;color:#0F1013">We may check in about it up to three times, then we'll stop. Reply "stop" any time and we will.</p>
        <p style="margin:20px 0 0;font:400 14px/1.6 Arial,sans-serif;color:#6F6F69">— The WU Studios. With Us is With You, every step of the way.</p>`,
     ),
   });

@@ -1,5 +1,5 @@
 import { Clock } from "@/components/layout/Clock";
-import { Button, LinkArrow } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { Frame } from "@/components/ui/Frame";
 import { PreviewMock, type PreviewSlug } from "@/components/ui/ProjectPreview";
 import { HeroIntro } from "@/components/home/HeroIntro";
@@ -77,10 +77,10 @@ export function Hero({
               data-hero-fade
               className="mt-[clamp(18px,2.2vw,30px)] max-w-[520px] text-lead text-chalk/90"
             >
-              Websites, stores and digital foundations for startups, ecommerce sellers and small
-              brands —{" "}
+              We build websites and stores for small brands. Start with a free teardown: send us your
+              site and, within two working days, we&rsquo;ll send back up to five fixes on one page.{" "}
               <strong className="font-semibold text-chalk">
-                from first idea to long after launch.
+                Yours to keep, even if you never hire us.
               </strong>
             </p>
 
@@ -88,28 +88,13 @@ export function Hero({
               <Button href={site.navCta.href} variant="solid">
                 {site.navCta.label}
               </Button>
-              <Button href="/work" variant="outline">
-                See the work
+              <Button href={site.quoteCta.href} variant="outline">
+                {site.quoteCta.label}
               </Button>
-              <LinkArrow href="/teardown" className="text-chalk">
-                Get a free teardown
-              </LinkArrow>
             </div>
 
-            <p data-hero-fade className="eyebrow mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-ash">
-              <span className="inline-flex items-center gap-2 text-lime">
-                <span aria-hidden className="h-[7px] w-[7px] rounded-full bg-lime" />
-                Ideate
-              </span>
-              <span aria-hidden className="text-smoke">
-                ·
-              </span>
-              <span>Build &amp; manage</span>
-              <span aria-hidden className="text-smoke">
-                ·
-              </span>
-              <span>Market</span>
-              <span className="text-smoke">— three ways we work with you.</span>
+            <p data-hero-fade className="mt-6 text-[14px] text-ash">
+              No website yet? Request a quote and we&rsquo;ll start from where you are.
             </p>
           </div>
 

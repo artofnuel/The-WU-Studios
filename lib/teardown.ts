@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * Three-field lead magnet form: a free 20-minute teardown of your site.
+ * Three-field lead magnet form: a free teardown of your site.
  * Shared by the client form and POST /api/teardown.
  */
 export const teardownSchema = z.object({

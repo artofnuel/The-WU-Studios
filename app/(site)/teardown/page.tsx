@@ -6,17 +6,17 @@ import { Chip, LiveDot } from "@/components/ui/Chip";
 import { SectionHead } from "@/components/ui/Eyebrow";
 
 export const metadata: Metadata = {
-  title: "Free 20-minute website teardown",
+  title: "Free website teardown",
   description:
-    "A free 20-minute teardown of your site: up to five fixes on one page, ranked by impact — speed, clarity, conversion and search. No obligation, from The WU Studios.",
+    "A free teardown of your website: up to five fixes on one page, ranked by impact, within two working days. No obligation, from The WU Studios.",
   alternates: { canonical: "/teardown" },
 };
 
 const checks = [
   {
     number: "01",
-    title: "Five fixes, ranked",
-    copy: "The five changes we'd make first, in the order we'd make them — so you know what to do on Monday morning.",
+    title: "Up to five fixes, ranked",
+    copy: "The changes we'd make first, in the order we'd make them, so you know what to do on Monday morning.",
   },
   {
     number: "02",
@@ -36,7 +36,7 @@ const checks = [
   {
     number: "05",
     title: "A 20-minute call",
-    copy: "Optional. We'll walk through the teardown together and answer questions. No pitch, no obligation after.",
+    copy: "Optional and free. We'll walk through the teardown together and answer your questions. No obligation after.",
   },
 ] as const;
 
@@ -78,39 +78,39 @@ export default function TeardownPage() {
 
         <div className="relative">
           <SectionHead
+            className="hidden lg:flex"
             label="Free teardown"
             meta={
               <>
                 <LiveDot>Open for builds</LiveDot>
-                <span className="hidden sm:inline">20 minutes · No obligation</span>
+                <span className="hidden sm:inline">Two working days · No obligation</span>
               </>
             }
           />
 
-          <div className="mt-8 grid gap-x-[clamp(32px,5vw,88px)] gap-y-12 lg:grid-cols-[1fr_1fr]">
+          <div className="mt-5 grid gap-x-[clamp(32px,5vw,88px)] gap-y-6 lg:mt-8 lg:grid-cols-[1fr_1fr] lg:gap-y-12">
             <div>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="hidden flex-wrap items-center gap-2 lg:flex">
                 <Chip tone="indigo">Free</Chip>
-                <Chip tone="outline-light">20 minutes</Chip>
+                <Chip tone="outline-light">Two working days</Chip>
                 <Chip tone="outline-light">One page</Chip>
               </div>
-              <h1 className="mt-6 font-display text-[clamp(48px,7.2vw,124px)] uppercase leading-[0.84] tracking-[-0.005em] text-chalk">
-                A free 20-minute{" "}
+              <h1 className="font-display text-[40px] lg:mt-6 lg:text-[clamp(48px,7.2vw,124px)] uppercase leading-[0.84] tracking-[-0.005em] text-chalk">
+                Find what&rsquo;s{" "}
                 <em className="font-cond font-extrabold lowercase italic tracking-normal text-lime">
-                  teardown
-                </em>{" "}
-                of your site.
+                  costing you customers.
+                </em>
               </h1>
-              <p className="mt-7 max-w-[46ch] text-lead text-chalk/85">
-                Send us your URL and we&rsquo;ll show you where your site is losing customers —
-                five fixes, one page, ranked by impact. No obligation, no sales sequence.
+              <p className="mt-4 max-w-[46ch] text-lead text-chalk/85 lg:mt-7">
+                A free teardown of your site: up to five fixes on one page, ranked by impact, in your
+                inbox within two working days.
               </p>
 
-              <ul className="mt-9 grid gap-3 border-t border-line-l pt-6 sm:grid-cols-3">
+              <ul className="mt-9 hidden grid-cols-3 gap-3 border-t border-line-l pt-6 lg:grid">
                 {[
-                  ["5", "fixes, ranked by impact"],
+                  ["Up to 5", "fixes, ranked by impact"],
                   ["1", "page you can act on"],
-                  ["0", "obligation after the call"],
+                  ["0", "obligation"],
                 ].map(([number, label]) => (
                   <li key={label}>
                     <span className="block font-display text-[clamp(34px,3.4vw,48px)] leading-none text-lime">
@@ -121,8 +121,8 @@ export default function TeardownPage() {
                 ))}
               </ul>
 
-              <p className="mt-7 text-[14px] leading-[1.65] text-ash">
-                Prefer to send a proper brief instead?{" "}
+              <p className="mt-7 hidden text-[14px] leading-[1.65] text-ash lg:block">
+                No website yet, or know what you need?{" "}
                 <a
                   href="/start"
                   className="text-chalk underline decoration-line-l underline-offset-4 transition-colors hover:text-lime"
@@ -134,9 +134,6 @@ export default function TeardownPage() {
 
             <div id="request" className="scroll-mt-[calc(var(--nav-h)+24px)] lg:sticky lg:top-[calc(var(--nav-h)+28px)] lg:self-start">
               <TeardownForm />
-              <p className="mt-4 font-mono text-[10px] font-medium uppercase leading-relaxed tracking-[0.1em] text-smoke">
-                We use your details only to send the teardown and reply to your request.
-              </p>
             </div>
           </div>
         </div>
@@ -148,7 +145,7 @@ export default function TeardownPage() {
           tone="on-light"
           index="01"
           label="What you get"
-          meta={<span>In writing · Within one working day</span>}
+          meta={<span>In writing · Within two working days</span>}
         />
         <div className="mt-8 grid gap-x-[clamp(28px,5vw,80px)] gap-y-6 lg:grid-cols-[0.9fr_1.1fr]">
           <h2 className="font-display text-[clamp(38px,5.4vw,92px)] uppercase leading-[0.88] text-ink">
