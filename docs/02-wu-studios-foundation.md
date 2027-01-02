@@ -2,7 +2,7 @@
 
 **Brand:** The WU Studios (The With Us Studios)
 **Document status:** v1.4 — built, QA'd and passing production build (v1.3 spec below retained as the brief; §9.1–9.2, §10.3 and the new §14 reflect what shipped)
-**Locked:** Palette A · hero "With Us is With You, every step of the way." · type Anton + Barlow Condensed 800 Italic + Archivo + JetBrains Mono · request-a-quote pricing with shareable briefs · packages: Ideation & Consultation / Web Building & Management / Digital Marketing & Growth · Next.js · first 3 works supplied (lovenvows.com, lamidejohnson.com, nfaware.vercel.app) · domain/email TBD
+**Locked:** Palette A · hero "With Us is With You, every step of the way." · type Anton + Barlow Condensed 800 Italic + Archivo + JetBrains Mono · published "from" prices with fixed quotes and shareable briefs · packages: Ideation & Consultation / Web Building & Management / Digital Marketing & Growth · Next.js · first 3 works supplied (lovenvows.com, lamidejohnson.com, nfaware.vercel.app) · domain/email TBD
 **Style tile:** `design/style-tile.html`
 **Reference analysis:** `docs/01-bushkoppies-findings.md` (all measured values live there; this document adapts them)
 **Audience for this doc:** you (founder), any designer/developer joining, and future copywriters
@@ -42,7 +42,7 @@ Everything marked **PROPOSED** is a recommendation you can accept, swap or rejec
 | Palette | **A** — bone / ink / indigo / lime | §5.1 |
 | Hero headline | **"With Us is With You, every step of the way."** — rooted in Emmanuel, God with us | §6.2, §7.1 |
 | Type | **Anton** (display) + **Barlow Condensed 800 Italic** (display italic) + **Archivo** (body) + **JetBrains Mono** (metadata) | §5.2 |
-| Pricing | **Request a quote** — no public prices, with a "what affects your quote" explainer | §2.4, §6.5 |
+| Pricing | **Published "from" prices, fixed quotes** (prices live in `lib/site.ts`), with a "what affects your quote" explainer | §2.4, §6.5 |
 | Brief | Multi-step, submitted **and shareable** (link + PDF) | §6.11 |
 | Packages | **Ideation & Consultation** · **Web Building & Management** · **Digital Marketing & Growth** | §2.4, §6.5 |
 | Stack | **Next.js (App Router) + TypeScript** | §9 |
@@ -113,11 +113,11 @@ Never punch down in copy. The tone is "we'll do this properly, with you", not "e
 
 ### 2.4 Packages & engagement models
 
-**DECIDED:** three packages, matching how clients actually ask for help ("I have an idea", "I need a site", "I need people to find/buy from it"). Pricing is **request a quote** only; no prices are published anywhere on the site.
+**DECIDED:** three packages, matching how clients actually ask for help ("I have an idea", "I need a site", "I need people to find/buy from it"). Starting ("from") prices are published for Ideation and Web on the homepage cards and `/services`, in naira for Nigeria and dollars elsewhere; Marketing is quoted to scope. Every project still gets a fixed written quote. Prices are edited in `lib/site.ts`.
 
 | # | Package | For | Includes | Typical shape |
 |---|---|---|---|---|
-| 01 | **Ideation & Consultation** | "I have an idea / I'm not sure what's wrong." | Discovery + strategy session, positioning, sitemap and scope, teardown of the current site, brand basics, a written roadmap you can keep and action even without us | Fixed engagement, 1–3 weeks; **free 20-minute teardown** as the entry |
+| 01 | **Ideation & Consultation** | "I have an idea / I'm not sure what's wrong." | Discovery + strategy session, positioning, sitemap and scope, audit of the current site, brand basics, a written roadmap you can keep and action even without us | Fixed engagement, 1–3 weeks; **free teardown** as the entry |
 | 02 | **Web Building & Management** | "I need a site / store that works — and someone to keep it working." | Design + build (3–10 pages or store), copy guidance, Next.js or Shopify/Woo build, launch SEO + analytics, plus optional **management**: hosting, updates, backups, monitoring, content edits, support | Fixed project, 3–8 weeks; management monthly (3-month minimum) |
 | 03 | **Digital Marketing & Growth** | "It's live — now I need people to find it and buy." | SEO (technical + local), content plan and production, email flows, social templates/scheduling, CRO tests, analytics + monthly reporting | Monthly retainer, 3-month minimum |
 
@@ -131,7 +131,7 @@ Never punch down in copy. The tone is "we'll do this properly, with you", not "e
 
 **Two entry products (both sit under Ideation & Consultation):**
 
-- **Teardown (free or low-cost):** a 20-minute review + one-page PDF of the top five fixes. Lead magnet; also produces before/after material.
+- **Teardown (free):** up to five fixes on one page, ranked by impact, emailed within two working days, with an optional free 20-minute call. Lead magnet; also produces before/after material.
 - **Fix sprint:** a one-week, fixed-price intervention (speed, checkout, homepage, SEO basics) for people who aren't ready for a full build — delivered under Web Building & Management.
 
 **Package names on the site (DECIDED display treatment):**
@@ -163,7 +163,7 @@ This is the full menu, not the final list. Each package card on the site shows a
 > 1. Every package card ends in **Request a quote** and opens the brief with that package preselected (`/start?package=ideation|web|marketing`).
 > 2. Each package lists exactly what's included, a typical timeline, and a shared **"What affects your quote"** block — scope, number of pages/products, integrations, content readiness, timeline.
 > 3. The brief is the quote request. It can be **shared** (link or PDF), so a founder can pass it to a partner or investor before you reply.
-> 4. You reply within one working day with either a fixed quote or a 30-minute call. The site promises the reply time, not the price.
+> 4. You reply within one working day with either a fixed quote or a 30-minute call. The site promises the reply time and a starting price; the quote sets the final one.
 
 ### 2.5 Proof strategy without video
 
@@ -632,7 +632,7 @@ Nav · mobile menu overlay · pill CTA · eyebrow label · section head (eyebrow
   3. `every step of the way.` — Barlow Condensed 800 Italic, **lime**, `clamp(26px, 4.2vw, 76px)`, lowercase
   - Accessible name: `"With Us is With You, every step of the way."` (one `<h1>`, spans inside; no `aria-label` needed if the DOM order reads the sentence).
 - Subline: "Websites, stores and digital foundations for startups, ecommerce sellers and small brands — **from first idea to long after launch.**" (max 520px, lead size)
-- CTAs: **Request a quote** (primary, indigo fill on hover; opens the brief) · **See the work** (outline). Tertiary text link: "Get a free teardown →".
+- CTAs: **Get a free teardown** (primary, opens `/teardown`) · **Request a quote** (outline, opens the brief).
 - Credit block (bottom-left): `● NOW LIVE` → client (lime mono) → project title (display) → thin progress bar tracking the screenshot pan.
 - Bottom-right: "Visit live site →" pill (replaces the sound toggle).
 - Ticker: the offer, not clients — `Ideation & consultation · Web building & management · Digital marketing & growth · Store builds · Landing pages · Email flows · SEO · Analytics`.
@@ -815,13 +815,13 @@ Start with a CSS radial mask over the "after" layer, a `radial-gradient` dot pat
 
 Five steps in a horizontal stepper with a hairline connector:
 
-`01 Teardown` → `02 Blueprint` → `03 Build` → `04 Launch` → `05 Grow`
+`01 Review` → `02 Blueprint` → `03 Build` → `04 Launch` → `05 Grow`
 
 Each step: mono number, display title, 1–2 line description, and a timing hint ("Week 1", "Weeks 2–4", "Launch week", "Ongoing"). On scroll, the connector line draws left→right; steps fade in sequence.
 
 Copy:
 
-1. **Teardown** — "A call and a look under the hood: goals, audience, analytics, what's broken, what's worth keeping."
+1. **Review** — "A call and a look under the hood: goals, audience, analytics, what's broken, what's worth keeping."
 2. **Blueprint** — "Scope, sitemap, wireframes and a fixed quote. You know exactly what you're getting and when."
 3. **Build** — "Design and development in weekly drops. You review in the browser, not a PDF."
 4. **Launch** — "QA across devices, SEO basics, analytics, redirects, and a handover you can actually use."
@@ -887,7 +887,7 @@ Copy:
 
 ### 6.5 Services (`/services`)
 
-- H1 "THE ROUTE", intro, the 6 services as full sections (not just accordions), **grouped under the three packages**: `#ideation` (Ideation & Consultation: Strategy & positioning, Brand & identity), `#web` (Web Building & Management: Website design & build, Ecommerce, plus a Management sub-block: hosting, updates, backups, monitoring, edits, support), `#marketing` (Digital Marketing & Growth: Content & social, SEO & growth). Each service: number, name, description, deliverables list, "good for" line, 2–3 case links, typical timeline and a **Request a quote** link. No prices are shown anywhere (DECIDED: request a quote only).
+- H1 "THE ROUTE", intro, the 6 services as full sections (not just accordions), **grouped under the three packages**: `#ideation` (Ideation & Consultation: Strategy & positioning, Brand & identity), `#web` (Web Building & Management: Website design & build, Ecommerce, plus a Management sub-block: hosting, updates, backups, monitoring, edits, support), `#marketing` (Digital Marketing & Growth: Content & social, SEO & growth). Each service: number, name, description, deliverables list, "good for" line, 2–3 case links, typical timeline and a **Request a quote** link. Each package shows its starting price and what it covers.
 - Then **packages**: the same three cards (Ideation & Consultation · Web Building & Management · Digital Marketing & Growth) with includes, typical timeline (Ideation 1–3 weeks · Web build 3–8 weeks + monthly management · Marketing monthly, 3-month minimum) and a **Request a quote** CTA that opens `/start?package=ideation|web|marketing` with the package preselected.
 - Directly under the package cards: a shared **"What affects your quote"** block — scope, number of pages/products, integrations (payments, CRM, email), content readiness (do you have copy/images?), and timeline. This is the honest answer to "how much?" without publishing a number.
 - FAQ: "Do you work with pre-revenue startups?", "Can you fix my existing site instead of rebuilding?", "Do you use templates?", "What do you need from me?", "How long does a build take?", "How do payment terms work?" (answer: 50% to book, 50% at launch for fixed projects — confirm before publishing), "What's included in Digital Marketing & Growth?" (answer: the core five — SEO, content, email, social, ads — plus CRO and analytics; full menu in §2.4), "Can I share the brief with a partner or investor?" (answer: yes — every brief has a share link and PDF, §6.11).
@@ -912,7 +912,7 @@ Copy:
 
 ### 6.9 Teardown (`/teardown`)
 
-- Lead magnet landing page: "A free 20-minute teardown of your site." What you get (5 fixes, one page, no obligation), who it's for, a 3-field form (name, email, URL), 2 sample teardown PDFs as images, and a testimonial.
+- Lead magnet landing page: "Find what's costing you customers." What you get (up to five fixes, one page, within two working days, no obligation), who it's for, a 3-field form (name, email, URL), 2 sample teardown PDFs as images, and a testimonial.
 - This page is also a content engine: each teardown can become a case study or a social post.
 
 ### 6.10 Utility
@@ -940,7 +940,7 @@ The brief is the conversion engine of the whole site: it replaces prices, feeds 
 
 1. `POST /api/brief` validates (zod), checks the honeypot, rate-limits by IP, stores the brief, generates a short ID (e.g. `wu-7f3k2a`), emails the studio and the client (copy of the brief + link).
 2. Response returns `{ id, shareUrl, pdfUrl }`.
-3. Success state: "Got it. We'll reply within one working day." + **Copy share link** + **Download PDF** + "We've emailed you a copy." + "Book a 20-minute teardown →".
+3. Success state: "Got it. We'll reply within one working day." + **Copy share link** + **Download PDF** + "We've emailed you a copy." + "Message us on WhatsApp →".
 4. The client can reopen/share the brief any time at `/brief/[id]`.
 
 **Shareable brief page (`/brief/[id]`)**
@@ -1014,13 +1014,13 @@ Founders rarely decide alone. A partner, spouse, investor or marketing hire will
 
 ### 7.3 Service descriptions
 
-Use the six one-liners from §6.2 (Route), expanded to 40–60 words each on `/services`, always with deliverables and a "good for" line. No prices; every service ends in **Request a quote**.
+Use the six one-liners from §6.2 (Route), expanded to 40–60 words each on `/services`, always with deliverables and a "good for" line. Starting prices sit on the package, not the service; every package ends in **Request a quote**.
 
 ### 7.4 CTA labels
 
-`Request a quote` · `Start a build` · `See the work` · `Get a free teardown` · `Visit live site` · `See builds` · `Send the brief` · `Book a 20-minute teardown` · `Read the build log` · `Copy share link` · `Download PDF` · `Share this brief`
+`Request a quote` · `Start a build` · `See the work` · `Get a free teardown` · `Visit live site` · `See builds` · `Send the brief` · `Message us on WhatsApp` · `Read the build log` · `Copy share link` · `Download PDF` · `Share this brief`
 
-**Usage:** primary hero CTA, nav pill and all commercial CTAs = **Request a quote**. "Send the brief" is the submit label inside the form. "Start a build" may be used as a section heading ("Let's build.") but not as the primary button. "Get a free teardown" is the tertiary lead magnet.
+**Usage:** primary hero CTA, nav pill and most closing CTAs = **Get a free teardown** (the nav pill says "Free teardown"). **Request a quote** is the secondary CTA, and the primary one on `/services` packages and `/start`. "Send the brief" is the submit label inside the form. "Start a build" may be used as a section heading ("Let's build.") but not as the primary button.
 
 ### 7.5 Form microcopy
 
@@ -1050,7 +1050,7 @@ Use the six one-liners from §6.2 (Route), expanded to 40–60 words each on `/s
 - Process: `How a build runs — our 5-step process | The WU Studios`
 - Studio: `Studio — The WU Studios (With Us Studios)`
 - Start: `Request a quote — tell us what you're building | The WU Studios`
-- Teardown: `Free 20-minute website teardown | The WU Studios`
+- Teardown: `Free website teardown | The WU Studios`
 
 ### 7.7 Boilerplate & bios
 
@@ -1162,7 +1162,7 @@ Still needed:
 - [ ] **More works** (optional, for the remaining 2 reel slots and index growth to 10–15)
 - [ ] Final brand monogram/logo files (or approval to design one)
 - [ ] Service descriptions and what's actually offered today inside each package
-- [ ] Confirm the three package names & display treatment (§2.4) — no prices, quote only
+- [ ] Confirm the three package names & display treatment (§2.4) — "from" prices plus fixed quotes
 - [ ] Founder bio + photo
 - [ ] Contact email + socials (domain & email not yet available — placeholders until then; see §9.4)
 - [ ] Privacy policy content / analytics choice
@@ -1485,7 +1485,7 @@ Focused build: ~4 weeks assuming content is ready. The critical path is **assets
 | 2 | Hero headline | **"With Us is With You, every step of the way."** — lockup `WITH US` / `IS WITH YOU.` / *every step of the way.* |
 | 3 | Type | **Anton** + **Barlow Condensed 800 Italic** + **Archivo** + **JetBrains Mono** (free) |
 | 4 | Packages | **Ideation & Consultation** · **Web Building & Management** · **Digital Marketing & Growth** |
-| 5 | Pricing | **Request a quote only** — no published prices; "what affects your quote" explainer |
+| 5 | Pricing | **Published "from" prices + fixed quotes**; "what affects your quote" explainer |
 | 6 | Brief | Multi-step form, **shareable link + PDF** |
 | 7 | Stack | **Next.js (App Router) + TypeScript** on Vercel |
 | 8 | Work | **3 supplied:** lovenvows.com · lamidejohnson.com · nfaware.vercel.app (§8.5) |
@@ -1749,4 +1749,4 @@ All measured values (palette, type sizes, easings, durations, section heights) a
 
 ---
 
-*End of foundation v1.4 — build shipped & QA'd. Locked: Palette A · "With Us is With You, every step of the way." · Anton + Barlow Condensed + Archivo + JetBrains Mono · packages Ideation & Consultation / Web Building & Management / Digital Marketing & Growth · request-a-quote with shareable briefs · Next.js · works: Lovenvows, Lamide Johnson, NF Aware Nigeria, Aquatec, n-Tier, Raum Africa · domain/email TBD. Stack as built: Next.js 16.5 Cache Components · React 19 · Tailwind v4 · pnpm · GSAP + Lenis · zustand · Sanity 7 (`/admin`) · Resend · `@react-pdf/renderer`. See §14 for routes, scripts, env and launch checklist; `README.md` for the quickstart.*
+*End of foundation v1.4 — build shipped & QA'd. Locked: Palette A · "With Us is With You, every step of the way." · Anton + Barlow Condensed + Archivo + JetBrains Mono · packages Ideation & Consultation / Web Building & Management / Digital Marketing & Growth · "from" prices, fixed quotes and shareable briefs · Next.js · works: Lovenvows, Lamide Johnson, NF Aware Nigeria, Aquatec, n-Tier, Raum Africa · domain/email TBD. Stack as built: Next.js 16.5 Cache Components · React 19 · Tailwind v4 · pnpm · GSAP + Lenis · zustand · Sanity 7 (`/admin`) · Resend · `@react-pdf/renderer`. See §14 for routes, scripts, env and launch checklist; `README.md` for the quickstart.*

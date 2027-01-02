@@ -270,14 +270,6 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  [data-pinned] .reel-track {
-    /* The track itself moves via transform — it must not clip its own cards.
-       The section's overflow-hidden still crops cleanly at the viewport edge. */
-    width: max-content;
-    overflow-x: visible;
-    scroll-snap-type: none;
-  }
-
   /* Route map stations idle drift (staggered via inline animation-delay) */
   .route-float {
     animation: route-float 6.5s ease-in-out infinite;

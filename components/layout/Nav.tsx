@@ -9,6 +9,7 @@ import { Clock } from "@/components/layout/Clock";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { Button } from "@/components/ui/Button";
 import { LiveDot } from "@/components/ui/Chip";
+import { ContactLinks } from "@/components/ui/ContactLinks";
 import { site } from "@/lib/site";
 import { useUiStore } from "@/lib/store/ui";
 import { cn } from "@/lib/utils";
@@ -67,7 +68,7 @@ export function Nav({ availability, timeZone }: { availability: string; timeZone
           </Suspense>
 
           <div className="flex items-center gap-3 sm:gap-5">
-            <LiveDot className="hidden xl:inline-flex">{availability}</LiveDot>
+            <LiveDot className="hidden 2xl:inline-flex">{availability}</LiveDot>
             <span className="hidden items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ash lg:inline-flex">
               Studio <Clock timeZone={timeZone} />
             </span>
@@ -77,7 +78,7 @@ export function Nav({ availability, timeZone }: { availability: string; timeZone
               size="sm"
               className="hidden sm:inline-flex"
             >
-              {site.navCta.label}
+              {site.navCta.shortLabel}
             </Button>
 
             {/* Mobile toggle */}
@@ -225,6 +226,7 @@ function MobileMenu({
         >
           {site.contact.email}
         </a>
+        <ContactLinks className="text-chalk" />
       </div>
     </div>
   );

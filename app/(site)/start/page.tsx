@@ -4,7 +4,8 @@ import { BriefForm } from "@/components/brief/BriefForm";
 import { LiveDot } from "@/components/ui/Chip";
 import { SectionHead } from "@/components/ui/Eyebrow";
 import { briefSteps } from "@/lib/brief/schema";
-import { site } from "@/lib/site";
+import { whatsappLabel } from "@/components/ui/ContactLinks";
+import { site, whatsappHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Request a quote",
@@ -12,6 +13,24 @@ export const metadata: Metadata = {
     "Tell us where you are — ideating, building or marketing. Send a short brief and get a scoped quote from The WU Studios, plus a private shareable link and PDF.",
   alternates: { canonical: "/start" },
 };
+
+function QuickQuestion() {
+  const href = whatsappHref();
+  if (!href) return null;
+  return (
+    <p>
+      Quick question first?{" "}
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-chalk underline decoration-line-l underline-offset-4 transition-colors hover:text-lime"
+      >
+        {whatsappLabel}
+      </a>
+    </p>
+  );
+}
 
 export default function StartPage() {
   return (
@@ -31,7 +50,7 @@ export default function StartPage() {
           meta={
             <>
               <LiveDot>Open for builds</LiveDot>
-              <span className="hidden sm:inline">No pricing tables · scoped quotes</span>
+              <span className="hidden sm:inline">Scoped quotes · No obligation</span>
             </>
           }
         />
@@ -79,12 +98,20 @@ export default function StartPage() {
                   {site.contact.email}
                 </a>
               </p>
+              <div className="hidden lg:block">
+                <QuickQuestion />
+              </div>
               <p>Every quote is scoped to the work. No templates, no pressure, no lock-in.</p>
             </div>
           </div>
 
           {/* Right: the form */}
-          <BriefForm />
+          <div className="min-w-0">
+            <BriefForm />
+            <div className="mt-6 text-[14px] leading-[1.6] text-ash lg:hidden">
+              <QuickQuestion />
+            </div>
+          </div>
         </div>
       </div>
     </section>

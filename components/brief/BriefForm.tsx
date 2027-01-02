@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { CopyLinkButton } from "@/components/brief/CopyLinkButton";
 import { CurrencySwitcher } from "@/components/brief/CurrencySwitcher";
 import { Button, buttonClasses } from "@/components/ui/Button";
+import { ContactLinks } from "@/components/ui/ContactLinks";
 import { chipClasses } from "@/components/ui/Chip";
 import {
   briefPackageValues,
@@ -272,6 +273,7 @@ export function BriefForm() {
             Open brief page
           </Link>
         </div>
+        <ContactLinks className="mt-6 text-chalk" />
 
         <p className="mt-7 text-[13px] leading-[1.6] text-ash">
           {result.copySent ? (

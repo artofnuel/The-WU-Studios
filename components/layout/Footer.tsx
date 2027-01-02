@@ -4,6 +4,7 @@ import { Clock } from "@/components/layout/Clock";
 import { FooterBrief } from "@/components/layout/FooterBrief";
 import { Button, LinkArrow } from "@/components/ui/Button";
 import { LiveDot } from "@/components/ui/Chip";
+import { ContactLinks } from "@/components/ui/ContactLinks";
 import { site } from "@/lib/site";
 import type { SiteSettings } from "@/lib/content/types";
 
@@ -37,12 +38,9 @@ export function Footer({ settings }: { settings: SiteSettings }) {
       <StaircaseDivider />
       <footer id="contact" className="on-dark bg-ink text-chalk">
         <div className="px-pad pt-[clamp(56px,7vw,112px)]">
-          {/* CTA row — one column on /start, where the form is left out */}
+          {/* CTA row — one column where FooterBrief leaves the form out */}
           <div className="grid gap-x-[clamp(28px,5vw,96px)] gap-y-12 border-b border-line-l pb-[clamp(48px,6vw,96px)] lg:has-[[data-footer-form]]:grid-cols-[1.1fr_1fr]">
             <div>
-              <p className="eyebrow mb-6 text-ash">
-                <span className="mr-2 text-lime">(07)</span> Start a brief
-              </p>
               <h2 className="font-display text-[clamp(56px,9.6vw,168px)] uppercase leading-[0.82] tracking-[-0.005em] text-chalk">
                 Let&rsquo;s{" "}
                 <em className="font-cond font-extrabold lowercase italic tracking-normal text-lime">
@@ -56,9 +54,18 @@ export function Footer({ settings }: { settings: SiteSettings }) {
                 <Button href={site.navCta.href} variant="solid">
                   {site.navCta.label}
                 </Button>
-                <LinkArrow href="/teardown" className="text-chalk">
-                  Get a free teardown
+                <LinkArrow href={site.quoteCta.href} className="text-chalk">
+                  {site.quoteCta.label}
                 </LinkArrow>
+              </div>
+              <div className="mt-8 flex flex-col items-start gap-5">
+                <a
+                  href={`mailto:${settings.email}`}
+                  className="text-[15px] text-chalk underline decoration-line-l underline-offset-4 transition-colors hover:text-lime"
+                >
+                  {settings.email}
+                </a>
+                <ContactLinks className="text-chalk" />
               </div>
               <div className="mt-8">
                 <LiveDot>{settings.availability}</LiveDot>
@@ -89,6 +96,11 @@ export function Footer({ settings }: { settings: SiteSettings }) {
               <li>
                 <Link href="/studio" className="footer-link">
                   Studio
+                </Link>
+              </li>
+              <li>
+                <Link href="/teardown" className="footer-link">
+                  Free teardown
                 </Link>
               </li>
               <li>

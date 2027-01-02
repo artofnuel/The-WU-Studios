@@ -5,7 +5,9 @@ import { PageHero } from "@/components/layout/PageHero";
 import { JsonLd, faqSchema, serviceSchema } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
+import { FromPrice } from "@/components/ui/FromPrice";
 import { quoteFactors, serviceFaqs, servicePackages } from "@/lib/services";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -26,7 +28,7 @@ export default function ServicesPage() {
         meta={
           <>
             <span>3 packages</span>
-            <span className="hidden sm:inline">Quote only · no price tables</span>
+            <span className="hidden sm:inline">Starting prices · fixed quotes</span>
           </>
         }
         title={
@@ -39,8 +41,8 @@ export default function ServicesPage() {
         }
         lead={
           <>
-            Three packages, {stationCount} stations, one journey. Start anywhere — most clients begin with
-            Ideation, build with Web &amp; Management, then stay for Digital Marketing &amp; Growth.
+            Three packages, {stationCount} stations, one journey. Start anywhere: with an idea,
+            a build or a site that needs more customers.
           </>
         }
         aside={
@@ -80,6 +82,7 @@ export default function ServicesPage() {
                     </em>
                   </h2>
                   <p className="mt-5 max-w-[40ch] text-[15px] leading-[1.6] text-smoke">{pkg.forWhom}</p>
+                  <FromPrice slug={pkg.slug} detailed className="mt-5 max-w-[46ch] text-ink" />
 
                   <div className="mt-6 flex flex-wrap gap-2">
                     <Chip tone="active" className="h-auto min-h-9 max-w-full py-2 leading-[1.25] whitespace-normal">
@@ -88,7 +91,8 @@ export default function ServicesPage() {
                     <Chip>{pkg.shape}</Chip>
                   </div>
 
-                  <ul className="mt-6 space-y-2.5 border-t border-line pt-5">
+                  <p className="eyebrow mt-6 border-t border-line pt-5 text-smoke">What it can include</p>
+                  <ul className="mt-3 space-y-2.5">
                     {pkg.includes.map((item) => (
                       <li key={item} className="flex gap-3 text-[14px] leading-[1.5] text-ink/85">
                         <span aria-hidden className="mt-[8px] h-1 w-1 shrink-0 rounded-full bg-indigo" />
@@ -159,13 +163,13 @@ export default function ServicesPage() {
                 <span className="mr-2 text-lime">(04)</span> What affects your quote
               </p>
               <h2 className="mt-4 font-display text-[clamp(34px,4.4vw,64px)] uppercase leading-[0.9] text-chalk">
-                No price list.
+                A starting price.
                 <br />
                 <em className="font-cond font-extrabold lowercase italic text-lime">An honest scope.</em>
               </h2>
               <p className="mt-5 max-w-[38ch] text-[15px] leading-[1.6] text-chalk/75">
-                Every project is quoted against the same five things. Send the brief and we&rsquo;ll
-                put a number and a date against each one.
+                &ldquo;From&rdquo; prices cover the smallest version of each package. Your quote depends
+                on these five things. Send the brief and we&rsquo;ll put a number and a date on it.
               </p>
             </div>
             <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
@@ -221,13 +225,18 @@ export default function ServicesPage() {
               Not sure which package?
             </p>
             <p className="mt-2 max-w-[46ch] text-[15px] leading-[1.6] text-smoke">
-              Send the brief anyway. We&rsquo;ll tell you where we&rsquo;d start — even if it&rsquo;s
-              not with us.
+              Start with a free teardown. We&rsquo;ll tell you what we&rsquo;d fix first, even if
+              it&rsquo;s not with us. No site yet? Send a brief.
             </p>
           </div>
-          <Button href="/start" variant="ink">
-            Request a quote <span aria-hidden>→</span>
-          </Button>
+          <div className="flex flex-wrap items-center gap-4">
+            <Button href={site.navCta.href} variant="ink">
+              {site.navCta.label} <span aria-hidden>→</span>
+            </Button>
+            <Button href={site.quoteCta.href} variant="outline" className="text-ink">
+              {site.quoteCta.label}
+            </Button>
+          </div>
         </div>
       </section>
     </>

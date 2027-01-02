@@ -28,7 +28,7 @@ export const servicePackages: ServicePackage[] = [
     includes: [
       "Discovery and strategy session",
       "Positioning, messaging and audience",
-      "Website / store teardown and audit",
+      "Website or store audit",
       "Sitemap, scope and user journey",
       "Brand basics: logo, type, colour, rules",
       "A written roadmap you can keep and action",
@@ -77,7 +77,7 @@ export const servicePackages: ServicePackage[] = [
       "Next.js, Shopify or WooCommerce",
       "Payments, CRM and email integrations",
       "Launch SEO, analytics and QA",
-      "Optional management: hosting, updates, backups, edits, support",
+      "Optional management: updates, backups, monitoring, edits, support",
     ],
     timeline: "3–8 weeks, then optional monthly management",
     shape: "Fixed project + retainer",
@@ -116,7 +116,7 @@ export const servicePackages: ServicePackage[] = [
         description:
           "The quiet work that keeps a live site alive: updates, backups, uptime monitoring, security, content edits and a monthly health report. No ticket queue that swallows requests.",
         deliverables: [
-          "Hosting, DNS and uptime monitoring",
+          "Hosting setup, DNS and uptime monitoring",
           "Updates, backups and security",
           "Content edits and new pages",
           "Monthly health and analytics report",
@@ -190,7 +190,7 @@ export const serviceFaqs = [
   },
   {
     q: "Can you fix my existing site instead of rebuilding it?",
-    a: "Usually. We start with a teardown: speed, checkout, homepage, SEO basics. If a fix sprint gets you further than a rebuild, that's what we'll quote.",
+    a: "Usually. Start with the free teardown and we'll show you what to fix first. If a fix sprint gets you further than a rebuild, that's what we'll quote.",
   },
   {
     q: "Do you use templates?",

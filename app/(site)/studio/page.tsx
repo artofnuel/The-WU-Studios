@@ -168,19 +168,24 @@ export default function StudioPage() {
               ))}
             </ul>
             <p className="mt-6 border-t border-line-l pt-4 text-[13px] leading-[1.6] text-ash">
-              Currently: building the studio&rsquo;s own foundation — case studies, the wall, and a
-              teardown worth your time.
+              Currently: open for builds and free teardowns.
             </p>
           </div>
         </div>
 
         <div className="mt-[clamp(40px,5vw,72px)] flex flex-col items-start justify-between gap-5 border-t border-line pt-8 sm:flex-row sm:items-center">
           <p className="max-w-[40ch] text-[15px] leading-[1.6] text-smoke">
-            If that sounds like the kind of studio you want in your corner, start with a brief.
+            If that sounds like the kind of studio you want in your corner, start with a free
+            teardown.
           </p>
-          <Button href="/start" variant="ink">
-            Request a quote <span aria-hidden>→</span>
-          </Button>
+          <div className="flex flex-wrap items-center gap-4">
+            <Button href="/teardown" variant="ink">
+              Get a free teardown <span aria-hidden>→</span>
+            </Button>
+            <Button href="/start" variant="outline" className="text-ink">
+              Request a quote
+            </Button>
+          </div>
         </div>
       </section>
     </>
